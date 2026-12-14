@@ -2,23 +2,23 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أسامة أ. الحسيني — بورتفوليو مصمم جرافيك في الإسكندرية</title>
-<meta name="description" content="بورتفوليو أسامة أ. الحسيني، مصمم جرافيك في الإسكندرية: هوية بصرية وباكيدجنج وسوشيال ميديا لمطاعم ومتاجر وعيادات — 47 مشروع في +20 تصنيف.">
+<title>أسامة أ. الحسيني — بورتفوليو مصمم جرافيك ومصور فيديو في الإسكندرية</title>
+<meta name="description" content="بورتفوليو أسامة أ. الحسيني، مصمم جرافيك ومصور فيديو في الإسكندرية: هوية بصرية وباكيدجنج وسوشيال ميديا لمطاعم ومتاجر وعيادات — 47 مشروع في +20 تصنيف.">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="أسامة أ. الحسيني — بورتفوليو مصمم جرافيك">
-<meta property="og:description" content="47 مشروع في +20 تصنيف: هوية بصرية، باكيدجنج، وسوشيال ميديا.">
+<meta property="og:title" content="أسامة أ. الحسيني — بورتفوليو مصمم جرافيك ومصور فيديو">
+<meta property="og:description" content="بورتفوليو أسامة أ. الحسيني، مصمم جرافيك ومصور فيديو في الإسكندرية — 47 مشروع في +20 تصنيف.">
 <meta name="theme-color" content="#05060E">
 <meta property="og:image" content="assets/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="أسامة أ. الحسيني — بورتفوليو مصمم جرافيك">
+<meta name="twitter:title" content="أسامة أ. الحسيني — بورتفوليو مصمم جرافيك ومصور فيديو">
 <meta name="twitter:image" content="assets/og.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Osama A. Elhosainy","alternateName":"أسامة أ. الحسيني","jobTitle":"Graphic Designer","address":{"@type":"PostalAddress","addressLocality":"Alexandria","addressCountry":"EG"},"url":"https://www.behance.net/osamaayman10"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Osama A. Elhosainy","alternateName":"أسامة أ. الحسيني","jobTitle":"Graphic Designer & Videographer","address":{"@type":"PostalAddress","addressLocality":"Alexandria","addressCountry":"EG"},"url":"https://www.behance.net/osamaayman10"}</script>
 <style>
 :root{
   --bg:#05060E; --bg2:#080A15; --card:#0E0F21; --fg:#F6F7FE;
@@ -523,6 +523,100 @@ html{scrollbar-color:#31354c #0A0B16;scrollbar-width:thin}
 
 /* tighten gap between experience and featured */
 #experience{padding-bottom:clamp(40px,4vw,56px)!important}
+
+/* ===== hero v2: portrait-in-center composition (site palette) ===== */
+.hero.hv{position:relative;isolation:isolate;overflow:hidden;display:block;padding:0;min-height:100svh;background:var(--bg)}
+.hv__sky{position:absolute;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(28% 24% at 50% 31%,rgba(150,112,255,.30),rgba(150,112,255,0) 72%),
+ radial-gradient(50% 46% at 50% 32%,rgba(139,92,246,.34),rgba(139,92,246,0) 68%),
+ radial-gradient(44% 42% at 16% 10%,rgba(91,108,255,.20),rgba(91,108,255,0) 70%),
+ radial-gradient(42% 40% at 88% 82%,rgba(58,157,254,.14),rgba(58,157,254,0) 72%),
+ linear-gradient(180deg,#080A18 0%,#05060E 58%,#05060E 100%)}
+.hv__grid{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hv__v{position:absolute;top:0;bottom:0;inset-inline-start:33%;width:1px;
+ background:linear-gradient(180deg,transparent,rgba(246,247,254,.10) 18%,rgba(246,247,254,.10) 82%,transparent)}
+.hv__h{position:absolute;left:0;right:0;top:58%;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(246,247,254,.10) 22%,rgba(246,247,254,.10) 78%,transparent)}
+.hv__ring{position:absolute;top:3%;inset-inline-start:5%;width:min(36vw,500px);aspect-ratio:1;
+ border:1px solid rgba(246,247,254,.10);border-radius:50%}
+.hv__figure{position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:2;
+ height:min(90%,860px);aspect-ratio:2880/1437;pointer-events:none}
+.hv__fade{position:absolute;left:0;right:0;bottom:0;height:27%;pointer-events:none;
+ background:linear-gradient(180deg,rgba(5,6,14,0) 0%,rgba(5,6,14,.42) 52%,rgba(5,6,14,.9) 88%,#05060E 100%)}
+.hv__bg{width:100%;height:100%;display:block;object-fit:contain;object-position:center bottom;
+ animation:heroPortraitIn 1.05s cubic-bezier(.22,.61,.36,1) both}
+@media (max-width:1200px){.hv__figure{height:min(84%,740px)}}
+.hv__tint{position:absolute;inset:0;z-index:3;pointer-events:none;
+ background:radial-gradient(58% 46% at 50% 40%,rgba(139,92,246,.22),rgba(139,92,246,0) 70%),
+ linear-gradient(180deg,rgba(5,6,14,.10) 0%,rgba(5,6,14,0) 34%,rgba(5,6,14,.55) 100%)}
+.hv__in{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,282px);
+ grid-template-rows:1fr auto;gap:clamp(18px,3.4vh,34px) clamp(20px,4vw,56px);
+ max-width:var(--maxw);margin:0 auto;min-height:100svh;
+ padding:clamp(96px,13vh,148px) var(--pad) clamp(34px,6vh,62px)}
+.hv__copy{grid-column:1;grid-row:1;align-self:center;max-width:min(100%,34rem)}
+.hv__h1{margin:0;display:flex;flex-direction:column;line-height:.9;animation:heroEditorialIn .95s cubic-bezier(.22,.61,.36,1) .08s both}
+.hv__w1,.hv__w2{font-size:clamp(3.3rem,7.6vw,6.2rem);letter-spacing:-.045em;color:var(--fg)}
+.hv__w1{font-weight:300}
+.hv__w2{font-weight:600;margin-top:clamp(2px,.7vh,8px)}
+.hv__w3{margin-top:clamp(12px,2.2vh,22px);font-size:clamp(.98rem,1.45vw,1.3rem);
+ font-weight:500;letter-spacing:-.01em;color:var(--dim)}
+.hv__p{margin:clamp(14px,2.2vh,22px) 0 0;max-width:33ch;font-size:clamp(.94rem,1.02vw,1.02rem);
+ line-height:1.75;color:var(--dim2);animation:heroEditorialIn .9s cubic-bezier(.22,.61,.36,1) .18s both}
+.hv__card{grid-column:2;grid-row:1;align-self:center;justify-self:end;width:min(100%,262px);
+ border-radius:18px;padding:14px 16px 15px;background:var(--glass-bg);border:var(--glass-border);
+ box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+ backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+ animation:heroArriveIn .85s cubic-bezier(.22,.61,.36,1) .30s both}
+.hv__cardLab{display:block;font-size:.78rem;font-weight:600;color:var(--dim)}
+.hv__spark{display:block;width:100%;height:44px;margin:12px 0 8px}
+.hv__cardNum{display:block;font-family:'Inter',sans-serif;font-size:clamp(1.85rem,2.9vw,2.3rem);
+ line-height:1;font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hv__cardMeta{display:block;margin-top:9px;font-size:.71rem;line-height:1.6;color:var(--dim2)}
+.hv__ctas{grid-column:2;grid-row:2;justify-self:end;display:flex;align-items:center;gap:16px;white-space:nowrap}
+.hv__cta2{font-size:.92rem;font-weight:600;color:var(--dim);text-decoration:none;padding-bottom:3px;white-space:nowrap;
+ border-bottom:1px solid rgba(246,247,254,.22);transition:color var(--dur-2) var(--ease-out),border-color var(--dur-2) var(--ease-out)}
+.hv__cta2:hover{color:var(--fg);border-bottom-color:rgba(246,247,254,.5)}
+.hv__cta{display:inline-flex;align-items:center;gap:12px;
+ padding-block:8px;padding-inline-start:20px;padding-inline-end:8px;border-radius:999px;
+ background:rgba(246,247,254,.05);border:1px solid rgba(246,247,254,.18);color:var(--fg);
+ font-size:.95rem;font-weight:600;text-decoration:none;
+ -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+ transition:background var(--dur-2) var(--ease-out),border-color var(--dur-2) var(--ease-out);
+ animation:heroArriveIn .85s cubic-bezier(.22,.61,.36,1) .40s both}
+.hv__cta:hover{background:rgba(246,247,254,.11);border-color:rgba(246,247,254,.34)}
+.hv__cta i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+ background:rgba(5,6,14,.55);border:1px solid rgba(246,247,254,.34);color:var(--fg);
+ transition:transform var(--dur-2) var(--ease-out)}
+.hv__cta:hover i{transform:translateX(2px)}
+html[dir="rtl"] .hv__cta svg{transform:scaleX(-1)}
+html[dir="rtl"] .hv__cta:hover i{transform:translateX(-2px)}
+@media (max-width:1100px){
+ .hv__in{grid-template-columns:minmax(0,1fr) minmax(0,232px)}
+ .hv__w1,.hv__w2{font-size:clamp(3rem,7.4vw,4.6rem)}
+ .hv__card{width:min(100%,232px)}
+}
+@media (max-width:900px){
+ .hv__in{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;
+  min-height:100svh;padding:calc(44svh) 18px 26px}
+ .hv__figure{top:0;bottom:auto;height:46svh;aspect-ratio:auto;width:min(150vw,760px)}
+ .hv__fade{display:block;height:40%;background:linear-gradient(180deg,rgba(5,6,14,0) 0%,rgba(5,6,14,.5) 42%,rgba(5,6,14,.88) 78%,#05060E 100%)}
+ .hv__bg{object-fit:cover;object-position:50% 8%}
+ .hv__tint{background:radial-gradient(70% 50% at 50% 30%,rgba(139,92,246,.24),rgba(139,92,246,0) 70%),linear-gradient(180deg,rgba(5,6,14,0) 30%,rgba(5,6,14,.85) 62%,var(--bg) 88%)}
+ .hv__ring{width:min(64vw,300px);top:1%;inset-inline-start:auto;right:-14%}
+ .hv__v{inset-inline-start:auto;right:16%}
+ .hv__h{top:52%}
+ .hv__copy{order:1;max-width:none}
+ .hv__w1,.hv__w2{font-size:clamp(2.6rem,11.5vw,3.6rem)}
+ .hv__w3{font-size:1rem}
+ .hv__p{max-width:none}
+ .hv__card{order:2;align-self:flex-start;justify-self:start;width:min(100%,228px);padding:12px 14px 13px}
+ html[dir="ltr"] .hv__cardMeta{font-size:.66rem}
+ .hv__spark{height:34px;margin:9px 0 6px}
+ .hv__ctas{order:3;align-self:flex-start;justify-self:start;margin-top:2px;gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+ .hv__bg,.hv__h1,.hv__p,.hv__card,.hv__cta{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -541,26 +635,25 @@ html{scrollbar-color:#31354c #0A0B16;scrollbar-width:thin}
 </header>
 <main id="main">
 
-<section class="hero" id="top">
-  <img class="hero__bg" src="assets/hero-portrait-2880.webp" srcset="assets/hero-portrait-1600.webp 1600w, assets/hero-portrait-2880.webp 2880w" sizes="100vw" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
-  <div class="hero__stage">
-    <div class="hero__id">
-      <h1 class="hero__name">أسامة<br>أيمن</h1>
-      <p class="hero__role"><span class="hero__vr"></span><span>سوشيال ميديا سبشياليست<br>ومصمم جرافيك</span></p>
+<section class="hero hv" id="top">
+  <div class="hv__sky" aria-hidden="true"></div>
+  <div class="hv__grid" aria-hidden="true"><i class="hv__v"></i><i class="hv__h"></i><i class="hv__ring"></i></div>
+  <div class="hv__figure"><img class="hv__bg" src="assets/hero-portrait-2880.webp" srcset="assets/hero-portrait-1600.webp 1600w, assets/hero-portrait-2880.webp 2880w" sizes="100vw" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><div class="hv__fade" aria-hidden="true"></div></div>
+  <div class="hv__tint" aria-hidden="true"></div>
+  <div class="hv__in">
+    <div class="hv__copy">
+      <h1 class="hv__h1"><span class="hv__w1">أسامة</span><span class="hv__w2">أيمن</span><span class="hv__w3">مصمم جرافيك ومصور فيديو</span></h1>
+      <p class="hv__p">بعمل براندات الناس تفتكرها — هوية وباكيدجنج وفيديو وحملات لمطاعم ومتاجر وعيادات.</p>
     </div>
-    <p class="hero__tag">بعمل براندات<br>الناس تفتكرها.</p>
-    <div class="hero__cards">
-      <div class="hcard hcard--1"><span class="hcard__ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2A2.2 2.2 0 0 1 5.2 6h3.1c.62 0 1.2.26 1.62.72l.78.88c.42.46 1 .72 1.62.72h6.48A2.2 2.2 0 0 1 21 10.5v6.3A2.2 2.2 0 0 1 18.8 19H5.2A2.2 2.2 0 0 1 3 16.8V8.2Z"/></svg></span><b class="hcard__num"><span dir="ltr">210+</span></b><span class="hcard__lb">مشروع</span></div>
-      <div class="hcard hcard--2"><span class="hcard__ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l2.9 1.9"/></svg></span><b class="hcard__num"><span dir="ltr">6</span></b><span class="hcard__lb">سنين خبرة</span></div>
-    </div>
-  </div>
-  <div class="wrap hero__bar">
-    <div class="hero__b"><a class="btn btn--grad" href="#work">شوف شغلي</a><a class="btn btn--ghost" href="#contact">كلمني</a></div>
-    <div class="hero__stats">
-      <div class="st"><b class="num">210+</b><span>إجمالي المشاريع</span></div>
-      <div class="st"><b>70+</b><span>عميل</span></div>
-      <div class="st"><b>20+</b><span>تصنيف</span></div>
-      <div class="st"><b>6</b><span>سنين خبرة</span></div>
+    <aside class="hv__card">
+      <span class="hv__cardLab">مشروع منجز</span>
+      <svg class="hv__spark" viewBox="0 0 132 44" fill="none" aria-hidden="true"><path d="M2 35 L22 31 L42 33 L62 23 L82 26 L102 14 L130 7" stroke="url(#hvsp)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="hvsp" x1="0" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#3A9DFE"/></linearGradient></defs></svg>
+      <b class="hv__cardNum"><span dir="ltr">210+</span></b>
+      <span class="hv__cardMeta">70+ عميل · 20+ تصنيف · 6 سنين خبرة</span>
+    </aside>
+    <div class="hv__ctas">
+      <a class="hv__cta" href="#work"><span>شوف شغلي</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></i></a>
+      <a class="hv__cta2" href="#contact">كلمني</a>
     </div>
   </div>
 </section>
@@ -571,7 +664,7 @@ html{scrollbar-color:#31354c #0A0B16;scrollbar-width:thin}
     <h2 class="h2" data-ghost="ABOUT">مين أسامة</h2>
     <div class="abt__in">
       <div class="abt__txt">
-        <p class="abt__p">أنا أسامة أيمن، سوشيال ميديا سبشياليست ومصمم جرافيك، من سموحة في إسكندرية. خلّصت كلية الزراعة، جامعة إسكندرية، قسم Landscape Designing (2022 – 2026).</p>
+        <p class="abt__p">أنا أسامة أيمن، مصمم جرافيك ومصور فيديو، من سموحة في إسكندرية. خلّصت كلية الزراعة، جامعة إسكندرية، قسم Landscape Designing (2022 – 2026).</p>
         <p class="abt__p">اشتغلت مصمم جرافيك في وكالات، ومسكت ميديا وماركتنج في كيانين طلابيين، واشتغلت ميديا باير ومصور وويب ديزاينر لشركات في مصر وفي دبي.</p>
         <ul class="abt__tags" dir="ltr"><li>تصميم جرافيك</li><li>ميديا باينج</li><li>فيديو</li><li>واجهات</li><li>تصوير</li><li>إدارة حسابات</li><li>فيديوهات AI</li></ul>
       </div>
