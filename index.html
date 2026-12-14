@@ -115,7 +115,6 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none}
 @media (max-width:900px){.hero__in{grid-template-columns:1fr}.hero__media{order:-1;padding:14px 10px;max-width:min(88vw,430px);margin-inline:auto}.hero__shot{max-height:44vh}.hero__stats{gap:var(--s3)}}
 
 /* coverflow */
-.cfw{overflow:hidden}
 .cf{position:relative;height:clamp(300px,42vw,460px);margin-top:var(--s4);perspective:1400px}
 .cf__track{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 700ms var(--ease-out)}
 .cf__i{position:absolute;top:0;inset-inline-start:50%;width:clamp(200px,26vw,330px);height:100%;margin:0;
@@ -445,21 +444,8 @@ html{scroll-behavior:smooth}
 @media (max-width:760px){.mqband{margin-top:26px;padding:17px 0} .lg{font-size:11px;letter-spacing:.11em} .lgdot{margin:0 20px;width:4px;height:4px}}
 @media (prefers-reduced-motion:reduce){.mt{animation:none}}
 .th--vid img{top:44%!important;transform:translate(-50%,-50%)!important;width:86%;height:auto!important;aspect-ratio:16/9!important;object-fit:cover;border-radius:12px}.play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:4;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(5,6,14,.5);border:1px solid rgba(246,247,254,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#F6F7FE}.play svg{width:26px;height:26px}.ov__s video{width:100%;height:auto;display:block;background:#000;border-radius:inherit}.sw-caption .nm--long{font-size:.8em;line-height:1.15}
-.vsec .vgrid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}.vcard{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 18px 40px rgba(0,0,0,.45)}.vcard__v{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#05060E}@media (max-width:760px){.vcard{border-radius:14px}}.vcard__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(5,6,14,.5);border:1px solid rgba(246,247,254,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#F6F7FE;transition:opacity .25s,transform .25s}.vcard__play svg{width:34px;height:34px}.vcard.is-playing .vcard__play{opacity:0;pointer-events:none}@media (max-width:520px){.clink{padding:11px 13px;gap:10px}.clink .lab-mini{font-size:8.6px;letter-spacing:.04em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}.fsel{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:var(--maxw);margin:30px auto 0;padding:0 var(--pad)}
-.fsel__i{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);aspect-ratio:4/3}
-.fsel__i img{width:100%;height:100%;object-fit:contain;display:block;padding:10px;transition:transform .5s var(--ease-out)}
-@media (hover:hover){.fsel__i:hover img{transform:scale(1.03)}.fsel__i:hover{border-color:var(--line2)}}
-.fsel__i figcaption{position:absolute;inset-inline:0;bottom:0;padding:14px;background:linear-gradient(to top,rgba(5,6,14,.95),rgba(5,6,14,0) 72%)}
-.fsel__i b{display:block;font-size:.95rem;font-weight:600}
-.fsel__i .lab-mini{color:var(--rose)}
-@media (max-width:860px){.fsel{grid-template-columns:repeat(2,1fr);gap:14px}}
-@media (max-width:520px){.fsel{grid-template-columns:1fr}}
-/* featured: equal cards + contact: no panel */
-.fsel__i{aspect-ratio:4/3!important}
-.fsel__i img{object-fit:cover!important;padding:0!important;height:100%!important;width:100%!important}
-.fsel__i figcaption{inset-inline:0;bottom:0;padding:16px 16px 14px;min-height:78px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;background:linear-gradient(to top,rgba(5,6,14,.96),rgba(5,6,14,.55) 55%,rgba(5,6,14,0))}
-.fsel__i .lab-mini{order:-1}
-.cta__in{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+.vsec .vgrid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}.vcard{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 18px 40px rgba(0,0,0,.45)}.vcard__v{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#05060E}@media (max-width:760px){.vcard{border-radius:14px}}.vcard__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(5,6,14,.5);border:1px solid rgba(246,247,254,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#F6F7FE;transition:opacity .25s,transform .25s}.vcard__play svg{width:34px;height:34px}.vcard.is-playing .vcard__play{opacity:0;pointer-events:none}@media (max-width:520px){.clink{padding:11px 13px;gap:10px}.clink .lab-mini{font-size:8.6px;letter-spacing:.04em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.cta__in{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;padding-inline:var(--pad)!important}
 .cta{background:var(--bg)!important}
 
 /* overlay video full width + about wording */
@@ -478,7 +464,7 @@ html{scroll-behavior:smooth}
 .xp{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:16px 2px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .sk{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:16px 2px!important;grid-template-columns:56px 1fr!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .clink,.fld{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.cta__in{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.cta__in{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;padding-inline:var(--pad)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .cta{background:var(--bg)!important}
 @media (hover:hover){.clink:hover,.xp:hover{box-shadow:none!important;border-color:var(--line2)!important}.fld:focus-within{box-shadow:none!important;border-color:var(--blue)!important}}
 
@@ -537,7 +523,6 @@ html{scrollbar-color:#31354c #0A0B16;scrollbar-width:thin}
 
 /* tighten gap between experience and featured */
 #experience{padding-bottom:clamp(40px,4vw,56px)!important}
-#featured{padding-top:clamp(36px,4vw,48px)!important}
 </style>
 </head>
 <body>
@@ -623,15 +608,10 @@ html{scrollbar-color:#31354c #0A0B16;scrollbar-width:thin}
   </div>
 </section>
 
-<section class="cfw section" id="featured">
-  <div class="wrap"><p class="lab"><span>03</span> — FEATURED</p>
-  <h2 class="h2" data-ghost="FEATURED">من الأرشيف</h2></div>
-  <div class="fsel"><figure class="fsel__i"><img src="assets/t/brands--mirath-1.webp" alt="Mirath" loading="lazy" decoding="async"><figcaption><span class="lab-mini">براندات</span><b>Mirath</b></figcaption></figure><figure class="fsel__i"><img src="assets/t/brands--nsg-8.webp" alt="NSG" loading="lazy" decoding="async"><figcaption><span class="lab-mini">براندات</span><b>NSG</b></figcaption></figure><figure class="fsel__i"><img src="assets/t/dr--amira-elshafie-1.webp" alt="Amira Elshafie" loading="lazy" decoding="async"><figcaption><span class="lab-mini">عيادات</span><b>Amira Elshafie</b></figcaption></figure><figure class="fsel__i"><img src="assets/t/dr--mohamed-elshafie-1.webp" alt="Mohamed Elshafie" loading="lazy" decoding="async"><figcaption><span class="lab-mini">عيادات</span><b>Mohamed Elshafie</b></figcaption></figure><figure class="fsel__i"><img src="assets/t/store--dukkan-elkhaleej-1.webp" alt="Dukkan Elkhaleej" loading="lazy" decoding="async"><figcaption><span class="lab-mini">متاجر</span><b>Dukkan Elkhaleej</b></figcaption></figure><figure class="fsel__i"><img src="assets/t/events--drama-event-1.webp" alt="Drama Event" loading="lazy" decoding="async"><figcaption><span class="lab-mini">مناسبات</span><b>Drama Event</b></figcaption></figure></div>
-</section>
 <div class="mqband rv"><div class="mq" role="marquee" aria-label="brands"><div class="mt"><span class="lg">Mirath</span><i class="lgdot"></i><span class="lg">Nsg</span><i class="lgdot"></i><span class="lg">Nutrilife</span><i class="lgdot"></i><span class="lg">Oveo</span><i class="lgdot"></i><span class="lg">Reaayah</span><i class="lgdot"></i><span class="lg">Hoist</span><i class="lgdot"></i><span class="lg">Pro Fit</span><i class="lgdot"></i><span class="lg">Dukkan Elkhaleej</span><i class="lgdot"></i><span class="lg">Ezz Elarab</span><i class="lgdot"></i><span class="lg">Magic Store</span><i class="lgdot"></i><span class="lg">Pellero</span><i class="lgdot"></i><span class="lg">X Shop</span><i class="lgdot"></i><span class="lg">Crepe Cast</span><i class="lgdot"></i><span class="lg">Fetera</span><i class="lgdot"></i><span class="lg">Pizza Millano</span><i class="lgdot"></i><span class="lg">Osca</span><i class="lgdot"></i><span class="lg">Go World</span><i class="lgdot"></i><span class="lg">Trplex</span><i class="lgdot"></i><span class="lg">Mirath</span><i class="lgdot"></i><span class="lg">Nsg</span><i class="lgdot"></i><span class="lg">Nutrilife</span><i class="lgdot"></i><span class="lg">Oveo</span><i class="lgdot"></i><span class="lg">Reaayah</span><i class="lgdot"></i><span class="lg">Hoist</span><i class="lgdot"></i><span class="lg">Pro Fit</span><i class="lgdot"></i><span class="lg">Dukkan Elkhaleej</span><i class="lgdot"></i><span class="lg">Ezz Elarab</span><i class="lgdot"></i><span class="lg">Magic Store</span><i class="lgdot"></i><span class="lg">Pellero</span><i class="lgdot"></i><span class="lg">X Shop</span><i class="lgdot"></i><span class="lg">Crepe Cast</span><i class="lgdot"></i><span class="lg">Fetera</span><i class="lgdot"></i><span class="lg">Pizza Millano</span><i class="lgdot"></i><span class="lg">Osca</span><i class="lgdot"></i><span class="lg">Go World</span><i class="lgdot"></i><span class="lg">Trplex</span><i class="lgdot"></i><span class="lg">Mirath</span><i class="lgdot"></i><span class="lg">Nsg</span><i class="lgdot"></i><span class="lg">Nutrilife</span><i class="lgdot"></i><span class="lg">Oveo</span><i class="lgdot"></i><span class="lg">Reaayah</span><i class="lgdot"></i><span class="lg">Hoist</span><i class="lgdot"></i><span class="lg">Pro Fit</span><i class="lgdot"></i><span class="lg">Dukkan Elkhaleej</span><i class="lgdot"></i><span class="lg">Ezz Elarab</span><i class="lgdot"></i><span class="lg">Magic Store</span><i class="lgdot"></i><span class="lg">Pellero</span><i class="lgdot"></i><span class="lg">X Shop</span><i class="lgdot"></i><span class="lg">Crepe Cast</span><i class="lgdot"></i><span class="lg">Fetera</span><i class="lgdot"></i><span class="lg">Pizza Millano</span><i class="lgdot"></i><span class="lg">Osca</span><i class="lgdot"></i><span class="lg">Go World</span><i class="lgdot"></i><span class="lg">Trplex</span><i class="lgdot"></i><span class="lg">Mirath</span><i class="lgdot"></i><span class="lg">Nsg</span><i class="lgdot"></i><span class="lg">Nutrilife</span><i class="lgdot"></i><span class="lg">Oveo</span><i class="lgdot"></i><span class="lg">Reaayah</span><i class="lgdot"></i><span class="lg">Hoist</span><i class="lgdot"></i><span class="lg">Pro Fit</span><i class="lgdot"></i><span class="lg">Dukkan Elkhaleej</span><i class="lgdot"></i><span class="lg">Ezz Elarab</span><i class="lgdot"></i><span class="lg">Magic Store</span><i class="lgdot"></i><span class="lg">Pellero</span><i class="lgdot"></i><span class="lg">X Shop</span><i class="lgdot"></i><span class="lg">Crepe Cast</span><i class="lgdot"></i><span class="lg">Fetera</span><i class="lgdot"></i><span class="lg">Pizza Millano</span><i class="lgdot"></i><span class="lg">Osca</span><i class="lgdot"></i><span class="lg">Go World</span><i class="lgdot"></i><span class="lg">Trplex</span><i class="lgdot"></i></div></div></div>
 <section class="work section" id="work">
   <div class="wrap">
-    <p class="lab"><span>04</span> — SELECTED WORK</p>
+    <p class="lab"><span>03</span> — SELECTED WORK</p>
     <h2 class="h2" data-ghost="WORK">كل الشغل</h2>
     <p class="lead">47 مشروع في +20 تصنيف. دوس على أي فولدر تشوفه.</p>
     <div class="chips"><button class="chip is-on" data-cat="all">الكل</button><button class="chip" data-cat="brands">براندات</button><button class="chip" data-cat="dr">عيادات</button><button class="chip" data-cat="gym">جيم</button><button class="chip" data-cat="store">متاجر</button><button class="chip" data-cat="cafe">مطاعم وكافيهات</button><button class="chip" data-cat="travel">سفر</button><button class="chip" data-cat="others">منوّع</button><button class="chip" data-cat="events">مناسبات</button><button class="chip" data-cat="actors">ممثلين</button></div>
@@ -1016,7 +996,7 @@ html{scrollbar-color:#31354c #0A0B16;scrollbar-width:thin}
 
 <section class="vsec section" id="video">
   <div class="wrap">
-    <p class="lab"><span>05</span> — VIDEO SAMPLES</p>
+    <p class="lab"><span>04</span> — VIDEO SAMPLES</p>
     <h2 class="h2" data-ghost="VIDEO">فيديوغرافي</h2>
     <p class="lead">عينة من شغل تصوير الفيديو. دوس على الفيديو يتشغّل في مكانه.</p>
     <div class="vgrid">
@@ -1028,7 +1008,7 @@ html{scrollbar-color:#31354c #0A0B16;scrollbar-width:thin}
 </section>
 <section class="skills section" id="skills">
   <div class="wrap">
-    <p class="lab"><span>06</span> — EXPERTISE</p>
+    <p class="lab"><span>05</span> — EXPERTISE</p>
     <h2 class="h2" data-ghost="EXPERTISE">مجالات الخبرة</h2>
     <ul class="skl"><li class="sk rv"><span class="sk__n">01</span><div><h3>جرافيك ديزاين</h3><p>هوية وباكيدجنج وسوشيال ميديا.</p></div></li><li class="sk rv"><span class="sk__n">02</span><div><h3>ميديا باينج</h3><p>حملات مدفوعة وأتابع النتيجة.</p></div></li><li class="sk rv"><span class="sk__n">03</span><div><h3>فيديوغرافي</h3><p>تصوير ومونتاج.</p></div></li><li class="sk rv"><span class="sk__n">04</span><div><h3>ويب ديزاين UI/UX</h3><p>تصميم واجهات وتجربة مستخدم.</p></div></li><li class="sk rv"><span class="sk__n">05</span><div><h3>فوتوغرافي</h3><p>تصوير منتجات وبورتريهات.</p></div></li><li class="sk rv"><span class="sk__n">06</span><div><h3>أكاونت مانجمنت</h3><p>بمسك حسابات العملاء.</p></div></li><li class="sk rv"><span class="sk__n">07</span><div><h3>فيديوهات AI</h3><p>فيديوهات بالـAI.</p></div></li></ul>
   </div>
@@ -1036,7 +1016,7 @@ html{scrollbar-color:#31354c #0A0B16;scrollbar-width:thin}
 
 <section class="proc section" id="process">
   <div class="wrap">
-    <p class="lab"><span>07</span> — PROCESS</p>
+    <p class="lab"><span>06</span> — PROCESS</p>
     <h2 class="h2" data-ghost="PROCESS">طريقة الشغل</h2>
     <div class="proc__wrap">
       <svg class="proc__line" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 H1000" /></svg>
@@ -1048,7 +1028,7 @@ html{scrollbar-color:#31354c #0A0B16;scrollbar-width:thin}
 <section class="cta section" id="contact">
   <div class="sparks" aria-hidden="true"><i style="--x:8%;--y:20%;--d:56ms"></i><i style="--x:18%;--y:72%;--d:126ms"></i><i style="--x:30%;--y:35%;--d:210ms"></i><i style="--x:46%;--y:80%;--d:322ms"></i><i style="--x:58%;--y:18%;--d:406ms"></i><i style="--x:68%;--y:60%;--d:476ms"></i><i style="--x:78%;--y:30%;--d:546ms"></i><i style="--x:88%;--y:70%;--d:616ms"></i><i style="--x:94%;--y:42%;--d:658ms"></i><i style="--x:12%;--y:55%;--d:84ms"></i><i style="--x:36%;--y:12%;--d:252ms"></i><i style="--x:52%;--y:48%;--d:364ms"></i></div>
   <div class="wrap cta__in">
-    <p class="lab"><span>08</span> — CONTACT</p>
+    <p class="lab"><span>07</span> — CONTACT</p>
     <h2 class="h2" data-ghost="CONTACT">عندك مشروع؟ <span class="grad">ابعتهولي.</span></h2>
     <div class="cta__l">
       <p class="cta__sub">ابعتهولي وأرد عليك في نفس اليوم.</p>
