@@ -295,22 +295,19 @@ html[dir="ltr"] .xp__dt,html[dir="ltr"] .lab-mini{letter-spacing:.06em}
 .cta__sub{margin:calc(-1 * var(--s3)) 0 var(--s4);color:var(--dim);font-size:clamp(1rem,1.4vw,1.15rem)}
 
 /* hero v3 — full-bleed photo */
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:100svh}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(26% 46% at 50% 58%,rgba(150,110,245,.36),rgba(150,110,245,0) 74%),radial-gradient(46% 20% at 50% 98%,rgba(139,92,246,.26),rgba(139,92,246,0) 72%)}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;background:radial-gradient(58% 62% at 78% 24%,rgba(120,70,220,.44),rgba(120,70,220,0) 68%),radial-gradient(46% 56% at 12% 38%,rgba(34,96,168,.22),rgba(34,96,168,0) 70%),radial-gradient(52% 34% at 50% 100%,rgba(120,74,210,.32),rgba(120,74,210,0) 74%),var(--bg)}
 .hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%;z-index:0}
 .hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
  background:
- linear-gradient(to bottom,#05060E 0%,rgba(5,6,14,.55) 9%,rgba(5,6,14,0) 24%),
- linear-gradient(to top,#05060E 0%,rgba(5,6,14,.55) 12%,rgba(5,6,14,0) 34%),
- linear-gradient(to right,#05060E 0%,rgba(5,6,14,.4) 10%,rgba(5,6,14,0) 26%),
- linear-gradient(to left,#05060E 0%,rgba(5,6,14,.4) 10%,rgba(5,6,14,0) 26%)}
+ linear-gradient(to bottom,#05060E 0%,rgba(5,6,14,.6) 3.5%,rgba(5,6,14,0) 9%),
+ linear-gradient(to top,#05060E 0%,rgba(5,6,14,.55) 5%,rgba(5,6,14,0) 17%)}
 .hero__stage{z-index:2}
 .hero__bar{position:relative;z-index:2}
 @media (max-width:900px){
  .hero{display:block;min-height:100svh}
- .hero__bg{position:absolute;top:0;left:0;right:0;bottom:auto;width:100%;height:56svh;object-fit:cover;object-position:50% 28%}
- .hero::after{background:
-  linear-gradient(to bottom,#05060E 0%,rgba(5,6,14,.45) 6%,rgba(5,6,14,0) 20%),
-  linear-gradient(to top,#05060E 0%,rgba(5,6,14,.85) 8%,rgba(5,6,14,0) 26%)}
+ .hero__bg{position:absolute;top:0;left:0;right:0;bottom:auto;width:100%;height:56svh;object-fit:cover;object-position:50% 28%;-webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,#000 76%,transparent 100%)}
+ .hero::after{background:linear-gradient(to bottom,#05060E 0%,rgba(5,6,14,.5) 3%,rgba(5,6,14,0) 8%)}
  .hero__stage{padding:calc(56svh + 20px) 18px 0;min-height:0}
  .hero__name{font-size:clamp(2.6rem,12vw,3.4rem)}
  .hero__bar{flex-direction:column;align-items:stretch;gap:22px;padding:26px 18px 44px}
@@ -348,6 +345,23 @@ html{scroll-behavior:smooth}
  .hcard{position:static;animation:none;padding:11px 13px;border-radius:14px;gap:7px;min-width:0}
  .hcard__ic{width:29px;height:29px;border-radius:9px}
  .hcard__num{font-size:1.18rem} .hcard__lb{font-size:.66rem}
+}
+/* hero entrance — keyframe shapes matched to karimmade.com */
+@keyframes heroPortraitIn{from{opacity:.18;transform:scale(.969)}to{opacity:1;transform:none}}
+@keyframes heroEditorialIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes heroArriveIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroFadeIn{from{opacity:0}to{opacity:1}}
+.hero__bg{animation:heroPortraitIn 1.05s cubic-bezier(.22,.61,.36,1) both}
+.hero__name{animation:heroEditorialIn .95s cubic-bezier(.22,.61,.36,1) .10s both}
+.hero__role{animation:heroEditorialIn .9s cubic-bezier(.22,.61,.36,1) .20s both}
+.hero__tag{animation:heroEditorialIn .95s cubic-bezier(.22,.61,.36,1) .30s both}
+.hero__bar{animation:heroArriveIn .85s cubic-bezier(.22,.61,.36,1) .42s both}
+@media (min-width:901px){
+ .hcard{animation:floaty 7s ease-in-out infinite,heroFadeIn .9s ease-out .45s both}
+ .hcard--2{animation-delay:-3.5s,.58s}
+}
+@media (prefers-reduced-motion:reduce){
+ .hero__bg,.hero__name,.hero__role,.hero__tag,.hero__bar,.hcard{animation:none!important}
 }
 /* ===== shared glass — values measured from karimmade.com ===== */
 :root{
@@ -539,7 +553,7 @@ html{scrollbar-color:#31354c #0A0B16;scrollbar-width:thin}
 <main id="main">
 
 <section class="hero" id="top">
-  <img class="hero__bg" src="assets/hero-bg-2880.webp" srcset="assets/hero-bg-1600.webp 1600w, assets/hero-bg-2880.webp 2880w" sizes="100vw" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+  <img class="hero__bg" src="assets/hero-portrait-2880.webp" srcset="assets/hero-portrait-1600.webp 1600w, assets/hero-portrait-2880.webp 2880w" sizes="100vw" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
   <div class="hero__stage">
     <div class="hero__id">
       <h1 class="hero__name">أسامة<br>أيمن</h1>
@@ -1220,13 +1234,7 @@ setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('is-in')),2200);
   var bar=document.createElement('i'); bar.className='nav__prog'; document.body.appendChild(bar);
   function prog(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight;
     bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')'; }
-  // parallax hero
-  var bg=document.querySelector('.hero__bg');
-  var pr=false;
-  function onScroll(){ prog();
-    if(bg){ if(!pr){ pr=true; requestAnimationFrame(function(){ var y=Math.min(scrollY,900);
-      if(innerWidth>900) bg.style.transform='translate3d(0,'+(y*0.07)+'px,0) scale(1.1)'; else bg.style.transform='none'; pr=false; }); } }
-  }
+  function onScroll(){ prog(); }
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
   // counters
   var nums=document.querySelectorAll('.hero__stats b');
