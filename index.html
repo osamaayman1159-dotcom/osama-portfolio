@@ -282,9 +282,7 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none}
 .th img{height:calc(var(--card-h) * 1.06);width:calc(var(--card-h) * 0.848);aspect-ratio:auto;top:44%}
 
 /* motion */
-.rv{opacity:0;transform:translateY(14px);transition:opacity var(--dur-3) var(--ease-out),transform var(--dur-3) var(--ease-out)}
-.rv.is-in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.proc__line path{stroke-dashoffset:0}}
+/* .rv reveal removed: the motion engine at the end of the page owns the reveals */@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.proc__line path{stroke-dashoffset:0}}
 
 /* hero v2 — Karim layout */
 .nav__pill{max-width:940px}
@@ -825,7 +823,55 @@ html[dir="rtl"] .hv__h1 .hv__w1,html[dir="rtl"] .hv__h1 .hv__w2{white-space:nowr
 .intro__w.on{opacity:1;transform:none}
 html.intro-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.intro{transition:none}.intro__w{transition:none}}
-</style>
+
+/* ===== motion v1 — entrance after the intro, scroll reveals, light hover ===== */
+:root{--mv-y:24px;--mv-dur:.6s;--mv-ease:cubic-bezier(.22,.61,.36,1)}
+
+/* reveal targets: hidden from the first paint, revealed once, never again */
+html.mv-on .mv{opacity:0;transform:translate3d(0,var(--mv-y),0);
+ transition:opacity var(--mv-dur) var(--mv-ease) var(--mv-d,0ms),transform var(--mv-dur) var(--mv-ease) var(--mv-d,0ms)}
+html.mv-on .mv.is-in{opacity:1;transform:none}
+html.mv-on .mv.is-in.is-out{opacity:0;transform:scale(.965)}
+
+/* hero + nav: one entrance, gated on the intro leaving (0.7s total, then it stays put) */
+html.mv-on:not(.intro-done) .nav,
+html.mv-on:not(.intro-done) .hv__h1,
+html.mv-on:not(.intro-done) .hv__role,
+html.mv-on:not(.intro-done) .hv__p,
+html.mv-on:not(.intro-done) .hv__card,
+html.mv-on:not(.intro-done) .hv__ctas,
+html.mv-on:not(.intro-done) .hv__bg{animation:none!important;opacity:0}
+@keyframes mvHeroIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+html.intro-done .nav{animation:mvHeroIn .46s var(--mv-ease) 0ms both}
+html.intro-done .hv__h1{animation:mvHeroIn .46s var(--mv-ease) 40ms both}
+html.intro-done .hv__role{animation:mvHeroIn .46s var(--mv-ease) 90ms both}
+html.intro-done .hv__p{animation:mvHeroIn .46s var(--mv-ease) 140ms both}
+html.intro-done .hv__card{animation:mvHeroIn .46s var(--mv-ease) 190ms both}
+html.intro-done .hv__ctas{animation:mvHeroIn .46s var(--mv-ease) 240ms both}
+html.intro-done .hv__bg{animation:mvHeroIn .5s var(--mv-ease) 0ms both}
+html.intro-done .hv__cta{animation:none!important}
+
+/* light hover on the cards that had none (mouse only) */
+@media (hover:hover){
+ .sk{transition:background .3s var(--mv-ease),border-bottom-color .3s var(--mv-ease)}
+ .sk:hover{background:rgba(246,247,254,.035)!important;border-bottom-color:rgba(246,247,254,.26)!important}
+ .stp{transition:transform .35s var(--mv-ease)}
+ .stp:hover{transform:translateY(-2px)}
+ .stp:hover h3{color:var(--ink,#fff)}
+ .vcard{transition:transform .45s var(--mv-ease),box-shadow .45s var(--mv-ease)}
+ .vcard:hover{transform:translateY(-3px);box-shadow:0 26px 54px rgba(0,0,0,.55)}
+ .vcard:hover .vcard__play{transform:translate(-50%,-50%) scale(1.06)}
+}
+@media (prefers-reduced-motion:reduce){
+ html.mv-on .mv,html.mv-on .mv.is-in{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+ html:not(.intro-done) .nav,html:not(.intro-done) .hv__h1,html:not(.intro-done) .hv__role,
+ html:not(.intro-done) .hv__p,html:not(.intro-done) .hv__card,html:not(.intro-done) .hv__ctas,
+ html:not(.intro-done) .hv__bg{opacity:1!important}
+ html.intro-done .nav,html.intro-done .hv__h1,html.intro-done .hv__role,html.intro-done .hv__p,
+ html.intro-done .hv__card,html.intro-done .hv__ctas,html.intro-done .hv__bg{animation:none!important}
+ .stp:hover,.vcard:hover{transform:none}
+}
+</style><script>/* motion: keep the reveal targets hidden from the first paint; the engine clears this */document.documentElement.classList.add('mv-on');setTimeout(function(){if(!window.__mv)document.documentElement.classList.remove('mv-on')},3000)</script>
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true"><span class="intro__w" id="introW">hello</span></div>
@@ -1377,8 +1423,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* reveals */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
-$$('.rv').forEach(e=>io.observe(e));
+/* scroll reveals run from the motion engine at the end of the page */
 
 /* process line */
 const proc=$('.proc');
@@ -1497,7 +1542,7 @@ $$('.sw-visual').forEach(f=>{
     f.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
     f.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
 });
-setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('is-in')),2200);
+/* the old 2.2s force-reveal is gone: reveals now wait for the scroll */
 
 /* language switch: remembers the exact spot so the other language opens where you were */
 (function(){var k='osama-lang',posKey='osama-pos',cur=document.documentElement.lang;
@@ -1699,18 +1744,110 @@ setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('is-in')),2200);
 
 <script>/* intro overlay */
 (function(){var el=document.getElementById('intro'),w=document.getElementById('introW');
-if(!el||!w)return;
+if(!el||!w){document.documentElement.classList.add('intro-done');return;}
 var words=['hello','\u0645\u0631\u062d\u0628\u0627','bonjour','hola','ciao','hallo','\u3053\u3093\u306b\u3061\u306f','\u043f\u0440\u0438\u0432\u0435\u0442','merhaba','\u0633\u0644\u0627\u0645'];
 var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('intro-on');
 w.textContent=words[0];w.classList.add('on');
-function done(){document.documentElement.classList.remove('intro-on');el.classList.add('is-out');
- setTimeout(function(){el.remove()},460);}
+function done(){document.documentElement.classList.remove('intro-on');
+ document.documentElement.classList.add('intro-done');el.classList.add('is-out');
+ setTimeout(function(){el.remove()},460);
+ try{document.dispatchEvent(new CustomEvent('mv:intro'));}catch(e){}}
 if(rm){setTimeout(done,240);return;}
 var i=0,iv=setInterval(function(){i++;
  if(i>=words.length){clearInterval(iv);setTimeout(done,140);return;}
  w.classList.remove('on');
  setTimeout(function(){w.textContent=words[i];w.classList.add('on')},80);},160);
 })();</script>
+
+<script>
+/* ===== motion v1 — reveal on scroll, work-grid stagger, one-shot counters ===== */
+(function(){
+  window.__mv=true;
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SEL=['.section .lab','.section .h2','.section .lead','.chips','.abt__txt > *','.abt__facts > li',
+           '.proj','.sk','.stp','.vcard','.cta__sub','.cta__side .clink','.fld','.form__foot',
+           '.foot__row','.foot__btm','.mqband','.xps__stage'].join(',');
+  var all=[];
+  Array.prototype.forEach.call(document.querySelectorAll(SEL),function(el){
+    if(el.closest('.hv')||el.closest('.intro')) return;
+    if(el.classList.contains('mv')) return;
+    el.classList.add('mv');
+    all.push(el);
+  });
+  if(RM||!('IntersectionObserver' in window)) return;   /* nothing hidden without .mv */
+
+  var io=new IntersectionObserver(function(entries){
+    var batch=entries.filter(function(e){return e.isIntersecting;});
+    if(!batch.length) return;
+    batch.sort(function(a,b){ return (a.target.compareDocumentPosition(b.target)&4)?-1:1; });
+    batch.forEach(function(e,i){
+      io.unobserve(e.target);
+      reveal(e.target,Math.min(i,6)*55);
+    });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+
+  /* the pinned experience stage comes in early, before the section reaches the top */
+  var earlyIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ earlyIO.unobserve(e.target); reveal(e.target,0); } });
+  },{threshold:0,rootMargin:'0px 0px 18% 0px'});
+
+  function reveal(el,delay){
+    el.style.setProperty('--mv-d',(delay||0)+'ms');
+    el.classList.add('is-in');
+    var done=false;
+    function clean(){
+      if(done) return; done=true;
+      el.classList.remove('mv','is-in');
+      el.style.removeProperty('--mv-d');
+    }
+    el.addEventListener('transitionend',function(e){
+      if(e.target===el&&(e.propertyName==='opacity'||e.propertyName==='transform')) clean();
+    });
+    setTimeout(clean,780+(delay||0));
+  }
+
+  var started=false;
+  function start(){
+    if(started) return; started=true;
+    all.forEach(function(el){
+      if(el.classList.contains('xps__stage')||el.matches('.xps__stage')){ earlyIO.observe(el); }
+      else { io.observe(el); }
+    });
+    countHero();
+  }
+  document.addEventListener('mv:intro',start);
+  if(document.documentElement.classList.contains('intro-done')) start();
+  setTimeout(start,4000);
+
+  /* 210+ counts up once, when the hero card is actually on screen */
+  function countHero(){
+    var el=document.querySelector('.hv__cardNum'); if(!el) return;
+    var node=el.querySelector('[dir="ltr"]')||el;
+    var m=node.textContent.replace(/\s+/g,'').match(/^(\d+)(.*)$/); if(!m) return;
+    var end=parseInt(m[1],10),suf=m[2]||'';
+    if(RM||end<2) return;
+    var fired=false;
+    function run(){
+      if(fired) return; fired=true;
+      var t0=null,dur=900;
+      node.textContent='0'+suf;
+      function step(ts){
+        if(!t0)t0=ts;
+        var k=Math.min(1,(ts-t0)/dur);
+        node.textContent=Math.round(end*(1-Math.pow(1-k,3)))+suf;
+        if(k<1) requestAnimationFrame(step); else node.textContent=end+suf;
+      }
+      setTimeout(function(){requestAnimationFrame(step)},210);
+    }
+    if('IntersectionObserver' in window){
+      var cio=new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ cio.unobserve(e.target); run(); } });
+      },{threshold:.5});
+      cio.observe(el);
+    } else { run(); }
+  }
+})();
+</script>
 </body>
 </html>
