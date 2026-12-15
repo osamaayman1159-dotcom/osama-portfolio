@@ -727,6 +727,23 @@ html.restoring body{opacity:0!important;transition:none!important}
 /* hero name (ar): keep each word whole and stop the two alefs stacking between the lines */
 html[dir="rtl"] .hv__h1{line-height:1.08;overflow-wrap:normal;word-break:keep-all}
 html[dir="rtl"] .hv__h1 .hv__w1,html[dir="rtl"] .hv__h1 .hv__w2{white-space:nowrap}
+
+/* work filters: each chip uses the nav "Let's talk" button style */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:26px 0 30px}
+.chip{display:inline-flex;align-items:center;justify-content:center;
+ min-height:34px;padding:0 15px;border-radius:999px;white-space:nowrap;
+ font-family:'IBM Plex Sans Arabic','Rubik',system-ui,sans-serif;
+ font-size:.8rem;font-weight:600;letter-spacing:.01em;line-height:1;
+ color:rgba(246,247,254,.62);
+ background:none!important;border:1px solid rgba(246,247,254,.26)!important;
+ box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ transition:color var(--dur-2) var(--ease-out),border-color var(--dur-2) var(--ease-out),background var(--dur-2) var(--ease-out)}
+.chip:hover{color:#F6F7FE;border-color:rgba(246,247,254,.55)!important;background:rgba(246,247,254,.05)!important;box-shadow:none!important}
+.chip.is-on{color:#05060E;background:#F6F7FE!important;border-color:transparent!important;font-weight:600}
+@media (max-width:860px){
+ .chips{gap:7px;margin:20px 0 24px}
+ .chip{min-height:32px;padding:0 12px;font-size:.74rem}
+}
 </style>
 </head>
 <body>
