@@ -724,6 +724,9 @@ html.restoring body{opacity:0!important;transition:none!important}
 @media (max-width:900px){.xp::after{display:none}}
 .nav__in{flex:1 1 auto;min-width:0}
 .nav__l{margin-inline:auto}
+/* hero name (ar): keep each word whole and stop the two alefs stacking between the lines */
+html[dir="rtl"] .hv__h1{line-height:1.08;overflow-wrap:normal;word-break:keep-all}
+html[dir="rtl"] .hv__h1 .hv__w1,html[dir="rtl"] .hv__h1 .hv__w2{white-space:nowrap}
 </style>
 </head>
 <body>
