@@ -707,6 +707,10 @@ html.restoring body{opacity:0!important;transition:none!important}
  [dir="ltr"] .proc .stp{padding:0 0 0 26px}
  [dir="ltr"] .proc .stp__dot{right:auto;left:-5px}
 }
+/* section ghost words: watermark at the far end of the heading line, never under the words */
+.h2[data-ghost]::before{inset-inline-start:auto;inset-inline-end:0;top:-.22em;font-size:1.5em;letter-spacing:.02em;
+ -webkit-text-stroke:1px color-mix(in oklab,#F6F7FE 9%,transparent)}
+.h2[data-ghost="VIDEO"]::before{font-size:1.95em;top:-.26em;letter-spacing:.02em}
 </style>
 </head>
 <body>
