@@ -747,6 +747,37 @@ html[dir="rtl"] .hv__h1 .hv__w1,html[dir="rtl"] .hv__h1 .hv__w2{white-space:nowr
  .chips{gap:7px;margin:20px 0 24px}
  .chip{min-height:32px;padding:0 12px;font-size:.74rem}
 }
+
+/* experience v2 — stacked years, the row in the middle of the screen is sharp */
+.xps__list{list-style:none;margin:clamp(18px,3vw,34px) 0 0;padding:0}
+.xps__i{display:grid;grid-template-columns:1.2em auto minmax(0,1fr);
+ align-items:center;gap:clamp(10px,1.6vw,22px);padding:clamp(4px,.8vw,9px) 0}
+.xps__arw::before{content:"\2192"}
+html[dir="rtl"] .xps__arw::before{content:"\2190"}
+.xps__arw{font-size:clamp(16px,1.7vw,24px);line-height:1;color:var(--fg);opacity:0;
+ transform:translateX(-.35em);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.xps__yr{font-family:'Inter','Rubik',system-ui,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;
+ font-size:clamp(2.5rem,6vw,4.4rem);line-height:.9;letter-spacing:-.045em;
+ color:rgba(246,247,254,.34);filter:blur(2.5px);
+ transition:color .3s var(--ease-out),filter .3s var(--ease-out)}
+.xps__b{min-width:0;padding-block:.1em}
+.xps__r{margin:0;font-size:clamp(.98rem,1.1vw,1.12rem);font-weight:600;line-height:1.25;color:var(--fg)}
+.xps__m{margin:5px 0 0;font-size:clamp(.78rem,.86vw,.86rem);line-height:1.35;color:var(--dim);
+ display:flex;flex-wrap:wrap;gap:.2em .7em;align-items:baseline}
+.xps__co{color:var(--dim)}
+.xps__dt{font-family:'JetBrains Mono',monospace;font-size:.86em;letter-spacing:.02em;color:var(--dim3);white-space:nowrap}
+.xps__i.is-hot .xps__yr{color:var(--fg);filter:none}
+.xps__i.is-hot .xps__arw{opacity:1;transform:none}
+@media (max-width:900px){
+ .xps__i{grid-template-columns:1em auto minmax(0,1fr);gap:8px;padding:7px 0}
+ .xps__yr{font-size:clamp(1.9rem,10.5vw,2.6rem)}
+ .xps__m{font-size:.76rem}
+}
+@media (prefers-reduced-motion:reduce){
+ .xps__yr{filter:none;color:var(--fg)}
+ .xps__arw{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -812,21 +843,21 @@ html[dir="rtl"] .hv__h1 .hv__w1,html[dir="rtl"] .hv__h1 .hv__w2{white-space:nowr
   <div class="wrap">
     <p class="lab"><span>02</span> — EXPERIENCE</p>
     <h2 class="h2" data-ghost="EXPERIENCE">الخبرة</h2>
-    <ol class="xp__list">
-<li class="xp"><div class="xp__b"><h3>Senior Graphic Designer</h3><span class="xp__co">Big Names Agency</span></div><span class="xp__dt lab-mini">سبتمبر 2026 – الآن</span></li>
-<li class="xp"><div class="xp__b"><h3>Senior Graphic Designer</h3><span class="xp__co">Tribus Media Agency</span></div><span class="xp__dt lab-mini">يوليو – سبتمبر 2026</span></li>
-<li class="xp"><div class="xp__b"><h3>Mid-level Graphic Designer</h3><span class="xp__co">Bassam Media Agency</span></div><span class="xp__dt lab-mini">ديسمبر 2025 – يوليو 2026</span></li>
-<li class="xp"><div class="xp__b"><h3>Media Buyer & Photographer</h3><span class="xp__co">Turkish House Gallery</span></div><span class="xp__dt lab-mini">يوليو – نوفمبر 2025</span></li>
-<li class="xp"><div class="xp__b"><h3>Event Coordinator</h3><span class="xp__co">Steps into Field Project</span></div><span class="xp__dt lab-mini">يونيو 2025 – أكتوبر 2025</span></li>
-<li class="xp"><div class="xp__b"><h3>Media Buyer & Web Designer</h3><span class="xp__co">Consult Me Law Firm — دبي</span></div><span class="xp__dt lab-mini">مايو – أكتوبر 2025</span></li>
-<li class="xp"><div class="xp__b"><h3>Media Buyer & Graphic Designer</h3><span class="xp__co">Vetra Academy</span></div><span class="xp__dt lab-mini">مايو – يوليو 2025</span></li>
-<li class="xp"><div class="xp__b"><h3>Vice Head of Media</h3><span class="xp__co">حفل تخرج 79 كلية الزراعة</span></div><span class="xp__dt lab-mini">أكتوبر 2024 – يناير 2025</span></li>
-<li class="xp"><div class="xp__b"><h3>Social Media Coordinator</h3><span class="xp__co">اتحاد طلاب كلية الزراعة</span></div><span class="xp__dt lab-mini">سبتمبر – ديسمبر 2024</span></li>
-<li class="xp"><div class="xp__b"><h3>Head of Media & Marketing</h3><span class="xp__co">CDT Center — كلية الزراعة</span></div><span class="xp__dt lab-mini">يونيو 2024 – نوفمبر 2025</span></li>
-<li class="xp"><div class="xp__b"><h3>Vice Head of Media & Marketing</h3><span class="xp__co">Steps into Field</span></div><span class="xp__dt lab-mini">يونيو – سبتمبر 2024</span></li>
-<li class="xp"><div class="xp__b"><h3>Head of Media & Marketing</h3><span class="xp__co">Target Family</span></div><span class="xp__dt lab-mini">سبتمبر 2023 – نوفمبر 2025</span></li>
-<li class="xp"><div class="xp__b"><h3>Graphic Designer</h3><span class="xp__co">Dr. Mahmoud Sanad / Pharos Academy</span></div><span class="xp__dt lab-mini">فبراير 2021 – أغسطس 2024</span></li>
-<li class="xp"><div class="xp__b"><h3>Sales Rep</h3><span class="xp__co">Mohamed Mahfouz Agency</span></div><span class="xp__dt lab-mini">فبراير 2018 – مايو 2021</span></li>
+    <ol class="xps__list">
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2026</span><div class="xps__b"><h3 class="xps__r">Senior Graphic Designer</h3><p class="xps__m"><span class="xps__co">Big Names Agency</span><span class="xps__dt">سبتمبر 2026 – الآن</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2026</span><div class="xps__b"><h3 class="xps__r">Senior Graphic Designer</h3><p class="xps__m"><span class="xps__co">Tribus Media Agency</span><span class="xps__dt">يوليو – سبتمبر 2026</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2025</span><div class="xps__b"><h3 class="xps__r">Mid-level Graphic Designer</h3><p class="xps__m"><span class="xps__co">Bassam Media Agency</span><span class="xps__dt">ديسمبر 2025 – يوليو 2026</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2025</span><div class="xps__b"><h3 class="xps__r">Media Buyer & Photographer</h3><p class="xps__m"><span class="xps__co">Turkish House Gallery</span><span class="xps__dt">يوليو – نوفمبر 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2025</span><div class="xps__b"><h3 class="xps__r">Event Coordinator</h3><p class="xps__m"><span class="xps__co">Steps into Field Project</span><span class="xps__dt">يونيو 2025 – أكتوبر 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2025</span><div class="xps__b"><h3 class="xps__r">Media Buyer & Web Designer</h3><p class="xps__m"><span class="xps__co">Consult Me Law Firm — دبي</span><span class="xps__dt">مايو – أكتوبر 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2025</span><div class="xps__b"><h3 class="xps__r">Media Buyer & Graphic Designer</h3><p class="xps__m"><span class="xps__co">Vetra Academy</span><span class="xps__dt">مايو – يوليو 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2024</span><div class="xps__b"><h3 class="xps__r">Vice Head of Media</h3><p class="xps__m"><span class="xps__co">حفل تخرج 79 كلية الزراعة</span><span class="xps__dt">أكتوبر 2024 – يناير 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2024</span><div class="xps__b"><h3 class="xps__r">Social Media Coordinator</h3><p class="xps__m"><span class="xps__co">اتحاد طلاب كلية الزراعة</span><span class="xps__dt">سبتمبر – ديسمبر 2024</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2024</span><div class="xps__b"><h3 class="xps__r">Head of Media & Marketing</h3><p class="xps__m"><span class="xps__co">CDT Center — كلية الزراعة</span><span class="xps__dt">يونيو 2024 – نوفمبر 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2024</span><div class="xps__b"><h3 class="xps__r">Vice Head of Media & Marketing</h3><p class="xps__m"><span class="xps__co">Steps into Field</span><span class="xps__dt">يونيو – سبتمبر 2024</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2023</span><div class="xps__b"><h3 class="xps__r">Head of Media & Marketing</h3><p class="xps__m"><span class="xps__co">Target Family</span><span class="xps__dt">سبتمبر 2023 – نوفمبر 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2021</span><div class="xps__b"><h3 class="xps__r">Graphic Designer</h3><p class="xps__m"><span class="xps__co">Dr. Mahmoud Sanad / Pharos Academy</span><span class="xps__dt">فبراير 2021 – أغسطس 2024</span></p></div></li>
+<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2018</span><div class="xps__b"><h3 class="xps__r">Sales Rep</h3><p class="xps__m"><span class="xps__co">Mohamed Mahfouz Agency</span><span class="xps__dt">فبراير 2018 – مايو 2021</span></p></div></li>
 </ol>
   </div>
 </section>
@@ -1561,20 +1592,20 @@ setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('is-in')),2200);
 })();
 </script>
 
+
 <script>
-/* experience rows: hover / tap a row to light it, leave the list to clear */
+/* experience v2: the row sitting in the middle of the screen is the sharp one */
 (function(){
-  var list=document.querySelector('.xp__list'); if(!list) return;
-  var rows=[].slice.call(list.querySelectorAll('.xp'));
-  function on(r){ rows.forEach(function(x){ x.classList.toggle('is-on', x===r); }); }
-  rows.forEach(function(r){
-    r.addEventListener('mouseenter',function(){ on(r); });
-    r.addEventListener('focus',function(){ on(r); });
-    r.addEventListener('click',function(){ on(r); });
-  });
-  list.addEventListener('mouseleave',function(){
-    rows.forEach(function(x){ x.classList.remove('is-on'); });
-  });
+  var list=document.querySelector('.xps__list'); if(!list) return;
+  var rows=[].slice.call(list.querySelectorAll('.xps__i'));
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){
+    rows.forEach(function(r){ r.classList.add('is-hot'); });
+    return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ e.target.classList.toggle('is-hot', e.isIntersecting); });
+  },{rootMargin:'-42% 0px -42% 0px',threshold:0});
+  rows.forEach(function(r){ io.observe(r); });
 })();
 </script>
 </body>
