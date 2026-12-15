@@ -745,36 +745,71 @@ html.restoring body{opacity:0!important;transition:none!important}
  .chip{min-height:32px;padding:0 12px;font-size:.74rem}
 }
 
-/* experience v2 — stacked years, the row in the middle of the screen is sharp */
+/* experience v4 — pinned stage: the year is a drum that rolls with the scroll, one entry at a time */
+.xps__stage{position:relative}
+.xps__big{display:none}
+.xps__prog{display:none}
 .xps__list{list-style:none;margin:clamp(18px,3vw,34px) 0 0;padding:0}
-.xps__i{display:grid;grid-template-columns:1.2em auto minmax(0,1fr);
- align-items:center;gap:clamp(10px,1.6vw,22px);padding:clamp(4px,.8vw,9px) 0}
-.xps__arw::before{content:"\2192"}
-html[dir="rtl"] .xps__arw::before{content:"\2190"}
-.xps__arw{font-size:clamp(16px,1.7vw,24px);line-height:1;color:var(--fg);opacity:0;
- transform:translateX(-.35em);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
-.xps__yr{font-family:'Inter','Rubik',system-ui,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;
- font-size:clamp(2.5rem,6vw,4.4rem);line-height:.9;letter-spacing:-.045em;
- color:rgba(246,247,254,.34);filter:blur(2.5px);
- transition:color .3s var(--ease-out),filter .3s var(--ease-out)}
+.xps__i{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;
+ gap:clamp(10px,1.6vw,22px);padding:clamp(7px,1.2vw,14px) 0}
+.xps__yr{position:relative;display:block;font-family:'Inter','Rubik',system-ui,sans-serif;font-weight:700;
+ font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1;letter-spacing:-.045em;color:var(--fg)}
+.xps__drum{display:block;height:1.16em;overflow:hidden;
+ -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,#000 21%,#000 79%,rgba(0,0,0,0) 100%);
+ mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,#000 21%,#000 79%,rgba(0,0,0,0) 100%)}
+.xps__strip{display:block;transform:translateY(0);will-change:transform}
+.xps__strip i{display:block;height:1.16em;line-height:1.16em;font-style:normal}
+.xps__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .xps__b{min-width:0;padding-block:.1em}
 .xps__r{margin:0;font-size:clamp(.98rem,1.1vw,1.12rem);font-weight:600;line-height:1.25;color:var(--fg)}
 .xps__m{margin:5px 0 0;font-size:clamp(.78rem,.86vw,.86rem);line-height:1.35;color:var(--dim);
  display:flex;flex-wrap:wrap;gap:.2em .7em;align-items:baseline}
 .xps__co{color:var(--dim)}
 .xps__dt{font-family:'JetBrains Mono',monospace;font-size:.86em;letter-spacing:.02em;color:var(--dim3);white-space:nowrap}
-.xps__i.is-hot .xps__yr{color:var(--fg);filter:none}
-.xps__i.is-hot .xps__arw{opacity:1;transform:none}
+.xps__bar{position:relative;flex:1 1 auto;height:1px;background:var(--line)}
+.xps__bar i{position:absolute;inset-block-start:0;inset-inline-start:0;height:1px;width:0;background:var(--fg);display:block}
+.xps__cnt{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--dim3);direction:ltr}
+
+/* pinned */
+#experience.xps--pin{padding:0!important;position:relative}
+#experience.xps--pin>.wrap{position:sticky;top:0;height:100vh;height:100svh;
+ display:flex;flex-direction:column;justify-content:center;padding-block:0}
+#experience.xps--pin .h2{margin-block:0 clamp(8px,2vh,26px)}
+#experience.xps--pin .h2::before,#experience.xps--pin .h2::after{opacity:0!important}
+#experience.xps--pin .xps__stage{display:grid;grid-template-columns:auto minmax(0,1fr);
+ align-items:center;gap:clamp(14px,3.6vw,64px)}
+#experience.xps--pin .xps__big{display:block;font-family:'Inter','Rubik',system-ui,sans-serif;font-weight:700;
+ font-variant-numeric:tabular-nums;letter-spacing:-.05em;line-height:1;
+ font-size:clamp(3.6rem,14.5vw,12rem);color:var(--fg)}
+#experience.xps--pin .xps__list{position:relative;height:clamp(96px,15vh,150px);margin:0}
+#experience.xps--pin .xps__i{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+ align-items:stretch;gap:6px;padding:0;opacity:0;transform:translateY(10px);
+ transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+#experience.xps--pin .xps__i.is-on{opacity:1;transform:none}
+#experience.xps--pin .xps__yr{display:none}
+#experience.xps--pin .xps__r{font-size:clamp(1.1rem,2.15vw,2rem);line-height:1.2}
+#experience.xps--pin .xps__m{font-size:clamp(.8rem,.95vw,.98rem);margin-top:8px}
+#experience.xps--pin .xps__prog{display:flex;align-items:center;gap:14px;margin-top:clamp(14px,3vh,34px)}
 @media (max-width:900px){
- .xps__i{grid-template-columns:1em auto minmax(0,1fr);gap:8px;padding:7px 0}
- .xps__yr{font-size:clamp(1.9rem,10.5vw,2.6rem)}
+ #experience.xps--pin .xps__stage{grid-template-columns:minmax(0,1fr);gap:clamp(8px,2.4vh,22px)}
+ #experience.xps--pin .xps__big{justify-self:start;font-size:clamp(3.4rem,19vw,5.6rem)}
+ #experience.xps--pin .xps__list{height:clamp(74px,11vh,108px)}
+ #experience.xps--pin .xps__r{font-size:1.04rem}
+ #experience.xps--pin .xps__m{font-size:.78rem;margin-top:6px}
+ #experience.xps--pin>.wrap{padding-inline:16px}
+ .xps__i{gap:8px;padding:8px 0}
+ .xps__yr{font-size:clamp(1.8rem,9vw,2.4rem)}
  .xps__m{font-size:.76rem}
 }
 @media (prefers-reduced-motion:reduce){
- .xps__yr{filter:none;color:var(--fg)}
- .xps__arw{transition:none}
+ #experience.xps--pin>.wrap{position:static;height:auto;display:block;padding-block:var(--pad)}
+ #experience.xps--pin .xps__i{position:static;opacity:1;transform:none;transition:none}
+ #experience.xps--pin .xps__list{height:auto;margin-top:clamp(18px,3vw,34px)}
+ #experience.xps--pin .xps__big{display:none}
+ #experience.xps--pin .xps__yr{display:block}
+ #experience.xps--pin .xps__prog{display:none}
+ .xps__strip{transform:translateY(0)!important}
 }
-
 </style>
 </head>
 <body>
@@ -840,22 +875,26 @@ html[dir="rtl"] .xps__arw::before{content:"\2190"}
   <div class="wrap">
     <p class="lab"><span>02</span> — EXPERIENCE</p>
     <h2 class="h2" data-ghost="EXPERIENCE">Experience</h2>
-    <ol class="xps__list">
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2026</span><div class="xps__b"><h3 class="xps__r">Senior Graphic Designer</h3><p class="xps__m"><span class="xps__co">Big Names Agency</span><span class="xps__dt">September 2026 – Present</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2026</span><div class="xps__b"><h3 class="xps__r">Senior Graphic Designer</h3><p class="xps__m"><span class="xps__co">Tribus Media Agency</span><span class="xps__dt">July – September 2026</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2025</span><div class="xps__b"><h3 class="xps__r">Mid-level Graphic Designer</h3><p class="xps__m"><span class="xps__co">Bassam Media Agency</span><span class="xps__dt">December 2025 – July 2026</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2025</span><div class="xps__b"><h3 class="xps__r">Media Buyer & Photographer</h3><p class="xps__m"><span class="xps__co">Turkish House Gallery</span><span class="xps__dt">July – November 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2025</span><div class="xps__b"><h3 class="xps__r">Event Coordinator</h3><p class="xps__m"><span class="xps__co">Steps into Field Project</span><span class="xps__dt">June 2025 – October 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2025</span><div class="xps__b"><h3 class="xps__r">Media Buyer & Web Designer</h3><p class="xps__m"><span class="xps__co">Consult Me Law Firm — Dubai</span><span class="xps__dt">May – October 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2025</span><div class="xps__b"><h3 class="xps__r">Media Buyer & Graphic Designer</h3><p class="xps__m"><span class="xps__co">Vetra Academy</span><span class="xps__dt">May – July 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2024</span><div class="xps__b"><h3 class="xps__r">Vice Head of Media</h3><p class="xps__m"><span class="xps__co">Graduation 79, Faculty of Agriculture</span><span class="xps__dt">October 2024 – January 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2024</span><div class="xps__b"><h3 class="xps__r">Social Media Coordinator</h3><p class="xps__m"><span class="xps__co">Faculty of Agriculture Student Union</span><span class="xps__dt">September – December 2024</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2024</span><div class="xps__b"><h3 class="xps__r">Head of Media & Marketing</h3><p class="xps__m"><span class="xps__co">CDT Center — Faculty of Agriculture</span><span class="xps__dt">June 2024 – November 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2024</span><div class="xps__b"><h3 class="xps__r">Vice Head of Media & Marketing</h3><p class="xps__m"><span class="xps__co">Steps into Field</span><span class="xps__dt">June – September 2024</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2023</span><div class="xps__b"><h3 class="xps__r">Head of Media & Marketing</h3><p class="xps__m"><span class="xps__co">Target Family</span><span class="xps__dt">September 2023 – November 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2021</span><div class="xps__b"><h3 class="xps__r">Graphic Designer</h3><p class="xps__m"><span class="xps__co">Dr. Mahmoud Sanad / Pharos Academy</span><span class="xps__dt">February 2021 – August 2024</span></p></div></li>
-<li class="xps__i"><span class="xps__arw" aria-hidden="true"></span><span class="xps__yr" aria-hidden="true">2018</span><div class="xps__b"><h3 class="xps__r">Sales Rep</h3><p class="xps__m"><span class="xps__co">Mohamed Mahfouz Agency</span><span class="xps__dt">February 2018 – May 2021</span></p></div></li>
+    <div class="xps__stage">
+<div class="xps__big" aria-hidden="true"><span class="xps__drum xps__bdrum"><span class="xps__strip"><i>2026</i></span></span></div>
+<ol class="xps__list">
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2026</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2026</i></span></span></span><div class="xps__b"><h3 class="xps__r">Senior Graphic Designer</h3><p class="xps__m"><span class="xps__co">Big Names Agency</span><span class="xps__dt">September 2026 – Present</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2026</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2026</i></span></span></span><div class="xps__b"><h3 class="xps__r">Senior Graphic Designer</h3><p class="xps__m"><span class="xps__co">Tribus Media Agency</span><span class="xps__dt">July – September 2026</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">Mid-level Graphic Designer</h3><p class="xps__m"><span class="xps__co">Bassam Media Agency</span><span class="xps__dt">December 2025 – July 2026</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">Media Buyer & Photographer</h3><p class="xps__m"><span class="xps__co">Turkish House Gallery</span><span class="xps__dt">July – November 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">Event Coordinator</h3><p class="xps__m"><span class="xps__co">Steps into Field Project</span><span class="xps__dt">June 2025 – October 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">Media Buyer & Web Designer</h3><p class="xps__m"><span class="xps__co">Consult Me Law Firm — Dubai</span><span class="xps__dt">May – October 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">Media Buyer & Graphic Designer</h3><p class="xps__m"><span class="xps__co">Vetra Academy</span><span class="xps__dt">May – July 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2024</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2024</i></span></span></span><div class="xps__b"><h3 class="xps__r">Vice Head of Media</h3><p class="xps__m"><span class="xps__co">Graduation 79, Faculty of Agriculture</span><span class="xps__dt">October 2024 – January 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2024</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2024</i></span></span></span><div class="xps__b"><h3 class="xps__r">Social Media Coordinator</h3><p class="xps__m"><span class="xps__co">Faculty of Agriculture Student Union</span><span class="xps__dt">September – December 2024</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2024</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2024</i></span></span></span><div class="xps__b"><h3 class="xps__r">Head of Media & Marketing</h3><p class="xps__m"><span class="xps__co">CDT Center — Faculty of Agriculture</span><span class="xps__dt">June 2024 – November 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2024</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2024</i></span></span></span><div class="xps__b"><h3 class="xps__r">Vice Head of Media & Marketing</h3><p class="xps__m"><span class="xps__co">Steps into Field</span><span class="xps__dt">June – September 2024</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2023</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2023</i></span></span></span><div class="xps__b"><h3 class="xps__r">Head of Media & Marketing</h3><p class="xps__m"><span class="xps__co">Target Family</span><span class="xps__dt">September 2023 – November 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2021</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2021</i></span></span></span><div class="xps__b"><h3 class="xps__r">Graphic Designer</h3><p class="xps__m"><span class="xps__co">Dr. Mahmoud Sanad / Pharos Academy</span><span class="xps__dt">February 2021 – August 2024</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2018</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2018</i></span></span></span><div class="xps__b"><h3 class="xps__r">Sales Rep</h3><p class="xps__m"><span class="xps__co">Mohamed Mahfouz Agency</span><span class="xps__dt">February 2018 – May 2021</span></p></div></li>
 </ol>
+</div>
+<div class="xps__prog" aria-hidden="true"><span class="xps__bar"><i></i></span><span class="xps__cnt">01 / 14</span></div>
   </div>
 </section>
 
@@ -1591,18 +1630,53 @@ setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('is-in')),2200);
 
 
 <script>
-/* experience v2: the row sitting in the middle of the screen is the sharp one */
+/* experience v4: the section pins, the year drum rolls with the scroll, one entry at a time */
 (function(){
-  var list=document.querySelector('.xps__list'); if(!list) return;
-  var rows=[].slice.call(list.querySelectorAll('.xps__i'));
-  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){
-    rows.forEach(function(r){ r.classList.add('is-hot'); });
-    return;
+  var sec=document.getElementById('experience'); if(!sec) return;
+  var list=sec.querySelector('.xps__list'); if(!list) return;
+  var rows=[].slice.call(list.querySelectorAll('.xps__i')); if(!rows.length) return;
+  var big=sec.querySelector('.xps__bdrum'); if(!big) return;
+  var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  if(mq&&mq.matches) return;
+  var yrs=rows.map(function(r){var s=r.querySelector('.xps__sr');return s?s.textContent.replace(/\s+/g,' ').trim():'';});
+  var strip=big.querySelector('.xps__strip');
+  strip.innerHTML=yrs.map(function(y){return '<i>'+y+'</i>';}).join('');
+  var bar=sec.querySelector('.xps__bar i'), cnt=sec.querySelector('.xps__cnt');
+  function pad(n){return (n<10?'0':'')+n;}
+  sec.classList.add('xps--pin');
+  var slot=0,dist=0,cur=-1,tick=false;
+  function measure(){
+    var vh=window.innerHeight||800;
+    slot=big.offsetHeight||40;
+    var step=vh<700?vh*0.17:vh*0.235;
+    dist=Math.round(step*(rows.length-1));
+    sec.style.height=(vh+dist)+'px';
   }
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){ e.target.classList.toggle('is-hot', e.isIntersecting); });
-  },{rootMargin:'-42% 0px -42% 0px',threshold:0});
-  rows.forEach(function(r){ io.observe(r); });
+  function frame(){
+    tick=false;
+    var top=sec.getBoundingClientRect().top;
+    var p=dist>0?(-top)/dist:0;
+    if(p<0)p=0; else if(p>1)p=1;
+    var q=p*(rows.length-1);
+    strip.style.transform='translateY('+(-q*slot).toFixed(1)+'px)';
+    var i=Math.round(q);
+    if(i!==cur){
+      if(rows[cur]) rows[cur].classList.remove('is-on');
+      if(rows[i]) rows[i].classList.add('is-on');
+      cur=i;
+      if(cnt) cnt.textContent=pad(i+1)+' / '+pad(rows.length);
+    }
+    if(bar) bar.style.width=(p*100).toFixed(2)+'%';
+  }
+  function onScroll(){ if(!tick){ tick=true; requestAnimationFrame(frame); } }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){ measure(); onScroll(); });
+  addEventListener('load',function(){ measure(); onScroll(); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ measure(); onScroll(); });
+  measure(); frame();
+  if(mq&&mq.addEventListener) mq.addEventListener('change',function(e){
+    if(e.matches){ sec.classList.remove('xps--pin'); sec.style.height=''; }
+  });
 })();
 </script>
 </body>
