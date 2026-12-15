@@ -674,6 +674,39 @@ html.restoring body{opacity:0!important;transition:none!important}
 .cta{background:linear-gradient(180deg,rgba(5,6,14,0) 0,var(--bg) 108px,var(--bg) calc(100% - 108px),rgba(5,6,14,0) 100%)!important}
 
 .vcard--wide .vcard__v{aspect-ratio:960/408}
+
+/* process: scroll-driven line (premium, hairline only) */
+.proc .proc__wrap{padding-top:0}
+.proc .proc__line{display:none}
+.proc .stps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:var(--s5) 0 0;padding-top:26px;position:relative;list-style:none}
+.proc .stps::before{content:"";position:absolute;top:6px;right:0;left:0;height:1px;background:var(--line,rgba(255,255,255,.14))}
+.proc .stps::after{content:"";position:absolute;top:6px;right:0;height:1px;width:var(--p,0%);background:var(--blue);transition:width 220ms linear}
+.proc .stp{display:block;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 0 0 26px;position:relative}
+.proc .stp__dot{display:block;position:absolute;top:-26px;right:0;width:11px;height:11px;border-radius:50%;border:1px solid var(--line,rgba(255,255,255,.14));background:#07080f;transition:border-color 320ms,background 320ms}
+.proc .stp.on .stp__dot{border-color:var(--blue);background:var(--blue)}
+.proc .stp__n{display:block;margin:0 0 12px;color:var(--dim);transition:color 320ms}
+.proc .stp.on .stp__n{color:var(--blue)}
+.proc .stp h3{margin:0;font-size:var(--t-h3);font-weight:600;line-height:1.2;color:var(--dim);transition:color 320ms}
+.proc .stp.on h3{color:var(--ink,#fff)}
+.proc .stp p{display:none;margin:10px 0 0;color:var(--dim);font-size:.95rem;line-height:1.6}
+.proc .stp.on p{display:block}
+@media (max-width:760px){
+ .proc .stps{grid-template-columns:1fr;padding-top:0;padding-right:22px;gap:30px}
+ .proc .stps::before{top:0;bottom:0;right:5px;left:auto;width:1px;height:auto}
+ .proc .stps::after{top:0;right:5px;left:auto;width:1px;height:var(--p,0%)}
+ .proc .stp{padding:0 26px 0 0}
+ .proc .stp__dot{top:4px;right:-5px}
+}
+[dir="ltr"] .proc .stps::after{right:auto;left:0}
+[dir="ltr"] .proc .stp__dot{right:auto;left:0}
+[dir="ltr"] .proc .stp{padding:0 26px 0 0}
+@media (max-width:760px){
+ [dir="ltr"] .proc .stps{padding-right:0;padding-left:22px}
+ [dir="ltr"] .proc .stps::before{right:auto;left:5px}
+ [dir="ltr"] .proc .stps::after{right:auto;left:5px}
+ [dir="ltr"] .proc .stp{padding:0 0 0 26px}
+ [dir="ltr"] .proc .stp__dot{right:auto;left:-5px}
+}
 </style>
 </head>
 <body>
@@ -1170,8 +1203,7 @@ html.restoring body{opacity:0!important;transition:none!important}
     <p class="lab"><span>06</span> — PROCESS</p>
     <h2 class="h2" data-ghost="PROCESS">طريقة الشغل</h2>
     <div class="proc__wrap">
-      <svg class="proc__line" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 H1000" /></svg>
-      <ol class="stps"><li class="stp"><span class="stp__n">01</span><h3>نتكلم</h3><p>نحدد الشغل والاتجاه.</p></li><li class="stp"><span class="stp__n">02</span><h3>أرسم الاتجاه</h3><p>تختار وأنا أظبط.</p></li><li class="stp"><span class="stp__n">03</span><h3>أنفّذ</h3><p>على كل حاجة بتخص البراند.</p></li><li class="stp"><span class="stp__n">04</span><h3>أسلم وأتابع</h3><p>ملفات جاهزة ومتابعة بعدها.</p></li></ol>
+      <ol class="stps"><li class="stp"><span class="stp__n">01</span><span class="stp__dot" aria-hidden="true"></span><h3>نتكلم</h3><p>مكالمة قصيرة نحدد فيها الهدف والجمهور واللي محتاجه البراند، ونطلع منها بريف مكتوب قبل أي تصميم.</p></li><li class="stp"><span class="stp__n">02</span><span class="stp__dot" aria-hidden="true"></span><h3>أرسم الاتجاه</h3><p>أجيب اتجاهين أو تلاتة على الشغل الحقيقي، تختار واحد وأنا أظبط التفاصيل عليه.</p></li><li class="stp"><span class="stp__n">03</span><span class="stp__dot" aria-hidden="true"></span><h3>أنفّذ</h3><p>تنفيذ كامل على كل نقطة تلامس: الهوية، الباكيدجنج، السوشيال، والفيديو.</p></li><li class="stp"><span class="stp__n">04</span><span class="stp__dot" aria-hidden="true"></span><h3>أسلم وأتابع</h3><p>تسليم ملفات مفتوحة وجاهزة للنشر، ومتابعة معاك بعد التسليم على أول حملة.</p></li></ol>
     </div>
   </div>
 </section>
@@ -1464,5 +1496,30 @@ setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('is-in')),2200);
 })();
 </script>
 <script>setTimeout(function(){document.documentElement.classList.remove('restoring')},1200)</script>
-<script>document.querySelectorAll('.vcard').forEach(function(c){var v=c.querySelector('video'),b=c.querySelector('.vcard__play');b.addEventListener('click',function(){c.classList.add('is-playing');v.controls=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});});v.addEventListener('play',function(){v.controls=true;c.classList.add('is-playing');});v.addEventListener('ended',function(){v.controls=false;c.classList.remove('is-playing');});});</script></body>
+<script>document.querySelectorAll('.vcard').forEach(function(c){var v=c.querySelector('video'),b=c.querySelector('.vcard__play');b.addEventListener('click',function(){c.classList.add('is-playing');v.controls=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});});v.addEventListener('play',function(){v.controls=true;c.classList.add('is-playing');});v.addEventListener('ended',function(){v.controls=false;c.classList.remove('is-playing');});});</script>
+<script>
+(function(){
+  var st=document.querySelector('.proc .stps'); if(!st) return;
+  var steps=[].slice.call(st.querySelectorAll('.stp'));
+  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+  function setP(v){
+    st.style.setProperty('--p', v+'%');
+    var per=100/Math.max(1,steps.length-1);
+    for(var i=0;i<steps.length;i++){ steps[i].classList.toggle('on', v >= i*per-0.5); }
+  }
+  function upd(){
+    if(rm&&rm.matches){ setP(100); return; }
+    var r=st.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
+    var t=(vh*0.85-r.top)/(vh*0.55);
+    setP(Math.max(0,Math.min(100,t*100)));
+  }
+  var raf=null;
+  function onScroll(){ if(raf) return; raf=requestAnimationFrame(function(){raf=null;upd();}); }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  if(rm&&rm.addEventListener) rm.addEventListener('change',upd);
+  upd();
+})();
+</script>
+</body>
 </html>
