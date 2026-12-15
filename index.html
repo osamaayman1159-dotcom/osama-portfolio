@@ -813,9 +813,23 @@ html[dir="rtl"] .hv__h1 .hv__w1,html[dir="rtl"] .hv__h1 .hv__w2{white-space:nowr
  #experience.xps--pin .xps__prog{display:none}
  .xps__strip{transform:translateY(0)!important}
 }
+
+/* intro overlay: hello in ten languages behind frosted glass, then the page opens */
+.intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none;
+ background:radial-gradient(58% 48% at 50% 44%,rgba(120,30,52,.30),rgba(5,6,14,.66) 72%),rgba(5,6,14,.52);
+ -webkit-backdrop-filter:blur(26px) saturate(135%);backdrop-filter:blur(26px) saturate(135%);
+ transition:opacity .4s cubic-bezier(.22,.61,.36,1),transform .4s cubic-bezier(.22,.61,.36,1)}
+.intro.is-out{opacity:0;transform:scale(1.035)}
+.intro__w{font-size:clamp(2.9rem,11vw,8rem);font-weight:600;letter-spacing:-.035em;line-height:1;color:#F6F7FE;
+ opacity:0;transform:translateY(10px);transition:opacity .12s ease,transform .12s ease;will-change:opacity,transform}
+.intro__w.on{opacity:1;transform:none}
+html.intro-on{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.intro{transition:none}.intro__w{transition:none}}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true"><span class="intro__w" id="introW">hello</span></div>
+
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="skip" href="#main" style="position:fixed;top:-80px">تخطَّ</a>
 <header class="nav" id="nav"><div class="nav__pill"><div class="nav__in">
@@ -1682,5 +1696,21 @@ setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('is-in')),2200);
   });
 })();
 </script>
+
+<script>/* intro overlay */
+(function(){var el=document.getElementById('intro'),w=document.getElementById('introW');
+if(!el||!w)return;
+var words=['hello','\u0645\u0631\u062d\u0628\u0627','bonjour','hola','ciao','hallo','\u3053\u3093\u306b\u3061\u306f','\u043f\u0440\u0438\u0432\u0435\u0442','merhaba','\u0633\u0644\u0627\u0645'];
+var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('intro-on');
+w.textContent=words[0];w.classList.add('on');
+function done(){document.documentElement.classList.remove('intro-on');el.classList.add('is-out');
+ setTimeout(function(){el.remove()},460);}
+if(rm){setTimeout(done,240);return;}
+var i=0,iv=setInterval(function(){i++;
+ if(i>=words.length){clearInterval(iv);setTimeout(done,140);return;}
+ w.classList.remove('on');
+ setTimeout(function(){w.textContent=words[i];w.classList.add('on')},80);},160);
+})();</script>
 </body>
 </html>
