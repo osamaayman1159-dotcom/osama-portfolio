@@ -572,9 +572,9 @@ html{scrollbar-color:#31354c #0A0B16;scrollbar-width:thin}
 .hv__ring{position:absolute;top:3%;inset-inline-start:5%;width:min(36vw,500px);aspect-ratio:1;
  border:1px solid rgba(246,247,254,.10);border-radius:50%}
 .hv__figure{position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:2;
- height:min(90%,860px);aspect-ratio:2880/1437;pointer-events:none}
-.hv__fade{position:absolute;left:0;right:0;bottom:0;height:27%;pointer-events:none;
- background:linear-gradient(180deg,rgba(5,6,14,0) 0%,rgba(5,6,14,.42) 52%,rgba(5,6,14,.9) 88%,#05060E 100%)}
+ height:min(86%,800px);aspect-ratio:776/1177;pointer-events:none}
+.hv__fade{position:absolute;left:0;right:0;bottom:0;height:18%;pointer-events:none;
+ background:linear-gradient(180deg,rgba(5,6,14,0) 0%,rgba(5,6,14,.34) 56%,rgba(5,6,14,.8) 88%,#05060E 100%)}
 .hv__bg{width:100%;height:100%;display:block;object-fit:contain;object-position:center bottom;
  animation:heroPortraitIn 1.05s cubic-bezier(.22,.61,.36,1) both}
 @media (max-width:1200px){.hv__figure{height:min(84%,740px)}}
@@ -630,9 +630,9 @@ html[dir="rtl"] .hv__cta:hover i{transform:translateX(-2px)}
 @media (max-width:900px){
  .hv__in{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;
   min-height:100svh;padding:calc(44svh) 18px 26px}
- .hv__figure{top:0;bottom:auto;height:46svh;aspect-ratio:auto;width:min(150vw,760px)}
+ .hv__figure{top:0;bottom:auto;height:46svh;aspect-ratio:auto;width:100%;left:0;transform:none}
  .hv__fade{display:block;height:40%;background:linear-gradient(180deg,rgba(5,6,14,0) 0%,rgba(5,6,14,.5) 42%,rgba(5,6,14,.88) 78%,#05060E 100%)}
- .hv__bg{object-fit:cover;object-position:50% 8%}
+ .hv__bg{object-fit:cover;object-position:50% 0%}
  .hv__tint{background:radial-gradient(70% 50% at 50% 30%,rgba(166,49,79,.24),rgba(166,49,79,0) 70%),linear-gradient(180deg,rgba(5,6,14,0) 30%,rgba(5,6,14,.85) 62%,var(--bg) 88%)}
  .hv__ring{width:min(64vw,300px);top:1%;inset-inline-start:auto;right:-14%}
  .hv__v{inset-inline-start:auto;right:16%}
@@ -834,7 +834,7 @@ html[dir="rtl"] .hv__h1 .hv__w1,html[dir="rtl"] .hv__h1 .hv__w2{white-space:nowr
 <section class="hero hv" id="top">
   <div class="hv__sky" aria-hidden="true"></div>
   <div class="hv__grid" aria-hidden="true"><i class="hv__v"></i><i class="hv__h"></i><i class="hv__ring"></i></div>
-  <div class="hv__figure"><img class="hv__bg" src="assets/hero-portrait-2880.webp" srcset="assets/hero-portrait-1600.webp 1600w, assets/hero-portrait-2880.webp 2880w" sizes="(max-width:900px) 150vw, (min-height:956px) 1724px, 180vh" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><div class="hv__fade" aria-hidden="true"></div></div>
+  <div class="hv__figure"><picture><source media="(max-width:900px)" type="image/webp" srcset="assets/hero-bust-780.webp 780w, assets/hero-bust-1170.webp 1170w" sizes="150vw"><source media="(max-width:900px)" type="image/jpeg" srcset="assets/hero-bust-780.jpg 780w, assets/hero-bust-1170.jpg 1170w" sizes="150vw"><source type="image/webp" srcset="assets/hero-figure-560.webp 560w, assets/hero-figure-776.webp 776w, assets/hero-figure-1040.webp 1040w" sizes="59vh"><img class="hv__bg" src="assets/hero-figure-776.jpg" srcset="assets/hero-figure-560.jpg 560w, assets/hero-figure-776.jpg 776w, assets/hero-figure-1040.jpg 1040w" sizes="59vh" alt="" aria-hidden="true" fetchpriority="high" decoding="async"></picture><div class="hv__fade" aria-hidden="true"></div></div>
   <div class="hv__tint" aria-hidden="true"></div>
   <div class="hv__in">
     <div class="hv__copy">
