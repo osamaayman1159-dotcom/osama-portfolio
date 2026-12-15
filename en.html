@@ -711,6 +711,16 @@ html.restoring body{opacity:0!important;transition:none!important}
 .h2[data-ghost]::before{inset-inline-start:auto;inset-inline-end:0;top:-.22em;font-size:1.5em;letter-spacing:.02em;
  -webkit-text-stroke:1px color-mix(in oklab,#F6F7FE 9%,transparent)}
 .h2[data-ghost="VIDEO"]::before{font-size:1.95em;top:-.26em;letter-spacing:.02em}
+
+/* experience rows: hovered/focused row gets a blue date and a leader line that grows from it */
+.xp{position:relative;cursor:pointer}
+.xp::after{content:"";position:absolute;inset-inline-end:0;top:50%;height:1px;width:0;
+ background:color-mix(in oklab,var(--blue) 65%,transparent);transition:width 260ms var(--ease-out)}
+.xp.is-on::after{width:min(42%,340px)}
+.xp__b h3,.xp__co,.xp__dt{transition:color 200ms linear}
+.xp.is-on .xp__b h3{color:var(--fg)}
+.xp.is-on .xp__dt{color:var(--blue)}
+@media (max-width:900px){.xp::after{display:none}}
 </style>
 </head>
 <body>
@@ -1523,6 +1533,23 @@ setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('is-in')),2200);
   window.addEventListener('resize',onScroll);
   if(rm&&rm.addEventListener) rm.addEventListener('change',upd);
   upd();
+})();
+</script>
+
+<script>
+/* experience rows: hover / tap a row to light it, leave the list to clear */
+(function(){
+  var list=document.querySelector('.xp__list'); if(!list) return;
+  var rows=[].slice.call(list.querySelectorAll('.xp'));
+  function on(r){ rows.forEach(function(x){ x.classList.toggle('is-on', x===r); }); }
+  rows.forEach(function(r){
+    r.addEventListener('mouseenter',function(){ on(r); });
+    r.addEventListener('focus',function(){ on(r); });
+    r.addEventListener('click',function(){ on(r); });
+  });
+  list.addEventListener('mouseleave',function(){
+    rows.forEach(function(x){ x.classList.remove('is-on'); });
+  });
 })();
 </script>
 </body>
