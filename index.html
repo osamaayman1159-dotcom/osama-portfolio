@@ -349,6 +349,7 @@ html[dir="ltr"] .xp__dt,html[dir="ltr"] .lab-mini{letter-spacing:.06em}
  .hero__stats .st span{color:rgba(246,247,254,.7);font-size:.7rem;line-height:1.3;white-space:nowrap}
  .hero__stats .st b{font-size:1.5rem;display:block;margin-bottom:2px}
 }
+@media (min-width:901px){
  .hero::after{background:
   linear-gradient(to bottom,#05060E 0%,rgba(5,6,14,.6) 8%,rgba(5,6,14,0) 22%),
   linear-gradient(to top,#05060E 0%,#05060E 30%,rgba(5,6,14,.82) 46%,rgba(5,6,14,0) 64%)}
@@ -916,14 +917,71 @@ html[dir="ltr"] .hv__scrim{background:linear-gradient(to right,
 .nav__l a:hover,.nav__lang:hover{color:#fff}
 @media (max-width:900px){
  .hv{display:block;min-height:0}
- .hv__figure{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1150/1496;display:block;margin-top:0}
- .hv__bg{object-fit:cover;object-position:50% 0}
+ .hv__figure{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:3840/1646;display:block;margin-top:0}
+ .hv__bg{object-fit:contain;object-position:center top}
  .hv__scrim{display:none}
  .hv__in{display:flex;flex-direction:column;justify-content:flex-start;gap:14px;
   min-height:0;padding:16px 18px 26px}
  .hv__copy{order:1}
  .hv__card{order:2}
  .hv__ctas{order:3;margin-top:4px}
+}
+/* phones: the studio shot runs full-bleed behind the hero, the copy sits over it on the far side of the person */
+@media (max-width:700px){
+ .hero.hv{--mPhoto:min(calc(100vw * 1.24),620px);display:block;padding:0;min-height:0}
+ .hero.hv .hv__figure{position:absolute;top:0;inset-inline:0;width:100%;height:var(--mPhoto);
+  z-index:2;pointer-events:none}
+ /* the frame is scaled up so the shot reaches behind the copy; only empty backdrop is trimmed, the person stays whole */
+ .hero.hv .hv__bg{object-fit:cover;object-position:60% 0}
+ html[dir="ltr"] .hero.hv .hv__bg{object-position:33% 0}
+ .hero.hv .hv__figure::after{content:'';position:absolute;inset:auto 0 0 0;height:17%;pointer-events:none;
+  background:linear-gradient(to top,#05060E 0%,rgba(5,6,14,.55) 42%,rgba(5,6,14,0) 100%)}
+ .hero.hv .hv__scrim{display:block}
+ .hero.hv .hv__in{display:block;position:relative;z-index:4;padding:96px 18px 22px;min-height:0;
+  min-height:calc(var(--mPhoto) + 78px)}
+ .hero.hv .hv__copy{width:52%;margin-inline-end:auto;max-width:none;padding:0;min-height:0}
+ /* the counter sits inside the photo, beside his leg on the open side, clear of the copy */
+ .hero.hv .hv__card{position:absolute;inset-inline-end:18px;top:calc(var(--mPhoto) - 118px);
+  width:40%;margin:0;padding:10px 11px 10px;border-radius:12px;
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 62%),rgba(8,10,20,.46);
+  border-color:rgba(246,247,254,.28);border-top-color:rgba(246,247,254,.44);
+  box-shadow:0 12px 26px rgba(0,0,0,.36)}
+ .hero.hv .hv__cardLab{font-size:.5rem}
+ .hero.hv .hv__cardMeta{font-size:.45rem;line-height:1.4;margin-top:4px;color:rgba(246,247,254,.72)}
+ .hero.hv .hv__spark{height:22px;margin:6px 0 4px}
+ .hero.hv .hv__cardNum{font-size:1.1rem;background-image:linear-gradient(100deg,#FCCDD6 0%,#E0829E 52%,#C4514F 100%)}
+ .hero.hv .hv__ctas{position:absolute;inset-inline:18px;bottom:22px;margin:0;justify-content:space-between}
+ .hero.hv .hv__cta{-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none;
+  background:#F6F7FE;border-color:transparent;color:#0A0C16}
+ .hero.hv .hv__cta i{background:#0A0C16;border-color:#0A0C16;color:#F6F7FE}
+ .hero.hv .hv__cta2{color:rgba(246,247,254,.92)}
+ .hv__w1,.hv__w2{font-size:clamp(1.8rem,7.9vw,2rem);letter-spacing:-.03em}
+ .hv__role{font-size:.92rem;margin-top:10px}
+ .hv__p{font-size:.855rem;line-height:1.55;max-width:none;margin-top:11px}
+}
+
+/* ===== numbers card v1 — one glass card, reused wherever the site shows figures ===== */
+.ncard{position:relative;transition:scale .3s cubic-bezier(.22,.61,.36,1)}
+.ncard:hover{scale:1.02}
+/* the whole card floats and sways on its own; the pointer magnet is layered on its content */
+html .ncard.is-live{animation:ncardFloat 5.6s ease-in-out infinite,ncardSway 5.6s ease-in-out infinite}
+@keyframes ncardFloat{0%,100%{translate:0 0}25%{translate:0 -9px}50%{translate:0 0}75%{translate:0 9px}}
+@keyframes ncardSway{0%,100%{rotate:-1.5deg}50%{rotate:1.5deg}}
+.ncard__in{display:block;transform-origin:50% 50%;
+ transform:translate(var(--mtx,0px),var(--mty,0px)) rotateX(var(--mrx,0deg)) rotateY(var(--mry,0deg))}
+/* a soft ring that breathes, so the card reads as alive even when the pointer is still */
+.ncard::after{content:'';position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+ box-shadow:0 0 0 1px rgba(246,247,254,.2),0 0 26px rgba(224,130,158,.3);
+ animation:ncardGlow 3.6s ease-in-out infinite}
+@keyframes ncardGlow{0%,100%{opacity:.16}50%{opacity:.6}}
+.ncard__path{transition:stroke-dashoffset 1.4s cubic-bezier(.22,.61,.36,1)}
+@media (prefers-reduced-motion:reduce){
+ .ncard,.ncard:hover{transition:none!important;scale:none!important}
+ html .ncard.is-live{animation:none!important}
+ .ncard__in{transform:none!important}
+ .ncard::after{animation:none!important;opacity:.3}
+ .ncard__path{transition:none!important}
 }
 </style><script>/* motion: keep the reveal targets hidden from the first paint; the engine clears this */document.documentElement.classList.add('mv-on');setTimeout(function(){if(!window.__mv)document.documentElement.classList.remove('mv-on')},3000)</script>
 </head>
@@ -948,7 +1006,7 @@ html[dir="ltr"] .hv__scrim{background:linear-gradient(to right,
 <section class="hero hv" id="top">
   <div class="hv__sky" aria-hidden="true"></div>
   <div class="hv__grid" aria-hidden="true"><i class="hv__v"></i><i class="hv__h"></i><i class="hv__ring"></i></div>
-  <div class="hv__figure"><picture><source media="(max-width:900px)" type="image/webp" srcset="assets/hero-full-m-520.webp 520w, assets/hero-full-m-700.webp 700w, assets/hero-full-m-900.webp 900w" sizes="100vw"><source media="(max-width:900px)" type="image/jpeg" srcset="assets/hero-full-m-520.jpg 520w, assets/hero-full-m-700.jpg 700w, assets/hero-full-m-900.jpg 900w" sizes="100vw"><source type="image/webp" srcset="assets/hero-full-800.webp 800w, assets/hero-full-1080.webp 1080w, assets/hero-full-1440.webp 1440w, assets/hero-full-1920.webp 1920w, assets/hero-full-2560.webp 2560w" sizes="100vw"><img class="hv__bg" src="assets/hero-full-1440.jpg" srcset="assets/hero-full-800.jpg 800w, assets/hero-full-1080.jpg 1080w, assets/hero-full-1440.jpg 1440w, assets/hero-full-1920.jpg 1920w, assets/hero-full-2560.jpg 2560w" sizes="100vw" alt="" aria-hidden="true" fetchpriority="high" decoding="async"></picture></div>
+  <div class="hv__figure"><picture><source type="image/webp" srcset="assets/hero-full-800.webp 800w, assets/hero-full-1080.webp 1080w, assets/hero-full-1440.webp 1440w, assets/hero-full-1920.webp 1920w, assets/hero-full-2560.webp 2560w" sizes="100vw"><img class="hv__bg" src="assets/hero-full-1440.jpg" srcset="assets/hero-full-800.jpg 800w, assets/hero-full-1080.jpg 1080w, assets/hero-full-1440.jpg 1440w, assets/hero-full-1920.jpg 1920w, assets/hero-full-2560.jpg 2560w" sizes="100vw" alt="" aria-hidden="true" fetchpriority="high" decoding="async"></picture></div>
   <div class="hv__scrim" aria-hidden="true"></div>
   <div class="hv__tint" aria-hidden="true"></div>
   <div class="hv__in">
@@ -957,12 +1015,12 @@ html[dir="ltr"] .hv__scrim{background:linear-gradient(to right,
       <p class="hv__role">مصمم جرافيك ومصور فيديو</p>
       <p class="hv__p">بعمل براندات الناس تفتكرها — هوية وباكيدجنج وفيديو وحملات لمطاعم ومتاجر وعيادات.</p>
     </div>
-    <div class="hv__card">
+    <div class="hv__card ncard" data-ncard><div class="ncard__in">
       <span class="hv__cardLab">مشروع منجز</span>
-      <svg class="hv__spark" viewBox="0 0 132 44" fill="none" aria-hidden="true"><path d="M2 35 L22 31 L42 33 L62 23 L82 26 L102 14 L130 7" stroke="url(#hvsp)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="hvsp" x1="0" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#A6314F"/><stop offset="1" stop-color="#E0829E"/></linearGradient></defs></svg>
-      <b class="hv__cardNum"><span dir="ltr">210+</span></b>
+      <svg class="hv__spark" viewBox="0 0 132 44" fill="none" aria-hidden="true"><path class="ncard__path" d="M2 35 L22 31 L42 33 L62 23 L82 26 L102 14 L130 7" stroke="url(#hvsp)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="hvsp" x1="0" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#A6314F"/><stop offset="1" stop-color="#E0829E"/></linearGradient></defs></svg>
+      <b class="hv__cardNum"><span dir="ltr" data-count="210" data-suffix="+">210+</span></b>
       <span class="hv__cardMeta">70+ عميل · 20+ تصنيف · 6 سنين خبرة</span>
-    </div>
+      </div></div>
     <div class="hv__ctas">
       <a class="hv__cta" href="#work"><span>شوف شغلي</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></i></a>
       <a class="hv__cta2" href="#contact">كلمني</a>
@@ -1869,39 +1927,110 @@ var i=0,iv=setInterval(function(){i++;
       if(el.classList.contains('xps__stage')||el.matches('.xps__stage')){ earlyIO.observe(el); }
       else { io.observe(el); }
     });
-    countHero();
   }
   document.addEventListener('mv:intro',start);
   if(document.documentElement.classList.contains('intro-done')) start();
   setTimeout(start,4000);
 
-  /* 210+ counts up once, when the hero card is actually on screen */
-  function countHero(){
-    var el=document.querySelector('.hv__cardNum'); if(!el) return;
-    var node=el.querySelector('[dir="ltr"]')||el;
-    var m=node.textContent.replace(/\s+/g,'').match(/^(\d+)(.*)$/); if(!m) return;
-    var end=parseInt(m[1],10),suf=m[2]||'';
-    if(RM||end<2) return;
-    var fired=false;
-    function run(){
-      if(fired) return; fired=true;
-      var t0=null,dur=900;
-      node.textContent='0'+suf;
-      function step(ts){
-        if(!t0)t0=ts;
-        var k=Math.min(1,(ts-t0)/dur);
-        node.textContent=Math.round(end*(1-Math.pow(1-k,3)))+suf;
-        if(k<1) requestAnimationFrame(step); else node.textContent=end+suf;
-      }
-      setTimeout(function(){requestAnimationFrame(step)},210);
-    }
-    if('IntersectionObserver' in window){
-      var cio=new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ cio.unobserve(e.target); run(); } });
-      },{threshold:.5});
-      cio.observe(el);
-    } else { run(); }
+})();
+</script>
+<script>/* ===== numbers card v1 — count-up, self-drawing spark, float and pointer tilt, reduced-motion aware ===== */
+(function(){
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce=RM?RM.matches:false;
+  var cards=Array.prototype.slice.call(document.querySelectorAll('[data-ncard]'));
+  if(!cards.length) return;
+  function finalText(n){ return (n.getAttribute('data-count')||'')+(n.getAttribute('data-suffix')||''); }
+  function settle(card){
+    var n=card.querySelector('[data-count]'); if(n) n.textContent=finalText(n);
+    var p=card.querySelector('.ncard__path');
+    if(p){ p.style.strokeDasharray='none'; p.style.strokeDashoffset='0'; }
   }
+  function drawSpark(card,instant){
+    var p=card.querySelector('.ncard__path'); if(!p||!p.getTotalLength) return;
+    var L=0; try{ L=p.getTotalLength(); }catch(e){ return; }
+    if(!L) return;
+    p.style.strokeDasharray=L;
+    if(instant){ p.style.strokeDashoffset='0'; return; }
+    p.style.strokeDashoffset=L;
+    p.getBoundingClientRect();
+    p.style.strokeDashoffset='0';
+  }
+  function count(card,instant){
+    var n=card.querySelector('[data-count]'); if(!n) return;
+    var end=parseFloat(n.getAttribute('data-count'))||0, suf=n.getAttribute('data-suffix')||'';
+    if(instant||end<2){ n.textContent=end+suf; return; }
+    var t0=null,dur=1500;
+    function step(ts){
+      if(t0===null) t0=ts;
+      var k=Math.min(1,(ts-t0)/dur);
+      n.textContent=Math.round(end*(1-Math.pow(1-k,3)))+suf;
+      if(k<1) requestAnimationFrame(step); else n.textContent=end+suf;
+    }
+    requestAnimationFrame(step);
+  }
+  function live(card){
+    if(card.__live) return; card.__live=true;
+    /* let the hero entrance finish before the float takes over the card */
+    setTimeout(function(){ card.classList.add('is-live'); },900);
+    if(reduce) return;
+    /* touch has no pointer to follow: the float and sway carry the motion there */
+    var host=card.closest('section')||card.parentElement||document.body;
+    var tx=0,ty=0,cx=0,cy=0,raf=null,active=false;
+    function frame(){
+      var lift=card.matches&&card.matches(':hover')?-3:0;
+      cx+=(tx-cx)*0.08; cy+=((ty+lift)-cy)*0.08;
+      card.style.setProperty('--mtx',cx.toFixed(2)+'px');
+      card.style.setProperty('--mty',cy.toFixed(2)+'px');
+      card.style.setProperty('--mry',(cx*0.55).toFixed(2)+'deg');
+      card.style.setProperty('--mrx',(-cy*0.55).toFixed(2)+'deg');
+      if(active||Math.abs(cx)>0.05||Math.abs(cy)>0.05){ raf=requestAnimationFrame(frame); }
+      else { raf=null; }
+    }
+    host.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch') return;
+      var b=card.getBoundingClientRect();
+      var kx=(e.clientX-(b.left+b.width/2))/Math.max(160,window.innerWidth*0.25);
+      var ky=(e.clientY-(b.top+b.height/2))/Math.max(160,window.innerHeight*0.25);
+      kx=Math.max(-1,Math.min(1,kx)); ky=Math.max(-1,Math.min(1,ky));
+      tx=kx*12; ty=ky*12; active=true;
+      if(!raf) raf=requestAnimationFrame(frame);
+    });
+    host.addEventListener('pointerleave',function(){
+      tx=0; ty=0; active=false;
+      if(!raf) raf=requestAnimationFrame(frame);
+    });
+  }
+  function fire(card){
+    if(card.__fired) return; card.__fired=true;
+    if(reduce){ settle(card); return; }
+    count(card,false); drawSpark(card,false); live(card);
+  }
+  cards.forEach(function(c){
+    if(reduce){ settle(c); return; }
+    var n=c.querySelector('[data-count]');
+    if(n) n.textContent='0'+(n.getAttribute('data-suffix')||'');
+    drawSpark(c,true);      /* measure and hide the line until it is on screen */
+    var p=c.querySelector('.ncard__path');
+    if(p&&p.style.strokeDasharray!=='none') p.style.strokeDashoffset=p.style.strokeDasharray;
+  });
+  var armed=false;
+  function arm(){
+    if(armed) return; armed=true;
+    if(reduce) return;
+    cards.forEach(function(c){
+      if(c.__fired) return;
+      if('IntersectionObserver' in window){
+        var io=new IntersectionObserver(function(es){
+          es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); fire(e.target); } });
+        },{threshold:.4});
+        io.observe(c);
+      } else { fire(c); }
+    });
+  }
+  document.addEventListener('mv:intro',arm);
+  if(document.documentElement.classList.contains('intro-done')) arm();
+  setTimeout(arm,4200);
 })();
 </script>
 </body>
