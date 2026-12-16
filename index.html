@@ -2289,9 +2289,10 @@ var i=0,iv=setInterval(function(){i++;
 <style id="hero-drop">
 /* hero: text column drops as one block clear of the nav; the role closes up to the name */
 @media (min-width:861px){
- .hero.hv .hv__h1,.hero.hv .hv__card,.hero.hv .hv__p{position:relative;top:97px}
+ .hero.hv .hv__h1{position:relative;top:143px}
+ .hero.hv .hv__card,.hero.hv .hv__p{position:relative;top:97px}
  .hero.hv .hv__ctas{position:relative;top:24px}
- html[dir="rtl"] .hero.hv .hv__role{position:relative;top:62px}
+ html[dir="rtl"] .hero.hv .hv__role{position:relative;top:108px}
  html[dir="ltr"] .hero.hv .hv__role{position:relative;top:-20px}
  .hero.hv .hv__role{font-size:.9em;line-height:1.15}
 }
@@ -2305,14 +2306,18 @@ html[dir="rtl"] .hero.hv .hv__cta2:hover{color:#0A0710!important;border-color:rg
 .hero.hv .hv__fade{display:none!important}
 .hero.hv .hv__tint{background:none!important}
 </style>
-<style id="tint-back">
-/* burgundy atmosphere back, deep only */
-.hv__sky{background:radial-gradient(28% 24% at 50% 31%,rgba(190,80,110,.30),rgba(190,80,110,0) 72%),radial-gradient(50% 46% at 50% 32%,rgba(166,49,79,.34),rgba(166,49,79,0) 68%),radial-gradient(44% 42% at 16% 10%,rgba(178,58,91,.20),rgba(178,58,91,0) 70%)!important}
-.blobs i:nth-child(1){background:radial-gradient(circle,#A6314F,transparent 68%)!important;opacity:.30!important}
-.blobs i:nth-child(2),.blobs i:nth-child(3){background:none!important;opacity:0!important}
+
+<style id="hero-clean">
+/* hero: no overlay layers at all; atmosphere lives outside the hero */
+.hv__sky{display:none!important}
+.hero::before{background:none!important}
+.hero.hv .hv__tint{display:none!important;background:none!important}
+.hero.hv .hv__fade{display:none!important}
+html[dir="ltr"] .hero.hv::after,html[dir="rtl"] .hero.hv::after{content:none!important;background:none!important}
+.blobs i:nth-child(1){background:radial-gradient(circle,#A6314F,transparent 68%)!important;opacity:.55!important}
+.blobs i:nth-child(2){background:radial-gradient(circle,#E0829E,transparent 68%)!important;opacity:.45!important}
+.blobs i:nth-child(3){display:none!important}
 .exp.section,.skills.section,.proc.section,.cta.section{background:linear-gradient(180deg,rgba(5,6,14,0) 0%,#05060E 7%,#05060E 93%,rgba(5,6,14,0) 100%)!important}
-.hero::before{background:radial-gradient(26% 46% at 50% 58%,rgba(150,40,70,.34),rgba(150,40,70,0) 74%),radial-gradient(46% 20% at 50% 98%,rgba(140,40,64,.24),rgba(140,40,64,0) 72%)!important}
-.hero.hv .hv__tint{background:radial-gradient(70% 50% at 50% 30%,rgba(150,42,68,.22),rgba(150,42,68,0) 70%)!important}
 </style>
 </body>
 </html>
