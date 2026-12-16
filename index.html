@@ -75,7 +75,7 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none}
 .h2[data-ghost]::before{content:attr(data-ghost);position:absolute;inset-inline-start:0;top:-.34em;z-index:-1;
  font-family:'Inter',sans-serif;font-size:1.7em;font-weight:700;letter-spacing:-.02em;color:transparent;
  -webkit-text-stroke:1px color-mix(in oklab,#F6F7FE 6%,transparent);white-space:nowrap;pointer-events:none}
-.h2[data-ghost="VIDEO"]::before{width:max-content;font-size:2.3em;top:-.4em;letter-spacing:.01em}
+.h2[data-ghost="فيديو"]::before{width:max-content;font-size:2.3em;top:-.4em;letter-spacing:.01em}
 .lead{margin:0 0 var(--s4);max-width:64ch;font-size:var(--t-lead);color:var(--dim)}
 .foot__in{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .foot__soc{display:flex;gap:16px;flex-wrap:wrap;margin-inline-end:auto}
@@ -713,7 +713,7 @@ html.restoring body{opacity:0!important;transition:none!important}
    (faint fill instead of an outline, smaller size + positive tracking so the letters never collide) */
 .h2[data-ghost]::before{font-size:1.5em;letter-spacing:.02em;
  -webkit-text-stroke:0!important;color:color-mix(in oklab,#F6F7FE 7%,transparent)!important}
-.h2[data-ghost="VIDEO"]::before{font-size:1.95em;letter-spacing:.02em}
+.h2[data-ghost="فيديو"]::before{font-size:1.95em;letter-spacing:.02em}
 
 /* experience rows: hovered/focused row gets a blue date and a leader line that grows from it */
 .xp{position:relative;cursor:pointer}
@@ -983,22 +983,30 @@ html .ncard.is-live{animation:ncardFloat 5.6s ease-in-out infinite,ncardSway 5.6
  .ncard::after{animation:none!important;opacity:.3}
  .ncard__path{transition:none!important}
 }
+/* ===== arabic type pass — the mono/uppercase latin styling does not suit arabic chrome ===== */
+html[dir="rtl"] .nav__l a{font-family:inherit;letter-spacing:0;font-size:12.5px;font-weight:500}
+html[dir="rtl"] .mnav a{font-family:inherit;letter-spacing:0;font-size:13.5px;font-weight:500}
+html[dir="rtl"] .lab{font-family:inherit;letter-spacing:0;font-size:12.5px}
+html[dir="rtl"] .lab span{font-family:'JetBrains Mono',monospace;letter-spacing:.06em}
+html[dir="rtl"] .h2[data-ghost]::before{font-family:inherit;letter-spacing:0}
+html[dir="rtl"] .foot__find,html[dir="rtl"] .foot__top,html[dir="rtl"] .form__foot .lab-mini,
+html[dir="rtl"] .stp__n,html[dir="rtl"] .sk__n{font-family:inherit;letter-spacing:0}
 </style><script>/* motion: keep the reveal targets hidden from the first paint; the engine clears this */document.documentElement.classList.add('mv-on');setTimeout(function(){if(!window.__mv)document.documentElement.classList.remove('mv-on')},3000)</script>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true"><span class="intro__w" id="introW">hello</span></div>
+<div class="intro" id="intro" aria-hidden="true"><span class="intro__w" id="introW">أهلاً</span></div>
 
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="skip" href="#main" style="position:fixed;top:-80px">تخطَّ</a>
 <header class="nav" id="nav"><div class="nav__pill"><div class="nav__in">
   <a class="nav__b" href="#top">أسامة أ. الحسيني</a>
-  <nav class="nav__l" aria-label="التنقل"><a href="#work">WORK</a><a href="#experience">EXPERIENCE</a><a href="#skills">EXPERTISE</a><a href="#about">ABOUT</a></nav>
+  <nav class="nav__l" aria-label="التنقل"><a href="#work">شغلي</a><a href="#experience">تجربتي</a><a href="#skills">خبراتي</a><a href="#about">من أنا</a></nav>
   <button class="nav__burger" id="navBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
-  <a class="nav__lang" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
-  <a class="btn btn--grad nav__cta" href="#contact">Let's talk</a>
+  <a class="nav__lang" href="en.html" hreflang="en" lang="en" aria-label="النسخة الإنجليزية">EN</a>
+  <a class="btn btn--grad nav__cta" href="#contact">كلمني</a>
 </div></div>
   <div class="mnav" id="mnav">
-    <a href="#work">WORK</a><a href="#experience">EXPERIENCE</a><a href="#skills">EXPERTISE</a><a href="#about">ABOUT</a>
+    <a href="#work">شغلي</a><a href="#experience">تجربتي</a><a href="#skills">خبراتي</a><a href="#about">من أنا</a>
   </div>
 </header>
 <main id="main">
@@ -1030,18 +1038,18 @@ html .ncard.is-live{animation:ncardFloat 5.6s ease-in-out infinite,ncardSway 5.6
 
 <section class="abt section" id="about">
   <div class="wrap">
-    <p class="lab"><span>01</span> — ABOUT</p>
-    <h2 class="h2" data-ghost="ABOUT">مين أسامة</h2>
+    <p class="lab"><span>01</span> — من أنا</p>
+    <h2 class="h2" data-ghost="من أنا">مين أسامة</h2>
     <div class="abt__in">
       <div class="abt__txt">
         <p class="abt__p">مصمم جرافيك ومصور فيديو من إسكندرية. بشتغل مع براندات في مصر وخارجها: عيادات، مطاعم، سياحة، وشركات.</p>
         <p class="abt__p">باخد الشغل من أوله: أفهم العميل، أعمل الفكرة والتصميم، أصوّر، وأطلّع الحاجة النهائية.</p>
-        <ul class="abt__tags" dir="ltr"><li>تصميم جرافيك</li><li>ميديا باينج</li><li>فيديو</li><li>واجهات</li><li>تصوير</li><li>إدارة حسابات</li><li>فيديوهات AI</li></ul>
+        <ul class="abt__tags" dir="ltr"><li>تصميم جرافيك</li><li>ميديا باينج</li><li>فيديو</li><li>واجهات</li><li>تصوير</li><li>إدارة حسابات</li><li>فيديوهات بالذكاء الاصطناعي</li></ul>
       </div>
       <ul class="abt__facts">
         <li><span class="lab-mini">المكان</span><b>سموحة، الإسكندرية</b></li>
         <li><span class="lab-mini">اللغات</span><b>عربي وإنجليزي</b></li>
-        <li><span class="lab-mini">الجوايز</span><b>Best Media Member — Steps into Field, Target Family</b></li>
+        <li><span class="lab-mini">الجوايز</span><b>أفضل عضو إعلامي — Steps into Field و Target Family</b></li>
       </ul>
     </div>
   </div>
@@ -1049,36 +1057,36 @@ html .ncard.is-live{animation:ncardFloat 5.6s ease-in-out infinite,ncardSway 5.6
 
 <section class="exp section" id="experience">
   <div class="wrap">
-    <p class="lab"><span>02</span> — EXPERIENCE</p>
-    <h2 class="h2" data-ghost="EXPERIENCE">الخبرة</h2>
+    <p class="lab"><span>02</span> — تجربتي</p>
+    <h2 class="h2" data-ghost="تجربتي">الخبرة</h2>
     <div class="xps__stage">
 <div class="xps__big" aria-hidden="true"><span class="xps__drum xps__bdrum"><span class="xps__strip"><i>2026</i></span></span></div>
 <ol class="xps__list">
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2026</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2026</i></span></span></span><div class="xps__b"><h3 class="xps__r">Senior Graphic Designer</h3><p class="xps__m"><span class="xps__co">Big Names Agency</span><span class="xps__dt">سبتمبر 2026 – الآن</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2026</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2026</i></span></span></span><div class="xps__b"><h3 class="xps__r">Senior Graphic Designer</h3><p class="xps__m"><span class="xps__co">Tribus Media Agency</span><span class="xps__dt">يوليو – سبتمبر 2026</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">Mid-level Graphic Designer</h3><p class="xps__m"><span class="xps__co">Bassam Media Agency</span><span class="xps__dt">ديسمبر 2025 – يوليو 2026</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">Media Buyer & Photographer</h3><p class="xps__m"><span class="xps__co">Turkish House Gallery</span><span class="xps__dt">يوليو – نوفمبر 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">Event Coordinator</h3><p class="xps__m"><span class="xps__co">Steps into Field Project</span><span class="xps__dt">يونيو 2025 – أكتوبر 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">Media Buyer & Web Designer</h3><p class="xps__m"><span class="xps__co">Consult Me Law Firm — دبي</span><span class="xps__dt">مايو – أكتوبر 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">Media Buyer & Graphic Designer</h3><p class="xps__m"><span class="xps__co">Vetra Academy</span><span class="xps__dt">مايو – يوليو 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2024</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2024</i></span></span></span><div class="xps__b"><h3 class="xps__r">Vice Head of Media</h3><p class="xps__m"><span class="xps__co">حفل تخرج 79 كلية الزراعة</span><span class="xps__dt">أكتوبر 2024 – يناير 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2024</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2024</i></span></span></span><div class="xps__b"><h3 class="xps__r">Social Media Coordinator</h3><p class="xps__m"><span class="xps__co">اتحاد طلاب كلية الزراعة</span><span class="xps__dt">سبتمبر – ديسمبر 2024</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2024</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2024</i></span></span></span><div class="xps__b"><h3 class="xps__r">Head of Media & Marketing</h3><p class="xps__m"><span class="xps__co">CDT Center — كلية الزراعة</span><span class="xps__dt">يونيو 2024 – نوفمبر 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2024</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2024</i></span></span></span><div class="xps__b"><h3 class="xps__r">Vice Head of Media & Marketing</h3><p class="xps__m"><span class="xps__co">Steps into Field</span><span class="xps__dt">يونيو – سبتمبر 2024</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2023</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2023</i></span></span></span><div class="xps__b"><h3 class="xps__r">Head of Media & Marketing</h3><p class="xps__m"><span class="xps__co">Target Family</span><span class="xps__dt">سبتمبر 2023 – نوفمبر 2025</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2021</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2021</i></span></span></span><div class="xps__b"><h3 class="xps__r">Graphic Designer</h3><p class="xps__m"><span class="xps__co">Dr. Mahmoud Sanad / Pharos Academy</span><span class="xps__dt">فبراير 2021 – أغسطس 2024</span></p></div></li>
-<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2018</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2018</i></span></span></span><div class="xps__b"><h3 class="xps__r">Sales Rep</h3><p class="xps__m"><span class="xps__co">Mohamed Mahfouz Agency</span><span class="xps__dt">فبراير 2018 – مايو 2021</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2026</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2026</i></span></span></span><div class="xps__b"><h3 class="xps__r">مصمم جرافيك أول</h3><p class="xps__m"><span class="xps__co">Big Names Agency</span><span class="xps__dt">سبتمبر 2026 – الآن</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2026</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2026</i></span></span></span><div class="xps__b"><h3 class="xps__r">مصمم جرافيك أول</h3><p class="xps__m"><span class="xps__co">Tribus Media Agency</span><span class="xps__dt">يوليو – سبتمبر 2026</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">مصمم جرافيك (متوسط)</h3><p class="xps__m"><span class="xps__co">Bassam Media Agency</span><span class="xps__dt">ديسمبر 2025 – يوليو 2026</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">ميديا باير ومصوّر</h3><p class="xps__m"><span class="xps__co">Turkish House Gallery</span><span class="xps__dt">يوليو – نوفمبر 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">منسّق فعاليات</h3><p class="xps__m"><span class="xps__co">Steps into Field Project</span><span class="xps__dt">يونيو 2025 – أكتوبر 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">ميديا باير ومصمم ويب</h3><p class="xps__m"><span class="xps__co">Consult Me Law Firm — دبي</span><span class="xps__dt">مايو – أكتوبر 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2025</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2025</i></span></span></span><div class="xps__b"><h3 class="xps__r">ميديا باير ومصمم جرافيك</h3><p class="xps__m"><span class="xps__co">Vetra Academy</span><span class="xps__dt">مايو – يوليو 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2024</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2024</i></span></span></span><div class="xps__b"><h3 class="xps__r">نائب رئيس اللجنة الإعلامية</h3><p class="xps__m"><span class="xps__co">حفل تخرج 79 كلية الزراعة</span><span class="xps__dt">أكتوبر 2024 – يناير 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2024</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2024</i></span></span></span><div class="xps__b"><h3 class="xps__r">منسّق سوشيال ميديا</h3><p class="xps__m"><span class="xps__co">اتحاد طلاب كلية الزراعة</span><span class="xps__dt">سبتمبر – ديسمبر 2024</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2024</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2024</i></span></span></span><div class="xps__b"><h3 class="xps__r">رئيس اللجنة الإعلامية والتسويق</h3><p class="xps__m"><span class="xps__co">CDT Center — كلية الزراعة</span><span class="xps__dt">يونيو 2024 – نوفمبر 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2024</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2024</i></span></span></span><div class="xps__b"><h3 class="xps__r">نائب رئيس اللجنة الإعلامية والتسويق</h3><p class="xps__m"><span class="xps__co">Steps into Field</span><span class="xps__dt">يونيو – سبتمبر 2024</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2023</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2023</i></span></span></span><div class="xps__b"><h3 class="xps__r">رئيس اللجنة الإعلامية والتسويق</h3><p class="xps__m"><span class="xps__co">Target Family</span><span class="xps__dt">سبتمبر 2023 – نوفمبر 2025</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2021</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2021</i></span></span></span><div class="xps__b"><h3 class="xps__r">مصمم جرافيك</h3><p class="xps__m"><span class="xps__co">Dr. Mahmoud Sanad / Pharos Academy</span><span class="xps__dt">فبراير 2021 – أغسطس 2024</span></p></div></li>
+<li class="xps__i"><span class="xps__yr"><span class="xps__sr">2018</span><span class="xps__drum" aria-hidden="true"><span class="xps__strip"><i>2018</i></span></span></span><div class="xps__b"><h3 class="xps__r">مندوب مبيعات</h3><p class="xps__m"><span class="xps__co">Mohamed Mahfouz Agency</span><span class="xps__dt">فبراير 2018 – مايو 2021</span></p></div></li>
 </ol>
 </div>
 <div class="xps__prog" aria-hidden="true"><span class="xps__bar"><i></i></span><span class="xps__cnt">01 / 14</span></div>
   </div>
 </section>
 
-<div class="mqband rv"><div class="mq" role="marquee" aria-label="brands"><div class="mt"><span class="lg">Mirath</span><i class="lgdot"></i><span class="lg">Nsg</span><i class="lgdot"></i><span class="lg">Nutrilife</span><i class="lgdot"></i><span class="lg">Oveo</span><i class="lgdot"></i><span class="lg">Reaayah</span><i class="lgdot"></i><span class="lg">Hoist</span><i class="lgdot"></i><span class="lg">Pro Fit</span><i class="lgdot"></i><span class="lg">Dukkan Elkhaleej</span><i class="lgdot"></i><span class="lg">Ezz Elarab</span><i class="lgdot"></i><span class="lg">Magic Store</span><i class="lgdot"></i><span class="lg">Pellero</span><i class="lgdot"></i><span class="lg">X Shop</span><i class="lgdot"></i><span class="lg">Crepe Cast</span><i class="lgdot"></i><span class="lg">Fetera</span><i class="lgdot"></i><span class="lg">Pizza Millano</span><i class="lgdot"></i><span class="lg">Osca</span><i class="lgdot"></i><span class="lg">Go World</span><i class="lgdot"></i><span class="lg">Trplex</span><i class="lgdot"></i><span class="lg">Mirath</span><i class="lgdot"></i><span class="lg">Nsg</span><i class="lgdot"></i><span class="lg">Nutrilife</span><i class="lgdot"></i><span class="lg">Oveo</span><i class="lgdot"></i><span class="lg">Reaayah</span><i class="lgdot"></i><span class="lg">Hoist</span><i class="lgdot"></i><span class="lg">Pro Fit</span><i class="lgdot"></i><span class="lg">Dukkan Elkhaleej</span><i class="lgdot"></i><span class="lg">Ezz Elarab</span><i class="lgdot"></i><span class="lg">Magic Store</span><i class="lgdot"></i><span class="lg">Pellero</span><i class="lgdot"></i><span class="lg">X Shop</span><i class="lgdot"></i><span class="lg">Crepe Cast</span><i class="lgdot"></i><span class="lg">Fetera</span><i class="lgdot"></i><span class="lg">Pizza Millano</span><i class="lgdot"></i><span class="lg">Osca</span><i class="lgdot"></i><span class="lg">Go World</span><i class="lgdot"></i><span class="lg">Trplex</span><i class="lgdot"></i><span class="lg">Mirath</span><i class="lgdot"></i><span class="lg">Nsg</span><i class="lgdot"></i><span class="lg">Nutrilife</span><i class="lgdot"></i><span class="lg">Oveo</span><i class="lgdot"></i><span class="lg">Reaayah</span><i class="lgdot"></i><span class="lg">Hoist</span><i class="lgdot"></i><span class="lg">Pro Fit</span><i class="lgdot"></i><span class="lg">Dukkan Elkhaleej</span><i class="lgdot"></i><span class="lg">Ezz Elarab</span><i class="lgdot"></i><span class="lg">Magic Store</span><i class="lgdot"></i><span class="lg">Pellero</span><i class="lgdot"></i><span class="lg">X Shop</span><i class="lgdot"></i><span class="lg">Crepe Cast</span><i class="lgdot"></i><span class="lg">Fetera</span><i class="lgdot"></i><span class="lg">Pizza Millano</span><i class="lgdot"></i><span class="lg">Osca</span><i class="lgdot"></i><span class="lg">Go World</span><i class="lgdot"></i><span class="lg">Trplex</span><i class="lgdot"></i><span class="lg">Mirath</span><i class="lgdot"></i><span class="lg">Nsg</span><i class="lgdot"></i><span class="lg">Nutrilife</span><i class="lgdot"></i><span class="lg">Oveo</span><i class="lgdot"></i><span class="lg">Reaayah</span><i class="lgdot"></i><span class="lg">Hoist</span><i class="lgdot"></i><span class="lg">Pro Fit</span><i class="lgdot"></i><span class="lg">Dukkan Elkhaleej</span><i class="lgdot"></i><span class="lg">Ezz Elarab</span><i class="lgdot"></i><span class="lg">Magic Store</span><i class="lgdot"></i><span class="lg">Pellero</span><i class="lgdot"></i><span class="lg">X Shop</span><i class="lgdot"></i><span class="lg">Crepe Cast</span><i class="lgdot"></i><span class="lg">Fetera</span><i class="lgdot"></i><span class="lg">Pizza Millano</span><i class="lgdot"></i><span class="lg">Osca</span><i class="lgdot"></i><span class="lg">Go World</span><i class="lgdot"></i><span class="lg">Trplex</span><i class="lgdot"></i></div></div></div>
+<div class="mqband rv"><div class="mq" role="marquee" aria-label="أعمال"><div class="mt"><span class="lg">Mirath</span><i class="lgdot"></i><span class="lg">Nsg</span><i class="lgdot"></i><span class="lg">Nutrilife</span><i class="lgdot"></i><span class="lg">Oveo</span><i class="lgdot"></i><span class="lg">Reaayah</span><i class="lgdot"></i><span class="lg">Hoist</span><i class="lgdot"></i><span class="lg">Pro Fit</span><i class="lgdot"></i><span class="lg">Dukkan Elkhaleej</span><i class="lgdot"></i><span class="lg">Ezz Elarab</span><i class="lgdot"></i><span class="lg">Magic Store</span><i class="lgdot"></i><span class="lg">Pellero</span><i class="lgdot"></i><span class="lg">X Shop</span><i class="lgdot"></i><span class="lg">Crepe Cast</span><i class="lgdot"></i><span class="lg">Fetera</span><i class="lgdot"></i><span class="lg">Pizza Millano</span><i class="lgdot"></i><span class="lg">Osca</span><i class="lgdot"></i><span class="lg">Go World</span><i class="lgdot"></i><span class="lg">Trplex</span><i class="lgdot"></i><span class="lg">Mirath</span><i class="lgdot"></i><span class="lg">Nsg</span><i class="lgdot"></i><span class="lg">Nutrilife</span><i class="lgdot"></i><span class="lg">Oveo</span><i class="lgdot"></i><span class="lg">Reaayah</span><i class="lgdot"></i><span class="lg">Hoist</span><i class="lgdot"></i><span class="lg">Pro Fit</span><i class="lgdot"></i><span class="lg">Dukkan Elkhaleej</span><i class="lgdot"></i><span class="lg">Ezz Elarab</span><i class="lgdot"></i><span class="lg">Magic Store</span><i class="lgdot"></i><span class="lg">Pellero</span><i class="lgdot"></i><span class="lg">X Shop</span><i class="lgdot"></i><span class="lg">Crepe Cast</span><i class="lgdot"></i><span class="lg">Fetera</span><i class="lgdot"></i><span class="lg">Pizza Millano</span><i class="lgdot"></i><span class="lg">Osca</span><i class="lgdot"></i><span class="lg">Go World</span><i class="lgdot"></i><span class="lg">Trplex</span><i class="lgdot"></i><span class="lg">Mirath</span><i class="lgdot"></i><span class="lg">Nsg</span><i class="lgdot"></i><span class="lg">Nutrilife</span><i class="lgdot"></i><span class="lg">Oveo</span><i class="lgdot"></i><span class="lg">Reaayah</span><i class="lgdot"></i><span class="lg">Hoist</span><i class="lgdot"></i><span class="lg">Pro Fit</span><i class="lgdot"></i><span class="lg">Dukkan Elkhaleej</span><i class="lgdot"></i><span class="lg">Ezz Elarab</span><i class="lgdot"></i><span class="lg">Magic Store</span><i class="lgdot"></i><span class="lg">Pellero</span><i class="lgdot"></i><span class="lg">X Shop</span><i class="lgdot"></i><span class="lg">Crepe Cast</span><i class="lgdot"></i><span class="lg">Fetera</span><i class="lgdot"></i><span class="lg">Pizza Millano</span><i class="lgdot"></i><span class="lg">Osca</span><i class="lgdot"></i><span class="lg">Go World</span><i class="lgdot"></i><span class="lg">Trplex</span><i class="lgdot"></i><span class="lg">Mirath</span><i class="lgdot"></i><span class="lg">Nsg</span><i class="lgdot"></i><span class="lg">Nutrilife</span><i class="lgdot"></i><span class="lg">Oveo</span><i class="lgdot"></i><span class="lg">Reaayah</span><i class="lgdot"></i><span class="lg">Hoist</span><i class="lgdot"></i><span class="lg">Pro Fit</span><i class="lgdot"></i><span class="lg">Dukkan Elkhaleej</span><i class="lgdot"></i><span class="lg">Ezz Elarab</span><i class="lgdot"></i><span class="lg">Magic Store</span><i class="lgdot"></i><span class="lg">Pellero</span><i class="lgdot"></i><span class="lg">X Shop</span><i class="lgdot"></i><span class="lg">Crepe Cast</span><i class="lgdot"></i><span class="lg">Fetera</span><i class="lgdot"></i><span class="lg">Pizza Millano</span><i class="lgdot"></i><span class="lg">Osca</span><i class="lgdot"></i><span class="lg">Go World</span><i class="lgdot"></i><span class="lg">Trplex</span><i class="lgdot"></i></div></div></div>
 <section class="work section" id="work">
   <div class="wrap">
-    <p class="lab"><span>03</span> — SELECTED WORK</p>
-    <h2 class="h2" data-ghost="WORK">كل الشغل</h2>
+    <p class="lab"><span>03</span> — أعمال مختارة</p>
+    <h2 class="h2" data-ghost="أعمالي">كل الشغل</h2>
     <p class="lead">47 مشروع في +20 تصنيف. دوس على أي فولدر تشوفه.</p>
     <div class="chips"><button class="chip is-on" data-cat="all">الكل</button><button class="chip" data-cat="brands">براندات</button><button class="chip" data-cat="dr">عيادات</button><button class="chip" data-cat="gym">جيم</button><button class="chip" data-cat="store">متاجر</button><button class="chip" data-cat="furniture">أثاث وأدوات منزلية</button><button class="chip" data-cat="cafe">مطاعم وكافيهات</button><button class="chip" data-cat="travel">سفر</button><button class="chip" data-cat="others">منوّع</button><button class="chip" data-cat="events">مناسبات</button><button class="chip" data-cat="actors">ممثلين</button></div>
     <div class="grid" id="grid"><article class="proj rv" data-cat="dr" data-open="dr--oveo" tabindex="0" aria-label="افتح Oveo">
@@ -1462,8 +1470,8 @@ html .ncard.is-live{animation:ncardFloat 5.6s ease-in-out infinite,ncardSway 5.6
 
 <section class="vsec section" id="video">
   <div class="wrap">
-    <p class="lab"><span>04</span> — VIDEO SAMPLES</p>
-    <h2 class="h2" data-ghost="VIDEO">فيديوغرافي</h2>
+    <p class="lab"><span>04</span> — نماذج فيديو</p>
+    <h2 class="h2" data-ghost="فيديو">فيديوغرافي</h2>
     <p class="lead">عينة من شغل تصوير الفيديو. دوس على الفيديو يتشغّل في مكانه.</p>
     <div class="vgrid">
       <figure class="vcard vcard--wide">
@@ -1474,16 +1482,16 @@ html .ncard.is-live{animation:ncardFloat 5.6s ease-in-out infinite,ncardSway 5.6
 </section>
 <section class="skills section" id="skills">
   <div class="wrap">
-    <p class="lab"><span>05</span> — EXPERTISE</p>
-    <h2 class="h2" data-ghost="EXPERTISE">مجالات الخبرة</h2>
-    <ul class="skl"><li class="sk rv"><span class="sk__n">01</span><div><h3>جرافيك ديزاين</h3><p>هوية وباكيدجنج وسوشيال ميديا.</p></div></li><li class="sk rv"><span class="sk__n">02</span><div><h3>ميديا باينج</h3><p>حملات مدفوعة وأتابع النتيجة.</p></div></li><li class="sk rv"><span class="sk__n">03</span><div><h3>فيديوغرافي</h3><p>تصوير ومونتاج.</p></div></li><li class="sk rv"><span class="sk__n">04</span><div><h3>ويب ديزاين UI/UX</h3><p>تصميم واجهات وتجربة مستخدم.</p></div></li><li class="sk rv"><span class="sk__n">05</span><div><h3>فوتوغرافي</h3><p>تصوير منتجات وبورتريهات.</p></div></li><li class="sk rv"><span class="sk__n">06</span><div><h3>أكاونت مانجمنت</h3><p>بمسك حسابات العملاء.</p></div></li><li class="sk rv"><span class="sk__n">07</span><div><h3>فيديوهات AI</h3><p>فيديوهات بالـAI.</p></div></li></ul>
+    <p class="lab"><span>05</span> — خبراتي</p>
+    <h2 class="h2" data-ghost="خبراتي">مجالات الخبرة</h2>
+    <ul class="skl"><li class="sk rv"><span class="sk__n">01</span><div><h3>جرافيك ديزاين</h3><p>هوية وباكيدجنج وسوشيال ميديا.</p></div></li><li class="sk rv"><span class="sk__n">02</span><div><h3>ميديا باينج</h3><p>حملات مدفوعة وأتابع النتيجة.</p></div></li><li class="sk rv"><span class="sk__n">03</span><div><h3>فيديوغرافي</h3><p>تصوير ومونتاج.</p></div></li><li class="sk rv"><span class="sk__n">04</span><div><h3>تصميم واجهات وتجربة مستخدم</h3><p>تصميم واجهات وتجربة مستخدم.</p></div></li><li class="sk rv"><span class="sk__n">05</span><div><h3>فوتوغرافي</h3><p>تصوير منتجات وبورتريهات.</p></div></li><li class="sk rv"><span class="sk__n">06</span><div><h3>أكاونت مانجمنت</h3><p>بمسك حسابات العملاء.</p></div></li><li class="sk rv"><span class="sk__n">07</span><div><h3>فيديوهات بالذكاء الاصطناعي</h3><p>فيديوهات بالذكاء الاصطناعي.</p></div></li></ul>
   </div>
 </section>
 
 <section class="proc section" id="process">
   <div class="wrap">
-    <p class="lab"><span>06</span> — PROCESS</p>
-    <h2 class="h2" data-ghost="PROCESS">طريقة الشغل</h2>
+    <p class="lab"><span>06</span> — طريقة الشغل</p>
+    <h2 class="h2" data-ghost="طريقتي">طريقة الشغل</h2>
     <div class="proc__wrap">
       <ol class="stps"><li class="stp"><span class="stp__n">01</span><span class="stp__dot" aria-hidden="true"></span><h3>نتكلم</h3><p>مكالمة قصيرة نحدد فيها الهدف والجمهور واللي محتاجه البراند، ونطلع منها بريف مكتوب قبل أي تصميم.</p></li><li class="stp"><span class="stp__n">02</span><span class="stp__dot" aria-hidden="true"></span><h3>أرسم الاتجاه</h3><p>أجيب اتجاهين أو تلاتة على الشغل الحقيقي، تختار واحد وأنا أظبط التفاصيل عليه.</p></li><li class="stp"><span class="stp__n">03</span><span class="stp__dot" aria-hidden="true"></span><h3>أنفّذ</h3><p>تنفيذ كامل على كل نقطة تلامس: الهوية، الباكيدجنج، السوشيال، والفيديو.</p></li><li class="stp"><span class="stp__n">04</span><span class="stp__dot" aria-hidden="true"></span><h3>أسلم وأتابع</h3><p>تسليم ملفات مفتوحة وجاهزة للنشر، ومتابعة معاك بعد التسليم على أول حملة.</p></li></ol>
     </div>
@@ -1493,11 +1501,11 @@ html .ncard.is-live{animation:ncardFloat 5.6s ease-in-out infinite,ncardSway 5.6
 <section class="cta section" id="contact">
   <div class="sparks" aria-hidden="true"><i style="--x:8%;--y:20%;--d:56ms"></i><i style="--x:18%;--y:72%;--d:126ms"></i><i style="--x:30%;--y:35%;--d:210ms"></i><i style="--x:46%;--y:80%;--d:322ms"></i><i style="--x:58%;--y:18%;--d:406ms"></i><i style="--x:68%;--y:60%;--d:476ms"></i><i style="--x:78%;--y:30%;--d:546ms"></i><i style="--x:88%;--y:70%;--d:616ms"></i><i style="--x:94%;--y:42%;--d:658ms"></i><i style="--x:12%;--y:55%;--d:84ms"></i><i style="--x:36%;--y:12%;--d:252ms"></i><i style="--x:52%;--y:48%;--d:364ms"></i></div>
   <div class="wrap cta__in">
-    <p class="lab"><span>07</span> — CONTACT</p>
-    <h2 class="h2" data-ghost="CONTACT">عندك مشروع؟ <span class="grad">ابعتهولي.</span></h2>
+    <p class="lab"><span>07</span> — تواصل</p>
+    <h2 class="h2" data-ghost="تواصل">عندك مشروع؟ <span class="grad">ابعتهولي.</span></h2>
     <div class="cta__l">
       <p class="cta__sub">ابعتهولي وأرد عليك في نفس اليوم.</p>
-      <div class="cta__side">        <a class="clink" href="https://wa.me/Osama_A.Elhosainy?s=p" target="_blank" rel="noopener">WhatsApp<span class="lab-mini">@Osama_A.Elhosainy</span></a>        <a class="clink" href="https://www.instagram.com/osama_23rdd" target="_blank" rel="noopener">Instagram<span class="lab-mini">@osama_23rdd</span></a>        <a class="clink" href="https://www.facebook.com/share/1FipHPTYD3/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook<span class="lab-mini">Osama A. Elhosainy</span></a>        <a class="clink" href="https://www.behance.net/osamaayman10" target="_blank" rel="noopener">Behance<span class="lab-mini">/osamaayman10</span></a>        <a class="clink clink--mail" href="mailto:osamaayman1159@gmail.com">Email<span class="lab-mini">osamaayman1159@gmail.com</span></a>      </div>
+      <div class="cta__side">        <a class="clink" href="https://wa.me/Osama_A.Elhosainy?s=p" target="_blank" rel="noopener">WhatsApp<span class="lab-mini">@Osama_A.Elhosainy</span></a>        <a class="clink" href="https://www.instagram.com/osama_23rdd" target="_blank" rel="noopener">Instagram<span class="lab-mini">@osama_23rdd</span></a>        <a class="clink" href="https://www.facebook.com/share/1FipHPTYD3/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook<span class="lab-mini">Osama A. Elhosainy</span></a>        <a class="clink" href="https://www.behance.net/osamaayman10" target="_blank" rel="noopener">Behance<span class="lab-mini">/osamaayman10</span></a>        <a class="clink clink--mail" href="mailto:osamaayman1159@gmail.com">إيميل<span class="lab-mini">osamaayman1159@gmail.com</span></a>      </div>
     </div>
     <form class="form" id="cform" novalidate>
       <label class="fld"><span>الاسم</span><input name="name" autocomplete="name" required><em class="fld__err"></em></label>
@@ -1510,19 +1518,19 @@ html .ncard.is-live{animation:ncardFloat 5.6s ease-in-out infinite,ncardSway 5.6
 </section>
 <footer class="foot"><div class="wrap">
   <div class="foot__row">
-    <span class="lab-mini foot__find">FIND ME HERE — لاقيني هنا</span>
+    <span class="lab-mini foot__find">لاقيني هنا</span>
     <div class="foot__soc"><a class="foot__ic" href="https://wa.me/Osama_A.Elhosainy?s=p" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/><path d="M9.4 9.2c.3 1.6 1.6 2.9 3.2 3.3"/></svg></a><a class="foot__ic" href="https://www.instagram.com/osama_23rdd" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17" cy="7" r=".9" fill="currentColor" stroke="none"/></svg></a><a class="foot__ic" href="https://www.facebook.com/share/1FipHPTYD3/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 8.4h2.2V5.6h-2.4c-2.2 0-3.6 1.4-3.6 3.7v1.5H8.6v2.8h2.2V20h3v-6.4h2.3l.4-2.8h-2.7V9.6c0-.8.3-1.2.8-1.2z" fill="currentColor" stroke="none"/></svg></a><a class="foot__ic" href="https://www.behance.net/osamaayman10" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h4.3c1.6 0 2.6.8 2.6 2.1 0 1-.6 1.7-1.4 2 1.1.3 1.8 1.1 1.8 2.3 0 1.6-1.2 2.6-3 2.6H4V7.5z"/><path d="M13.6 13.4h5.8c0-1.7-1.1-3-2.9-3s-2.9 1.3-2.9 3 1.1 3 2.9 3c1.3 0 2.3-.6 2.7-1.6"/></svg></a><a class="foot__ic" href="mailto:osamaayman1159@gmail.com" aria-label="البريد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5.6" width="17.2" height="12.8" rx="3"/><path d="M4.4 8.2l6.6 4.4c.6.4 1.4.4 2 0l6.6-4.4"/></svg></a></div>
   </div>
   <div class="foot__btm">
     <p class="foot__cp">© 2026 أسامة أ. الحسيني</p>
-    <a class="lab-mini foot__top" href="#top">TOP ↑</a>
+    <a class="lab-mini foot__top" href="#top">فوق ↑</a>
   </div>
 </div></footer>
 </main>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
   <div class="ov__h"><span class="lab-mini" id="ovCat"></span><b id="ovName"></b><button class="ov__c" id="ovX" aria-label="إغلاق">✕</button></div>
   <div class="ov__b"><div class="wrap">
-    <p class="lab" id="ovLab"><span>—</span> PROJECT</p>
+    <p class="lab" id="ovLab"><span>—</span> مشروع</p>
     <h2 class="ov__t" id="ovT"></h2>
     <div class="ov__d" id="ovD"></div>
     <div class="ov__shots" id="ovShots"></div>
@@ -1595,7 +1603,7 @@ function open(id){
   const p=P.find(x=>x.s===id); if(!p) return; last=document.activeElement;
   $('#ovName').textContent=p.ar||p.drive; $('#ovCat').textContent=p.cat;
   $('#ovT').textContent=/[\u0600-\u06FF]/.test(p.ar||'')?p.ar:(p.en||p.drive); var dEl=$('#ovD');if(dEl){dEl.textContent='';String(p.d||'').split('\n\n').forEach(function(t){t=t.trim();if(!t)return;var q=document.createElement('p');q.textContent=t;dEl.appendChild(q);});}
-  var labEl=$('#ovLab'); if(labEl) labEl.innerHTML='PROJECT — <span>'+(NUM[id]||'—')+'</span>';
+  var labEl=$('#ovLab'); if(labEl) labEl.innerHTML='مشروع — <span>'+(NUM[id]||'—')+'</span>';
   const imgsH=p.imgs.map((src,i)=>`<figure class="ov__s" style="--i:${i}"><img src="${src}" alt="${p.drive} — ${i+1}" loading="lazy" decoding="async"><span class="lab-mini">${String(i+1).padStart(2,'0')}</span></figure>`).join('');
   const vidsH=(p.vids||[]).map((src,i)=>`<figure class="ov__s ov__s--vid" style="--i:${p.imgs.length+i}"><video src="${src}" preload="none" playsinline poster="${(p.vpost||[])[i]||''}"></video><button class="ovplay" type="button" aria-label="شغّل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5v9l8-4.5z" fill="currentColor"/></svg></button></figure>`).join('');
   $('#ovShots').innerHTML=imgsH+vidsH;
