@@ -1203,8 +1203,20 @@ html[dir="rtl"] .sw-caption .nm small{font-family:'IBM Plex Sans Arabic','Rubik'
   var m=ctx.measureText(el.textContent.replace(/\s+$/,''));
   return m.width+m.actualBoundingBoxLeft;
  }
+ function edge(){
+  var copy=hero.querySelector('.hv__copy'),nin=document.querySelector('.nav__in');
+  if(!copy)return;
+  if(copy.dataset.edgeBase===undefined)copy.dataset.edgeBase=String(parseFloat(getComputedStyle(copy).marginRight)||0);
+  var base=parseFloat(copy.dataset.edgeBase)||0;
+  copy.style.marginInlineStart=base?base+'px':'';
+  if(!nin||document.documentElement.getAttribute('dir')!=='rtl'||window.innerWidth>=901)return;
+  var navEdge=nin.getBoundingClientRect().right-parseFloat(getComputedStyle(nin).paddingRight||0);
+  var pad=copy.getBoundingClientRect().right-navEdge;
+  if(pad>0)copy.style.marginInlineStart=(base+pad).toFixed(1)+'px';
+ }
  function fit(){
   var h1=hero.querySelector('.hv__h1');
+  edge();
   if(document.documentElement.getAttribute('dir')!=='rtl'){w1.style.transform='';if(h1)h1.style.removeProperty('--ghost-fs');return;}
   /* under 901 the two lines already share the same box edge, so the ink shift stays at zero */
   w1.style.transform=window.innerWidth<901?'':'translateX('+(ink(w1)-ink(w2)+0.5).toFixed(1)+'px)';
@@ -2541,5 +2553,17 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
 }
 </style>
 
+<style id="hero-mobile-right">
+/* mobile: the arabic name block sits on the right edge of the page, on the nav's own inline padding, with both
+   lines starting from that edge (the mirror of the desktop left-edge ink alignment); watermark, role and copy follow */
+@media (max-width:900px){
+ html[dir="rtl"] .hero.hv .hv__copy{text-align:right}
+ html[dir="rtl"] .hero.hv .hv__h1{text-align:right;align-items:flex-start}
+ html[dir="rtl"] .hero.hv .hv__h1[data-ghost]::before{left:auto;right:0;text-align:right}
+ html[dir="rtl"] .hero.hv .hv__role{border-left:0;padding-left:0;
+  border-inline-start:2px solid #56192E;padding-inline-start:12px;text-align:right}
+ html[dir="rtl"] .hero.hv .hv__p{text-align:right}
+}
+</style>
 </body>
 </html>
