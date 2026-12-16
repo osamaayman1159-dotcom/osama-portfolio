@@ -2340,14 +2340,29 @@ html[dir="ltr"] .hero.hv .hv__scrim{background:none!important}
 }
 html[dir="ltr"] .hero.hv .hv__ctas,html[dir="rtl"] .hero.hv .hv__ctas{transform-origin:right top}
 @media (min-width:901px){
- .hero.hv .hv__ctas{position:relative;top:-40px}
+ .hero.hv .hv__ctas{position:relative;top:-70px}
 }
 @media (min-width:1400px){
- .hero.hv .hv__card,.hero.hv .hv__p{position:relative;top:-20px}
+ .hero.hv .hv__card,.hero.hv .hv__p{position:relative;top:-50px}
 }
 /* under 1400 the tagline's last line sits on the row, so the right column lifts with it */
 @media (min-width:901px) and (max-width:1399px){
- .hero.hv .hv__card,.hero.hv .hv__p{position:relative;top:-40px}
+ .hero.hv .hv__card,.hero.hv .hv__p{position:relative;top:-70px}
+}
+</style>
+
+<style id="nav-hover">
+/* nav links: the colour shifts and a hairline draws in, on the site's own easing and duration */
+.nav__l a,.nav__lang{position:relative;transition:color var(--dur-2) var(--ease-out),opacity var(--dur-2) var(--ease-out)}
+.nav__l a::after,.nav__lang::after{content:'';position:absolute;inset-inline:0;bottom:2px;height:1px;
+ background:currentColor;opacity:.9;transform:scaleX(0);
+ transition:transform var(--dur-2) var(--ease-out)}
+html[dir="ltr"] .nav__l a::after,html[dir="ltr"] .nav__lang::after{transform-origin:left center}
+html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-origin:right center}
+.nav__l a:hover::after,.nav__l a:focus-visible::after,
+.nav__lang:hover::after,.nav__lang:focus-visible::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){
+ .nav__l a::after,.nav__lang::after{transition:none}
 }
 </style>
 
