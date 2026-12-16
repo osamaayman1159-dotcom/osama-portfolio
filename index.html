@@ -2581,6 +2581,23 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
  html[dir="rtl"] .hero.hv .hv__w1,html[dir="rtl"] .hero.hv .hv__w2{color:#56192E!important;text-shadow:none!important}
 }
 </style>
+<style id="hero-mobile-card">
+/* mobile only: the 210+ card drops out of the photo and into the flow under the copy, as a small card in
+   the text column instead of a full-width banner. no absolute position, no transform. desktop untouched */
+@media (max-width:900px){
+ .hero.hv .hv__stats{display:flex!important;flex-direction:row!important;align-items:flex-start;
+  width:auto!important;margin:10px 0 0!important}
+ html[dir="rtl"] .hero.hv .hv__stats{justify-content:flex-start}
+ html[dir="ltr"] .hero.hv .hv__stats{justify-content:flex-end}
+ .hero.hv .hv__stats>*{flex:0 0 auto!important;min-width:0!important}
+ .hero.hv .hv__card{position:static!important;inset:auto!important;margin:0!important;transform:none!important;
+  width:206px!important;max-width:100%;padding:9px 11px 10px!important;border-radius:14px!important}
+ .hero.hv .hv__cardLab{font-size:.46rem!important}
+ .hero.hv .hv__spark{height:18px!important;margin:5px 0 3px!important}
+ .hero.hv .hv__cardNum{font-size:1.05rem!important}
+ .hero.hv .hv__cardMeta{font-size:.44rem!important;line-height:1.35!important;margin-top:3px!important}
+}
+</style>
 <style id="section-ghost-paint">
 /* desktop: the ghost word behind a section heading paints above its section's own background gradient,
    so it reads like the ABOUT / CONTACT ones instead of being hidden behind the section fill */
