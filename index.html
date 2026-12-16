@@ -1171,7 +1171,7 @@ html[dir="rtl"] .sw-caption .nm small{font-family:'IBM Plex Sans Arabic','Rubik'
       <svg class="hv__spark" viewBox="0 0 132 44" fill="none" aria-hidden="true"><path class="ncard__path" d="M2 35 L22 31 L42 33 L62 23 L82 26 L102 14 L130 7" stroke="url(#hvsp)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="hvsp" x1="0" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#A6314F"/><stop offset="1" stop-color="#E0829E"/></linearGradient></defs></svg>
       <b class="hv__cardNum"><span dir="ltr" data-count="210" data-suffix="+">210+</span></b>
       <span class="hv__cardMeta">70+ عميل · 20+ تصنيف · 6 سنين خبرة</span>
-      </div></div><div class="hv__stat2"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></i><b dir="ltr">6</b><span>سنين خبرة</span></div></div>
+      </div></div></div>
     <div class="hv__ctas">
       <a class="hv__cta" href="#work"><span>شوف شغلي</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></i></a>
       <a class="hv__cta2" href="#contact">كلمني</a>
@@ -2230,6 +2230,19 @@ var i=0,iv=setInterval(function(){i++;
  .hero.hv .hv__stat2{min-width:0;width:auto}
  .hero.hv .hv__ctas{position:static!important;inset:auto!important;margin-top:18px!important;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}
  .hero.hv .hv__in{height:auto!important;min-height:calc(var(--imgH) - 1px);padding-bottom:clamp(20px,4vh,34px)}
+}
+</style>
+
+<style id="hero-nudge">
+/* hero: years card removed; tagline and projects card sit a little lower in the frame */
+@media (min-width:861px){
+ .hero.hv .hv__card{margin-top:28px}
+ .hero.hv .hv__p{margin-bottom:-20px}
+ .hero.hv .hv__ctas{margin-bottom:-8px}
+}
+@media (max-width:860px){
+ .hero.hv .hv__p{margin-top:14px}
+ .hero.hv .hv__card{margin-top:14px}
 }
 </style>
 </body>
