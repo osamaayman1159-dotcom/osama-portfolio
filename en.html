@@ -2210,5 +2210,25 @@ html[dir="ltr"] .hero.hv .hv__w1,html[dir="ltr"] .hero.hv .hv__w2,html[dir="ltr"
 html[dir="ltr"] .hero.hv .hv__w1{font-weight:600!important}
 html[dir="ltr"] .hero.hv .hv__w2{font-weight:800!important}
 </style>
+
+<style id="glass-neutral">
+/* glass: neutral dark dim, matte, no colour cast; sections lose their boxes */
+:root{
+ --glass-bg:linear-gradient(178deg,rgba(246,247,254,.05) 0%,rgba(246,247,254,.02) 35%,rgba(5,6,14,.50) 63%,rgba(5,6,14,.70) 100%),rgba(8,9,16,.62);
+ --glass-bg-strong:linear-gradient(178deg,rgba(246,247,254,.04),rgba(5,6,14,.82)),rgba(6,7,13,.84);
+ --cg-sheen:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0));
+ --cg-dim:rgba(8,9,16,.46);
+ --cg-dim2:rgba(11,12,20,.58);
+ --cg-edge:0 20px 44px -18px rgba(0,0,0,.62);
+ --cg-edge-sm:0 10px 24px -14px rgba(0,0,0,.55);
+}
+.blobs i{background:radial-gradient(circle,rgba(122,126,142,.10),transparent 68%)!important}
+.cta__in{background:rgba(10,11,18,.55)!important}
+.hero.hv .hv__tint{background:linear-gradient(180deg,rgba(5,6,14,0) 30%,rgba(5,6,14,.85) 62%,var(--bg) 88%)!important}
+.hero::before{background:none!important}
+.skills .sk,.exp .xp,.proc .stp,.cta .fld,.cta .clink,.foot__in,.work .hcard,.ov__h,.ov__note{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.cta .fld,.cta .clink{border-bottom:1px solid rgba(246,247,254,.12)!important}
+.cta .fld input,.cta .fld select,.cta .fld textarea{background:transparent!important;border:0!important;border-bottom:1px solid rgba(246,247,254,.16)!important;border-radius:0!important;padding-inline:0!important}
+</style>
 </body>
 </html>
