@@ -2280,5 +2280,21 @@ var i=0,iv=setInterval(function(){i++;
 .cta .fld,.cta .clink{border-bottom:1px solid rgba(246,247,254,.12)!important}
 .cta .fld input,.cta .fld select,.cta .fld textarea{background:transparent!important;border:0!important;border-bottom:1px solid rgba(246,247,254,.16)!important;border-radius:0!important;padding-inline:0!important}
 </style>
+
+<style id="work-glass-back">
+/* work cards keep their glass: neutral dark, matte, thin border */
+.work .hcard,.work .fcard,.work .wcard{background:rgba(12,13,22,.55)!important;border:1px solid rgba(246,247,254,.12)!important;box-shadow:0 16px 36px -20px rgba(0,0,0,.6)!important;-webkit-backdrop-filter:blur(14px) saturate(120%)!important;backdrop-filter:blur(14px) saturate(120%)!important}
+</style>
+
+<style id="hero-drop">
+/* hero: text column drops as one block clear of the nav; the role closes up to the name */
+@media (min-width:861px){
+ .hero.hv .hv__h1,.hero.hv .hv__card,.hero.hv .hv__p{position:relative;top:45px}
+ .hero.hv .hv__ctas{position:relative;top:-28px}
+ html[dir="rtl"] .hero.hv .hv__role{position:relative;top:10px}
+ html[dir="ltr"] .hero.hv .hv__role{position:relative;top:-20px}
+ .hero.hv .hv__role{font-size:.9em;line-height:1.15}
+}
+</style>
 </body>
 </html>
