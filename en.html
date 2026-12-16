@@ -2529,24 +2529,25 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
 }
 </style>
 <style id="white-glass">
-/* glass language: white frosted surfaces, burgundy ink on them, burgundy buttons with white text,
-   light soft shadows. one set of values for the nav and every card. */
+/* liquid glass, clear/white edition: specular top sheen, graded hairline edge, lens thickness at the
+   bottom, refraction of the page behind, on a white base tint. burgundy ink on it, burgundy buttons
+   with white text, light soft shadows. one set of values for the nav and every card. */
 :root{
- --glass-bg:rgba(255,255,255,.62);
- --glass-bg-strong:rgba(255,255,255,.66);
- --glass-border:1px solid rgba(255,255,255,.50);
- --glass-top:rgba(255,255,255,.55);
- --glass-bottom:rgba(255,255,255,.30);
- --glass-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -16px rgba(0,0,0,.35);
+ --wg-fill:rgba(255,255,255,.62);
+ --wg-fill-strong:rgba(255,255,255,.68);
+ --wg-sheen:linear-gradient(180deg,rgba(255,255,255,.70) 0%,rgba(255,255,255,.24) 11%,rgba(255,255,255,0) 30%);
+ --wg-edge:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.28),inset 0 -2px 0 rgba(255,255,255,.50),inset 0 -18px 30px -22px rgba(255,255,255,.65),0 10px 26px -16px rgba(0,0,0,.35);
+ --wg-edge-sm:inset 0 1px 0 rgba(255,255,255,.92),inset 0 0 0 1px rgba(255,255,255,.24),inset 0 -1.5px 0 rgba(255,255,255,.42),0 8px 20px -14px rgba(0,0,0,.30);
+ --wg-border:1px solid rgba(255,255,255,.55);
 }
 /* nav */
 html body header.nav .nav__pill,html body header.nav .nav.is-scrolled .nav__pill{
- background-color:rgba(255,255,255,.62)!important;background-image:none!important;
- border:1px solid rgba(255,255,255,.50)!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -16px rgba(0,0,0,.35)!important;
- -webkit-backdrop-filter:blur(26px) saturate(1.35)!important;
- backdrop-filter:blur(26px) saturate(1.35)!important}
-html body header.nav .nav__b,html body header.nav .nav__l a,html body header.nav .nav__lang{color:#56192E!important}
+ background-color:var(--wg-fill)!important;background-image:var(--wg-sheen)!important;
+ border:var(--wg-border)!important;box-shadow:var(--wg-edge)!important;
+ -webkit-backdrop-filter:url(#lnNavD) saturate(155%) brightness(1.07)!important;
+ backdrop-filter:url(#lnNavD) saturate(155%) brightness(1.07)!important}
+html body header.nav .nav.is-scrolled .nav__pill{background-color:var(--wg-fill-strong)!important}
+html body header.nav .nav__b,html body header.nav .nav__l a,html body header.nav .nav__lang{color:#56192E!important;text-shadow:none!important}
 html body header.nav .nav__l a:hover,html body header.nav .nav__l a:focus-visible,
 html body header.nav .nav__lang:hover{color:#7A2440!important}
 html body header.nav .nav__burger span{background:#56192E!important}
@@ -2554,38 +2555,51 @@ html body header.nav .nav__cta{background:#56192E!important;border:1px solid #56
  box-shadow:0 6px 16px -10px rgba(86,25,46,.55)!important}
 html body header.nav .nav__cta:hover{background:#6B2039!important;border-color:#6B2039!important;color:#fff!important}
 html body .mnav{
- background-color:rgba(255,255,255,.62)!important;background-image:none!important;
- border:1px solid rgba(255,255,255,.50)!important;
- box-shadow:0 14px 34px -20px rgba(0,0,0,.35)!important;
- -webkit-backdrop-filter:blur(26px) saturate(1.35)!important;
- backdrop-filter:blur(26px) saturate(1.35)!important}
-html body .mnav a{color:#56192E!important}
+ background-color:var(--wg-fill)!important;background-image:var(--wg-sheen)!important;
+ border:var(--wg-border)!important;box-shadow:var(--wg-edge)!important;
+ -webkit-backdrop-filter:url(#lnNavM) saturate(150%) brightness(1.06)!important;
+ backdrop-filter:url(#lnNavM) saturate(150%) brightness(1.06)!important}
+html body .mnav a{color:#56192E!important;text-shadow:none!important}
 /* cards */
 html body .hero.hv .hv__card{
- background-color:rgba(255,255,255,.62)!important;background-image:none!important;
- border:1px solid rgba(255,255,255,.50)!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -16px rgba(0,0,0,.35)!important;
- -webkit-backdrop-filter:blur(26px) saturate(1.35)!important;
- backdrop-filter:blur(26px) saturate(1.35)!important}
+ background-color:var(--wg-fill)!important;background-image:var(--wg-sheen)!important;
+ border:var(--wg-border)!important;box-shadow:var(--wg-edge)!important;
+ -webkit-backdrop-filter:url(#lnCardD) saturate(150%) brightness(1.05)!important;
+ backdrop-filter:url(#lnCardD) saturate(150%) brightness(1.05)!important}
 html body .hero.hv .hv__cardLab,html body .hero.hv .hv__cardMeta{color:#56192E!important;text-shadow:none!important}
 html body .hero.hv .hv__cardNum{background:none!important;-webkit-background-clip:border-box!important;
  background-clip:border-box!important;color:#56192E!important;text-shadow:none!important}
+html body .hero.hv .ncard__in:before{display:none!important}
 html body .chip:not(.is-on){
- background-color:rgba(255,255,255,.62)!important;background-image:none!important;
- border:1px solid rgba(255,255,255,.50)!important;color:#56192E!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -16px rgba(0,0,0,.35)!important;
- -webkit-backdrop-filter:blur(26px) saturate(1.35)!important;
- backdrop-filter:blur(26px) saturate(1.35)!important}
+ background-color:var(--wg-fill)!important;background-image:var(--wg-sheen)!important;
+ border:var(--wg-border)!important;color:#56192E!important;box-shadow:var(--wg-edge-sm)!important;
+ -webkit-backdrop-filter:url(#lnSmD) saturate(145%) brightness(1.05)!important;
+ backdrop-filter:url(#lnSmD) saturate(145%) brightness(1.05)!important}
 html body .vcard{
- background-color:rgba(255,255,255,.62)!important;background-image:none!important;
- border:1px solid rgba(255,255,255,.50)!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -16px rgba(0,0,0,.35)!important;
- -webkit-backdrop-filter:blur(26px) saturate(1.35)!important;
- backdrop-filter:blur(26px) saturate(1.35)!important}
+ background-color:var(--wg-fill)!important;background-image:var(--wg-sheen)!important;
+ border:var(--wg-border)!important;box-shadow:var(--wg-edge-sm)!important;
+ -webkit-backdrop-filter:url(#lnSmD) saturate(145%) brightness(1.05)!important;
+ backdrop-filter:url(#lnSmD) saturate(145%) brightness(1.05)!important}
 /* a button inside a card */
 html body .vcard__play,html body .play{
  background:#56192E!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important}
 html body .vcard__play svg,html body .play svg{fill:#fff!important;color:#fff!important}
+@media (max-width:860px){
+ html body header.nav .nav__pill,html body header.nav .nav.is-scrolled .nav__pill{
+  -webkit-backdrop-filter:url(#lnNavM) saturate(150%) brightness(1.06)!important;
+  backdrop-filter:url(#lnNavM) saturate(150%) brightness(1.06)!important}
+ html body .hero.hv .hv__card{
+  -webkit-backdrop-filter:url(#lnCardM) saturate(145%) brightness(1.05)!important;
+  backdrop-filter:url(#lnCardM) saturate(145%) brightness(1.05)!important}
+ html body .chip:not(.is-on),html body .vcard{
+  -webkit-backdrop-filter:url(#lnSmM) saturate(140%) brightness(1.05)!important;
+  backdrop-filter:url(#lnSmM) saturate(140%) brightness(1.05)!important}
+}
+@supports not (backdrop-filter:url(#lnNavD)){
+ html body header.nav .nav__pill,html body .mnav,html body .hero.hv .hv__card,
+ html body .chip:not(.is-on),html body .vcard{
+  -webkit-backdrop-filter:blur(26px) saturate(1.35)!important;backdrop-filter:blur(26px) saturate(1.35)!important}
+}
 </style>
 <style id="section-ghost-paint">
 /* desktop: the ghost word behind a section heading paints above its section's own background gradient,
