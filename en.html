@@ -2264,5 +2264,19 @@ html[dir="ltr"] .hero.hv::after,html[dir="rtl"] .hero.hv::after{content:none!imp
 .blobs i:nth-child(3){display:none!important}
 .exp.section,.skills.section,.proc.section,.cta.section{background:linear-gradient(180deg,rgba(5,6,14,0) 0%,#05060E 7%,#05060E 93%,rgba(5,6,14,0) 100%)!important}
 </style>
+<style id="hero-mask">
+/* hero: the studio shot only shows around the person; the wall fades into the page colour */
+@media (min-width:701px){
+html[dir="ltr"] .hero.hv .hv__bg{
+ -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 40%,#000 62%,#000 100%);
+ mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 40%,#000 62%,#000 100%);
+}
+html[dir="rtl"] .hero.hv .hv__bg{
+ -webkit-mask-image:linear-gradient(to left,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 40%,#000 62%,#000 100%);
+ mask-image:linear-gradient(to left,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 40%,#000 62%,#000 100%);
+}
+}
+</style>
+
 </body>
 </html>
