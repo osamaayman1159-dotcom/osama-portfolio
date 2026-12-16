@@ -1206,7 +1206,8 @@ html[dir="rtl"] .sw-caption .nm small{font-family:'IBM Plex Sans Arabic','Rubik'
  function fit(){
   var h1=hero.querySelector('.hv__h1');
   if(document.documentElement.getAttribute('dir')!=='rtl'){w1.style.transform='';if(h1)h1.style.removeProperty('--ghost-fs');return;}
-  w1.style.transform='translateX('+(ink(w1)-ink(w2)+0.5).toFixed(1)+'px)';
+  /* under 901 the two lines already share the same box edge, so the ink shift stays at zero */
+  w1.style.transform=window.innerWidth<901?'':'translateX('+(ink(w1)-ink(w2)+0.5).toFixed(1)+'px)';
   if(h1&&window.innerWidth<901){
    var fs=parseFloat(getComputedStyle(w1).fontSize)||0;
    ctx.font='700 100px Inter, sans-serif';
@@ -2317,7 +2318,7 @@ var i=0,iv=setInterval(function(){i++;
  --cg-edge-sm:0 10px 24px -14px rgba(0,0,0,.55);
 }
 .blobs i{background:radial-gradient(circle,rgba(122,126,142,.10),transparent 68%)!important}
-.cta__in{background:rgba(10,11,18,.55)!important}
+.cta__in{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;padding-inline:var(--pad)!important}
 .hero.hv .hv__tint{background:linear-gradient(180deg,rgba(5,6,14,0) 30%,rgba(5,6,14,.85) 62%,var(--bg) 88%)!important}
 .hero::before{background:none!important}
 .skills .sk,.exp .xp,.proc .stp,.cta .fld,.cta .foot__in,.work .hcard,.ov__h,.ov__note{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
