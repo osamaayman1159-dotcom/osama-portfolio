@@ -2607,44 +2607,63 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
 }
 </style>
 <style id="white-glass">
-/* the glass surfaces go from black to translucent white, one set of values across the site.
-   the burgundy button stays a solid burgundy button. */
+/* glass language: white frosted surfaces, burgundy ink on them, burgundy buttons with white text,
+   light soft shadows. one set of values for the nav and every card. */
 :root{
- --glass-bg:rgba(255,255,255,.08);
- --glass-bg-strong:rgba(255,255,255,.10);
- --glass-border:1px solid rgba(255,255,255,.18);
- --glass-top:rgba(255,255,255,.26);
- --glass-bottom:rgba(255,255,255,.12);
- --glass-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 44px rgba(0,0,0,.35);
+ --glass-bg:rgba(255,255,255,.62);
+ --glass-bg-strong:rgba(255,255,255,.66);
+ --glass-border:1px solid rgba(255,255,255,.50);
+ --glass-top:rgba(255,255,255,.55);
+ --glass-bottom:rgba(255,255,255,.30);
+ --glass-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -16px rgba(0,0,0,.35);
 }
-html body .chip:not(.is-on),html body .vcard{
- background-color:rgba(255,255,255,.08)!important;background-image:none!important;
- border:1px solid rgba(255,255,255,.18)!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 44px rgba(0,0,0,.35)!important;
-}
-/* the nav travels from the light hero photo onto the dark sections, so its backdrop is darkened
-   while the surface stays a white glass: white nav text reads in both places */
+/* nav */
 html body header.nav .nav__pill,html body header.nav .nav.is-scrolled .nav__pill{
- background-color:rgba(255,255,255,.10)!important;background-image:none!important;
- border:1px solid rgba(255,255,255,.20)!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.35)!important;
- -webkit-backdrop-filter:blur(18px) saturate(1.25) brightness(.45)!important;
- backdrop-filter:blur(18px) saturate(1.25) brightness(.45)!important}
+ background-color:rgba(255,255,255,.62)!important;background-image:none!important;
+ border:1px solid rgba(255,255,255,.50)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -16px rgba(0,0,0,.35)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(1.35)!important;
+ backdrop-filter:blur(26px) saturate(1.35)!important}
+html body header.nav .nav__b,html body header.nav .nav__l a,html body header.nav .nav__lang{color:#56192E!important}
+html body header.nav .nav__l a:hover,html body header.nav .nav__l a:focus-visible,
+html body header.nav .nav__lang:hover{color:#7A2440!important}
+html body header.nav .nav__burger span{background:#56192E!important}
+html body header.nav .nav__cta{background:#56192E!important;border:1px solid #56192E!important;color:#fff!important;
+ box-shadow:0 6px 16px -10px rgba(86,25,46,.55)!important}
+html body header.nav .nav__cta:hover{background:#6B2039!important;border-color:#6B2039!important;color:#fff!important}
 html body .mnav{
- background-color:rgba(255,255,255,.10)!important;background-image:none!important;
- border:1px solid rgba(255,255,255,.18)!important;
- -webkit-backdrop-filter:blur(20px) saturate(1.2) brightness(.55)!important;
- backdrop-filter:blur(20px) saturate(1.2) brightness(.55)!important}
-/* the 210+ card sits on the light hero photo: a light frosted card with ink text so it stays readable */
+ background-color:rgba(255,255,255,.62)!important;background-image:none!important;
+ border:1px solid rgba(255,255,255,.50)!important;
+ box-shadow:0 14px 34px -20px rgba(0,0,0,.35)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(1.35)!important;
+ backdrop-filter:blur(26px) saturate(1.35)!important}
+html body .mnav a{color:#56192E!important}
+/* cards */
 html body .hero.hv .hv__card{
- background-color:rgba(255,255,255,.55)!important;background-image:none!important;
- border:1px solid rgba(255,255,255,.42)!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.70),0 18px 44px rgba(0,0,0,.28)!important;
- -webkit-backdrop-filter:blur(18px) saturate(1.2)!important;
- backdrop-filter:blur(18px) saturate(1.2)!important}
-html body .hero.hv .hv__cardLab,html body .hero.hv .hv__cardMeta{color:#05060E!important;text-shadow:none!important}
+ background-color:rgba(255,255,255,.62)!important;background-image:none!important;
+ border:1px solid rgba(255,255,255,.50)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -16px rgba(0,0,0,.35)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(1.35)!important;
+ backdrop-filter:blur(26px) saturate(1.35)!important}
+html body .hero.hv .hv__cardLab,html body .hero.hv .hv__cardMeta{color:#56192E!important;text-shadow:none!important}
 html body .hero.hv .hv__cardNum{background:none!important;-webkit-background-clip:border-box!important;
- background-clip:border-box!important;color:#56192E!important}
+ background-clip:border-box!important;color:#56192E!important;text-shadow:none!important}
+html body .chip:not(.is-on){
+ background-color:rgba(255,255,255,.62)!important;background-image:none!important;
+ border:1px solid rgba(255,255,255,.50)!important;color:#56192E!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -16px rgba(0,0,0,.35)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(1.35)!important;
+ backdrop-filter:blur(26px) saturate(1.35)!important}
+html body .vcard{
+ background-color:rgba(255,255,255,.62)!important;background-image:none!important;
+ border:1px solid rgba(255,255,255,.50)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -16px rgba(0,0,0,.35)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(1.35)!important;
+ backdrop-filter:blur(26px) saturate(1.35)!important}
+/* a button inside a card */
+html body .vcard__play,html body .play{
+ background:#56192E!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important}
+html body .vcard__play svg,html body .play svg{fill:#fff!important;color:#fff!important}
 </style>
 <style id="section-ghost-paint">
 /* desktop: the ghost word behind a section heading paints above its section's own background gradient,
