@@ -1200,6 +1200,28 @@ html[dir="rtl"] .sw-caption .nm small{font-family:'IBM Plex Sans Arabic','Rubik'
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
 </script>
+<script>/* arabic hero: the first line's ink starts on the same x as the second line's, measured with canvas metrics */
+(function(){
+ var hero=document.querySelector('.hero.hv');
+ if(!hero)return;
+ var w1=hero.querySelector('.hv__w1'),w2=hero.querySelector('.hv__w2');
+ if(!w1||!w2)return;
+ var c=document.createElement('canvas'),ctx=c.getContext('2d');
+ function ink(el){
+  var cs=getComputedStyle(el);
+  ctx.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+  var m=ctx.measureText(el.textContent.replace(/\s+$/,''));
+  return m.width+m.actualBoundingBoxLeft;
+ }
+ function fit(){
+  if(window.innerWidth<901||document.documentElement.getAttribute('dir')!=='rtl'){w1.style.transform='';return;}
+  w1.style.transform='translateX('+(ink(w1)-ink(w2)+0.5).toFixed(1)+'px)';
+ }
+ fit();
+ window.addEventListener('resize',fit);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
 <section class="abt section" id="about">
   <div class="wrap">
     <p class="lab"><span>01</span> — من أنا</p>
