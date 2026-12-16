@@ -2617,11 +2617,15 @@ html body .vcard__play svg,html body .play svg{fill:#fff!important;color:#fff!im
 <style id="nav-ink-switch">
 /* nav ink: burgundy while the hero is under the bar, light once the hero has scrolled past */
 html body header.nav.nav--light .nav__pill{
- background-color:rgba(7,9,17,.55)!important;border-color:rgba(255,255,255,.22)!important;
+ background-color:rgba(7,9,17,.62)!important;border-color:rgba(255,255,255,.22)!important;
  -webkit-backdrop-filter:url(#lnNavD) blur(48px) saturate(1.20) brightness(1.02)!important;
  backdrop-filter:url(#lnNavD) blur(48px) saturate(1.20) brightness(1.02)!important;
  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.10),
   inset 0 -1px 0 rgba(255,255,255,.12),0 10px 26px -16px rgba(0,0,0,.55)!important}
+html body header.nav.nav--light::before{
+ content:"";display:block;position:absolute;z-index:-1;pointer-events:none;
+ top:-14px;left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));height:110px;
+ background:linear-gradient(180deg,rgba(5,6,14,.94) 0,rgba(5,6,14,.94) 20px,rgba(5,6,14,.86) 68px,rgba(5,6,14,0) 94px)}
 html body header.nav.nav--light .nav__b,html body header.nav.nav--light .nav__l a,
 html body header.nav.nav--light .nav__lang{color:#F6F7FE!important}
 html body header.nav.nav--light .nav__l a:hover,html body header.nav.nav--light .nav__lang:hover,
