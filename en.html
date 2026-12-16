@@ -2496,6 +2496,21 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
  html[dir="ltr"] .hero.hv .hv__w1,html[dir="ltr"] .hero.hv .hv__w2{color:#56192E!important;text-shadow:none!important}
 }
 </style>
+<style id="hero-en-mobile-right">
+/* english mobile hero: same layout as the arabic mobile one - the name block, the role line and the copy
+   sit on the right edge, the photo keeps the man on the left, and the two links hug that edge.
+   the english desktop is untouched */
+@media (max-width:900px){
+ html[dir="ltr"] .hero.hv .hv__copy{text-align:right}
+ html[dir="ltr"] .hero.hv .hv__h1{align-items:flex-end;text-align:right}
+ html[dir="ltr"] .hero.hv .hv__role{border-left:0;padding-left:0;border-right:2px solid #56192E;padding-right:12px;text-align:right}
+ html[dir="ltr"] .hero.hv .hv__p{text-align:right}
+ html[dir="ltr"] .hero.hv .hv__ctas{flex-direction:row-reverse;justify-content:flex-end}
+}
+@media (max-width:700px){
+ html[dir="ltr"] .hero.hv .hv__bg{object-position:60% 0}
+}
+</style>
 <style id="section-ghost-paint">
 /* desktop: the ghost word behind a section heading paints above its section's own background gradient,
    so it reads like the ABOUT / CONTACT ones instead of being hidden behind the section fill */
