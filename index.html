@@ -109,7 +109,10 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none}
 .nav__l a{display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;border-radius:99px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.13em;font-weight:600;color:var(--dim);transition:color var(--dur-2),background var(--dur-2)}
 .nav__cta{white-space:nowrap;font-size:.88rem;padding:0 17px;min-height:40px}
 @media (hover:hover){.nav__l a:hover{color:var(--fg)}}
-@media (max-width:900px){.h2[data-ghost]::before{display:none}}
+@media (max-width:900px){
+ html .h2[data-ghost]::before{display:block;font-size:1.25em;letter-spacing:.03em;top:-.32em;
+  color:color-mix(in oklab,#F6F7FE 9%,transparent)!important}
+ html .h2[data-ghost="VIDEO"]::before{font-size:1.5em;top:-.34em}}
 @media (max-width:760px){.cf__i{width:clamp(150px,54vw,250px)}.cf{height:clamp(280px,74vw,380px)}}
 @media (max-width:860px){.nav__l{display:none}.nav__in{gap:10px;padding:10px 14px}.nav__b{font-size:.92rem;flex:1 1 auto}.nav__cta{flex:none;font-size:.8rem;padding:0 13px;min-height:40px}}
 
@@ -712,8 +715,7 @@ html.restoring body{opacity:0!important;transition:none!important}
 /* section ghost words: original place on the heading line, only the letter rendering fixed
    (faint fill instead of an outline, smaller size + positive tracking so the letters never collide) */
 .h2[data-ghost]::before{font-size:1.5em;letter-spacing:.02em;
- -webkit-text-stroke:0!important;color:#F6F7FE!important;
- opacity:var(--go,.045);transform:translate3d(var(--gx,0px),var(--gy,0px),0);will-change:transform,opacity}
+ -webkit-text-stroke:0!important;color:color-mix(in oklab,#F6F7FE 7%,transparent)!important}
 .h2[data-ghost="VIDEO"]::before{font-size:1.95em;letter-spacing:.02em}
 
 /* experience rows: hovered/focused row gets a blue date and a leader line that grows from it */
@@ -778,7 +780,7 @@ html[dir="rtl"] .hv__h1 .hv__w1,html[dir="rtl"] .hv__h1 .hv__w2{white-space:nowr
 #experience.xps--pin>.wrap{position:sticky;top:0;height:100vh;height:100svh;
  display:flex;flex-direction:column;justify-content:center;padding-block:0}
 #experience.xps--pin .h2{margin-block:0 clamp(8px,2vh,26px)}
-#experience.xps--pin .h2::before,#experience.xps--pin .h2::after{opacity:0!important}
+#experience.xps--pin .h2::after{opacity:0!important}
 #experience.xps--pin .xps__stage{display:grid;grid-template-columns:auto minmax(0,1fr);
  align-items:center;gap:clamp(14px,3.6vw,64px)}
 #experience.xps--pin .xps__big{display:block;font-family:'Inter','Rubik',system-ui,sans-serif;font-weight:700;
@@ -1054,7 +1056,7 @@ html[dir="rtl"] .stp__n,html[dir="rtl"] .sk__n{font-family:inherit;letter-spacin
 <section class="exp section" id="experience">
   <div class="wrap">
     <p class="lab"><span>02</span> — تجربتي</p>
-    <h2 class="h2" data-ghost="EXPERIENCE">الخبرة</h2>
+    <h2 class="h2" data-ghost="Exp">الخبرة</h2>
     <div class="xps__stage">
 <div class="xps__big" aria-hidden="true"><span class="xps__drum xps__bdrum"><span class="xps__strip"><i>2026</i></span></span></div>
 <ol class="xps__list">
@@ -2055,49 +2057,6 @@ var i=0,iv=setInterval(function(){i++;
   document.addEventListener('mv:intro',arm);
   if(document.documentElement.classList.contains('intro-done')) arm();
   setTimeout(arm,4200);
-})();
-</script>
-<script>/* ===== section ghost words v1 — the big word behind each heading drifts and breathes with the scroll ===== */
-(function(){
-  var words=Array.prototype.slice.call(document.querySelectorAll('.h2[data-ghost]'));
-  if(!words.length) return;
-  var RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
-  function still(){
-    words.forEach(function(el){
-      el.style.setProperty('--gx','0px'); el.style.setProperty('--gy','0px'); el.style.setProperty('--go','.045');
-    });
-  }
-  if(RM&&RM.matches){ still(); return; }
-  var dir=document.documentElement.getAttribute('dir')==='rtl'?-1:1;
-  var items=words.map(function(el){ return {el:el,seen:false,p:null}; });
-  var vh=window.innerHeight||1, tick=false;
-  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
-  function paint(){
-    tick=false;
-    items.forEach(function(it){
-      if(!it.seen) return;
-      var r=it.el.getBoundingClientRect();
-      var p=clamp(1-((r.top+r.height/2)/vh),0,1);
-      if(it.p!==null&&Math.abs(p-it.p)<0.0005) return;
-      it.p=p;
-      it.el.style.setProperty('--gx',((p-0.5)*2*46*dir).toFixed(2)+'px');
-      it.el.style.setProperty('--gy',((0.5-p)*2*18).toFixed(2)+'px');
-      it.el.style.setProperty('--go',(0.03+p*0.04).toFixed(3));
-    });
-  }
-  function onScroll(){ if(tick) return; tick=true; requestAnimationFrame(paint); }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        for(var i=0;i<items.length;i++){ if(items[i].el===e.target) items[i].seen=e.isIntersecting; }
-      });
-      onScroll();
-    },{rootMargin:'25% 0px 25% 0px'});
-    items.forEach(function(it){ io.observe(it.el); });
-  } else { items.forEach(function(it){ it.seen=true; }); }
-  addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('resize',function(){ vh=window.innerHeight||1; onScroll(); });
-  paint();
 })();
 </script>
 </body>
