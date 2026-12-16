@@ -2252,7 +2252,6 @@ html[dir="ltr"] .hero.hv .hv__w1,html[dir="ltr"] .hero.hv .hv__w2,html[dir="ltr"
 .proj:hover .sw-caption .n,.proj:hover .sw-caption .nm,.proj:hover .sw-caption .nm small{color:#BE4368}
 }
 </style>
-
 <style id="hero-clean">
 /* hero: no overlay layers at all; atmosphere lives outside the hero */
 .hv__sky{display:none!important}
@@ -2265,6 +2264,16 @@ html[dir="ltr"] .hero.hv::after,html[dir="rtl"] .hero.hv::after{content:none!imp
 .blobs i:nth-child(3){display:none!important}
 .exp.section,.skills.section,.proc.section,.cta.section{background:linear-gradient(180deg,rgba(5,6,14,0) 0%,#05060E 7%,#05060E 93%,rgba(5,6,14,0) 100%)!important}
 </style>
+<style id="hero-tag">
+/* hero: the tagline sits right under the projects card, same width */
+@media (min-width:861px){
+ .hero.hv .hv__in{--tagW:266px}
+ .hero.hv .hv__p{align-self:start;justify-self:end;margin-top:0;margin-bottom:0;
+  width:var(--tagW);max-width:var(--tagW)}
+ html[dir="ltr"] .hero.hv .hv__ctas{top:-2px}
+}
+</style>
+
 <style id="hero-light">
 /* hero en: no scrim over the studio wall — the light backdrop runs behind the name */
 html[dir="ltr"] .hero.hv .hv__scrim{background:none!important}
