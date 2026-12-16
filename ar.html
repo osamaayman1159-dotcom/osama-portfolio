@@ -2407,12 +2407,15 @@ html[dir="ltr"] .hero.hv::after,html[dir="rtl"] .hero.hv::after{content:none!imp
  .hero.hv .hv__role{position:relative;top:0}
 }
 html[dir="ltr"] .hero.hv .hv__ctas,html[dir="rtl"] .hero.hv .hv__ctas{transform-origin:right top}
-@media (min-width:1400px){
- .hero.hv .hv__ctas{position:relative;top:-20px}
+@media (min-width:901px){
+ .hero.hv .hv__ctas{position:relative;top:-40px}
 }
-/* under 1400 the tagline's last line sits on the row, so the right column lifts together */
+@media (min-width:1400px){
+ .hero.hv .hv__card,.hero.hv .hv__p{position:relative;top:-20px}
+}
+/* under 1400 the tagline's last line sits on the row, so the right column lifts with it */
 @media (min-width:901px) and (max-width:1399px){
- .hero.hv .hv__card,.hero.hv .hv__p,.hero.hv .hv__ctas{position:relative;top:-20px}
+ .hero.hv .hv__card,.hero.hv .hv__p{position:relative;top:-40px}
 }
 </style>
 
