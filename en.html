@@ -2539,11 +2539,34 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
  --glass-bottom:rgba(255,255,255,.12);
  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 44px rgba(0,0,0,.35);
 }
-.nav__pill,.mnav,.hero.hv .hv__card,.chip:not(.is-on),.vcard{
- background:rgba(255,255,255,.08)!important;
+html body .chip:not(.is-on),html body .vcard{
+ background-color:rgba(255,255,255,.08)!important;background-image:none!important;
  border:1px solid rgba(255,255,255,.18)!important;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 44px rgba(0,0,0,.35)!important;
 }
+/* the nav travels from the light hero photo onto the dark sections, so its backdrop is darkened
+   while the surface stays a white glass: white nav text reads in both places */
+html body header.nav .nav__pill,html body header.nav .nav.is-scrolled .nav__pill{
+ background-color:rgba(255,255,255,.10)!important;background-image:none!important;
+ border:1px solid rgba(255,255,255,.20)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.35)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.25) brightness(.45)!important;
+ backdrop-filter:blur(18px) saturate(1.25) brightness(.45)!important}
+html body .mnav{
+ background-color:rgba(255,255,255,.10)!important;background-image:none!important;
+ border:1px solid rgba(255,255,255,.18)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(1.2) brightness(.55)!important;
+ backdrop-filter:blur(20px) saturate(1.2) brightness(.55)!important}
+/* the 210+ card sits on the light hero photo: a light frosted card with ink text so it stays readable */
+html body .hero.hv .hv__card{
+ background-color:rgba(255,255,255,.55)!important;background-image:none!important;
+ border:1px solid rgba(255,255,255,.42)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.70),0 18px 44px rgba(0,0,0,.28)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.2)!important;
+ backdrop-filter:blur(18px) saturate(1.2)!important}
+html body .hero.hv .hv__cardLab,html body .hero.hv .hv__cardMeta{color:#05060E!important;text-shadow:none!important}
+html body .hero.hv .hv__cardNum{background:none!important;-webkit-background-clip:border-box!important;
+ background-clip:border-box!important;color:#56192E!important}
 </style>
 <style id="section-ghost-paint">
 /* desktop: the ghost word behind a section heading paints above its section's own background gradient,
