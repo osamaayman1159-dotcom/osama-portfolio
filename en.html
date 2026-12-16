@@ -2488,6 +2488,14 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
  html[dir="ltr"] .hero.hv .hv__w1,html[dir="ltr"] .hero.hv .hv__w2{font-size:clamp(2.97rem,6.84vw,5.58rem)}
 }
 </style>
+<style id="hero-en-mobile-clean">
+/* english mobile hero only: no side scrim over the photo, and the name takes the same burgundy the
+   desktop uses (#56192E, no shadow). the english desktop and the arabic page are untouched */
+@media (max-width:900px){
+ .hero.hv .hv__scrim{display:none!important}
+ html[dir="ltr"] .hero.hv .hv__w1,html[dir="ltr"] .hero.hv .hv__w2{color:#56192E!important;text-shadow:none!important}
+}
+</style>
 <style id="section-ghost-paint">
 /* desktop: the ghost word behind a section heading paints above its section's own background gradient,
    so it reads like the ABOUT / CONTACT ones instead of being hidden behind the section fill */
