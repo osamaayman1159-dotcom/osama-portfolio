@@ -2606,6 +2606,23 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
   background-clip:border-box!important;color:#56192E!important}
 }
 </style>
+<style id="white-glass">
+/* the glass surfaces go from black to translucent white, one set of values across the site.
+   the burgundy button stays a solid burgundy button. */
+:root{
+ --glass-bg:rgba(255,255,255,.08);
+ --glass-bg-strong:rgba(255,255,255,.10);
+ --glass-border:1px solid rgba(255,255,255,.18);
+ --glass-top:rgba(255,255,255,.26);
+ --glass-bottom:rgba(255,255,255,.12);
+ --glass-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 44px rgba(0,0,0,.35);
+}
+.nav__pill,.mnav,.hero.hv .hv__card,.chip:not(.is-on),.vcard{
+ background:rgba(255,255,255,.08)!important;
+ border:1px solid rgba(255,255,255,.18)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 44px rgba(0,0,0,.35)!important;
+}
+</style>
 <style id="section-ghost-paint">
 /* desktop: the ghost word behind a section heading paints above its section's own background gradient,
    so it reads like the ABOUT / CONTACT ones instead of being hidden behind the section fill */
