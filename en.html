@@ -2481,6 +2481,14 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
  html[dir="rtl"] .hero.hv .hv__p,html[dir="ltr"] .hero.hv .hv__p{font-size:.745rem}
 }
 </style>
+<style id="hero-en-desktop">
+/* english desktop only: a slightly smaller hero name so it clears the man in the photo, and the role line
+   sits closer under it. the arabic page and every width under 901 are untouched */
+@media (min-width:901px){
+ html[dir="ltr"] .hero.hv .hv__w1,html[dir="ltr"] .hero.hv .hv__w2{font-size:clamp(2.97rem,6.84vw,5.58rem)}
+ html[dir="ltr"] .hero.hv .hv__role{margin-top:18px}
+}
+</style>
 <style id="section-ghost-paint">
 /* desktop: the ghost word behind a section heading paints above its section's own background gradient,
    so it reads like the ABOUT / CONTACT ones instead of being hidden behind the section fill */
