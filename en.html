@@ -1078,7 +1078,7 @@ html .ncard.is-live{animation:none!important;will-change:transform}
  if(!hero)return;
  var h1=hero.querySelector('.hv__h1'),role=hero.querySelector('.hv__role');
  if(!h1||!role)return;
- var K=36;
+ var K=18;
  function fit(){
   if(window.innerWidth<901){role.style.top='';return;}
   role.style.top='';
@@ -2486,7 +2486,6 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
    sits closer under it. the arabic page and every width under 901 are untouched */
 @media (min-width:901px){
  html[dir="ltr"] .hero.hv .hv__w1,html[dir="ltr"] .hero.hv .hv__w2{font-size:clamp(2.97rem,6.84vw,5.58rem)}
- html[dir="ltr"] .hero.hv .hv__role{margin-top:18px;top:-9px}
 }
 </style>
 <style id="section-ghost-paint">
