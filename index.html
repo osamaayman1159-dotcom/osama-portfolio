@@ -2299,11 +2299,13 @@ var i=0,iv=setInterval(function(){i++;
 </style>
 <style id="hero-fade-off">
 @media (min-width:861px){
+html[dir="rtl"] .hero.hv .hv__cta2{color:#0A0710!important;border-color:rgba(10,7,16,.55)!important}
+html[dir="rtl"] .hero.hv .hv__cta2:after{color:rgba(10,7,16,.65)!important}
+html[dir="rtl"] .hero.hv .hv__cta2:hover{color:#0A0710!important;border-color:rgba(10,7,16,.8)!important;border-bottom-color:rgba(10,7,16,.8)!important}
 }
 .hero.hv .hv__fade{display:none!important}
 .hero.hv .hv__tint{background:none!important}
 </style>
-
 <style id="work-hover">
 /* work grid: the card's text turns wine while the pointer is over it */
 @media (hover:hover){
@@ -2311,6 +2313,7 @@ var i=0,iv=setInterval(function(){i++;
 .proj:hover .sw-caption .n,.proj:hover .sw-caption .nm,.proj:hover .sw-caption .nm small{color:#BE4368}
 }
 </style>
+
 <style id="hero-clean">
 /* hero: no overlay layers at all; atmosphere lives outside the hero */
 .hv__sky{display:none!important}
