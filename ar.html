@@ -1179,6 +1179,27 @@ html[dir="rtl"] .sw-caption .nm small{font-family:'IBM Plex Sans Arabic','Rubik'
   </div>
 </section>
 
+<script>/* the small role line sits 28px under the last pixel of the name, at every width */
+(function(){
+ var hero=document.querySelector('.hero.hv');
+ if(!hero)return;
+ var h1=hero.querySelector('.hv__h1'),role=hero.querySelector('.hv__role');
+ if(!h1||!role)return;
+ var K=34;
+ function fit(){
+  if(window.innerWidth<901){role.style.top='';return;}
+  role.style.top='';
+  var base=parseFloat(getComputedStyle(role).top)||0;
+  var top0=role.offsetTop;
+  var target=h1.offsetTop+h1.offsetHeight+K;
+  role.style.top=(base+(target-top0)).toFixed(1)+'px';
+ }
+ fit();
+ window.addEventListener('resize',fit);
+ window.addEventListener('load',fit);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
 <section class="abt section" id="about">
   <div class="wrap">
     <p class="lab"><span>01</span> — من أنا</p>
@@ -2331,9 +2352,11 @@ html[dir="ltr"] .hero.hv::after,html[dir="rtl"] .hero.hv::after{content:none!imp
 @media (min-width:861px){
  .hero.hv .hv__cta,.hero.hv .hv__cta2{height:34px;padding:0 15px;font-size:12.8px;font-weight:600;
   letter-spacing:.128px;line-height:1;border:1px solid rgba(246,247,254,.26);border-radius:999px;
-  background:rgba(9,11,22,.5);background-image:none;box-shadow:none;color:var(--fg);text-shadow:none}
+  background:transparent;background-image:none;box-shadow:none;color:var(--fg);text-shadow:none}
+ .hero.hv .hv__cta{background:#56192E;border-color:#56192E;color:#fff}
  .hero.hv .hv__cta:after,.hero.hv .hv__cta2:after{font-size:11px}
 }
+
 </style>
 
 
@@ -2369,6 +2392,36 @@ html[dir="ltr"] .hero.hv::after,html[dir="rtl"] .hero.hv::after{content:none!imp
  .hero.hv .hv__figure{inset:0;height:100%;aspect-ratio:auto}
  .hero.hv .hv__figure picture{display:block;width:100%;height:100%}
  .hero.hv .hv__bg{width:100%;height:100%;object-fit:cover;object-position:center top}
+}
+</style>
+
+<style id="hero-cta-tune">
+/* the two hero links: 15% smaller, the row lifted 20px */
+@media (min-width:901px){
+ .hero.hv .hv__ctas{scale:.85}
+ .hero.hv .hv__role{position:relative;top:0}
+}
+html[dir="ltr"] .hero.hv .hv__ctas,html[dir="rtl"] .hero.hv .hv__ctas{transform-origin:right top}
+@media (min-width:1400px){
+ .hero.hv .hv__ctas{position:relative;top:-20px}
+}
+/* under 1400 the tagline's last line sits on the row, so the right column lifts together */
+@media (min-width:901px) and (max-width:1399px){
+ .hero.hv .hv__card,.hero.hv .hv__p,.hero.hv .hv__ctas{position:relative;top:-20px}
+}
+</style>
+
+<style id="hero-ar-ltr">
+/* arabic hero: same composition as the english page — name on the left, card, tagline and links on the right */
+@media (min-width:901px){
+ html[dir="rtl"] .hero.hv .hv__in{direction:ltr}
+ html[dir="rtl"] .hero.hv .hv__h1,html[dir="rtl"] .hero.hv .hv__role,
+ html[dir="rtl"] .hero.hv .hv__p,html[dir="rtl"] .hero.hv .hv__card,
+ html[dir="rtl"] .hero.hv .hv__ctas,html[dir="rtl"] .hero.hv .hv__stats{direction:rtl}
+ html[dir="rtl"] .hero.hv .hv__scrim{background:none!important}
+ html[dir="rtl"] .hero.hv .hv__w1,html[dir="rtl"] .hero.hv .hv__w2{color:#56192E!important;text-shadow:none!important}
+ html[dir="rtl"] .hero.hv .hv__role{border-inline-start:0;padding-inline-start:0;
+  border-left:2px solid #56192E;padding-left:12px;color:#56192E!important;text-shadow:none!important}
 }
 </style>
 
