@@ -2363,5 +2363,14 @@ html[dir="ltr"] .hero.hv::after,html[dir="rtl"] .hero.hv::after{content:none!imp
 }
 </style>
 
+<style id="hero-bgfit">
+/* hero background covers all of its content: the photo band grows with the hero instead of stopping at its aspect height */
+@media (min-width:901px){
+ .hero.hv .hv__figure{inset:0;height:100%;aspect-ratio:auto}
+ .hero.hv .hv__figure picture{display:block;width:100%;height:100%}
+ .hero.hv .hv__bg{width:100%;height:100%;object-fit:cover;object-position:center top}
+}
+</style>
+
 </body>
 </html>
