@@ -2307,6 +2307,13 @@ html[dir="rtl"] .hero.hv .hv__cta2:hover{color:#0A0710!important;border-color:rg
 .hero.hv .hv__tint{background:none!important}
 </style>
 
+<style id="work-hover">
+/* work grid: the card's text turns wine while the pointer is over it */
+@media (hover:hover){
+.proj .sw-caption .n,.proj .sw-caption .nm,.proj .sw-caption .nm small{transition:color .18s ease}
+.proj:hover .sw-caption .n,.proj:hover .sw-caption .nm,.proj:hover .sw-caption .nm small{color:#BE4368}
+}
+</style>
 <style id="hero-clean">
 /* hero: no overlay layers at all; atmosphere lives outside the hero */
 .hv__sky{display:none!important}
