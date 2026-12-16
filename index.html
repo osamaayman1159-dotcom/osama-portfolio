@@ -2565,5 +2565,12 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
  html[dir="rtl"] .hero.hv .hv__p{text-align:right}
 }
 </style>
+<style id="section-ghost-paint">
+/* desktop: the ghost word behind a section heading paints above its section's own background gradient,
+   so it reads like the ABOUT / CONTACT ones instead of being hidden behind the section fill */
+@media (min-width:901px){
+ #skills .h2[data-ghost],#process .h2[data-ghost]{isolation:isolate}
+}
+</style>
 </body>
 </html>
