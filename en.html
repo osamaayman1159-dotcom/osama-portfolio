@@ -1110,8 +1110,17 @@ html .ncard.is-live{animation:none!important;will-change:transform}
   return m.width+m.actualBoundingBoxLeft;
  }
  function fit(){
-  if(window.innerWidth<901||document.documentElement.getAttribute('dir')!=='rtl'){w1.style.transform='';return;}
+  var h1=hero.querySelector('.hv__h1');
+  if(document.documentElement.getAttribute('dir')!=='rtl'){w1.style.transform='';if(h1)h1.style.removeProperty('--ghost-fs');return;}
   w1.style.transform='translateX('+(ink(w1)-ink(w2)+0.5).toFixed(1)+'px)';
+  if(h1&&window.innerWidth<901){
+   var fs=parseFloat(getComputedStyle(w1).fontSize)||0;
+   ctx.font='700 100px Inter, sans-serif';
+   var unit=(ctx.measureText('Elhosainy').width||1)/100;
+   var box=h1.clientWidth||0;
+   var g=Math.min(fs*0.873, box>0?(box*0.97/unit):fs*0.873);
+   h1.style.setProperty('--ghost-fs',g.toFixed(1)+'px');
+  }else if(h1){h1.style.removeProperty('--ghost-fs');}
  }
  fit();
  window.addEventListener('resize',fit);
@@ -2158,7 +2167,7 @@ var i=0,iv=setInterval(function(){i++;
 </style>
 <style id="hero-layout">
 /* hero composition: name + role on one side, two stat cards floating, tagline + buttons on the far side */
-@media (min-width:861px){
+@media (min-width:901px){
  .hero.hv .hv__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.66fr) minmax(0,1fr);
   grid-template-rows:auto 1fr auto;align-items:start;
   min-height:0;height:calc(var(--imgH) - 1px);padding:clamp(88px,10.5vh,120px) var(--pad) clamp(22px,3.4vh,34px);
@@ -2186,7 +2195,7 @@ var i=0,iv=setInterval(function(){i++;
 .hero.hv .hv__stat2 i{color:rgba(246,247,254,.55);display:block;margin-bottom:4px}
 .hero.hv .hv__stat2 b{font-family:'Inter',sans-serif;font-size:1.45rem;font-weight:600;line-height:1;letter-spacing:-.02em}
 .hero.hv .hv__stat2 span{font-size:.6rem;letter-spacing:.13em;color:rgba(246,247,254,.62)}
-@media (max-width:860px){
+@media (max-width:900px){
  .hero.hv .hv__role{border-inline-start:2px solid rgba(246,247,254,.45);padding-inline-start:10px}
  .hero.hv .hv__p{color:var(--rose);max-width:none;margin-top:14px;font-weight:500}
  .hero.hv .hv__stats{display:flex;gap:10px;width:100%;margin-top:16px;order:4}
@@ -2200,7 +2209,7 @@ var i=0,iv=setInterval(function(){i++;
 }
 </style><style id="hero-mobile-stack">
 /* mobile: both stat cards in one row, CTAs below them, nothing absolutely placed over the copy */
-@media (max-width:860px){
+@media (max-width:900px){
  .hero.hv .hv__card{position:static!important;inset:auto!important;margin:0!important;width:auto!important;min-width:0!important;flex:1 1 0;transform:none!important}
  .hero.hv .hv__stats{display:flex!important;flex-direction:row!important;align-items:stretch;gap:10px!important;width:100%;margin-top:14px!important}
  .hero.hv .hv__stats>*{flex:1 1 0;min-width:0}
@@ -2211,12 +2220,12 @@ var i=0,iv=setInterval(function(){i++;
 </style>
 <style id="hero-nudge">
 /* hero: tagline and projects card sit on the vertical middle band of the frame */
-@media (min-width:861px){
+@media (min-width:901px){
  .hero.hv .hv__card{margin-top:61px}
  .hero.hv .hv__p{margin-bottom:73px}
  .hero.hv .hv__ctas{margin-bottom:0;position:relative;top:-73px}
 }
-@media (max-width:860px){
+@media (max-width:900px){
  .hero.hv .hv__p{margin-top:14px}
  .hero.hv .hv__card{margin-top:14px}
 }
@@ -2265,7 +2274,7 @@ html[dir="ltr"] .hero.hv .hv__w2{font-weight:800!important}
 </style>
 
 <style id="hero-en-final">
-@media (min-width:861px){
+@media (min-width:901px){
  .hero.hv .hv__h1{position:relative;top:143px}
  .hero.hv .hv__card{position:relative;top:58px}
  .hero.hv .hv__p{position:relative;top:60px}
@@ -2299,7 +2308,7 @@ html[dir="ltr"] .hero.hv::after,html[dir="rtl"] .hero.hv::after{content:none!imp
 </style>
 <style id="hero-cta-nav">
 /* hero links take the nav button's size, padding, border and glass */
-@media (min-width:861px){
+@media (min-width:901px){
  .hero.hv .hv__cta,.hero.hv .hv__cta2{height:34px;padding:0 15px;font-size:12.8px;font-weight:600;
   letter-spacing:.128px;line-height:1;border:1px solid rgba(246,247,254,.26);border-radius:999px;
   background:transparent;background-image:none;box-shadow:none;color:var(--fg);text-shadow:none}
@@ -2313,7 +2322,7 @@ html[dir="ltr"] .hero.hv::after,html[dir="rtl"] .hero.hv::after{content:none!imp
 
 <style id="hero-tag">
 /* hero: the tagline sits right under the projects card at the card's width; the column flows so nothing overlaps on shorter frames */
-@media (min-width:861px){
+@media (min-width:901px){
  .hero.hv .hv__in{--tagW:266px;height:auto;min-height:calc(var(--imgH) - 1px)}
  .hero.hv .hv__card{position:static;top:auto;margin-top:108px}
  .hero.hv .hv__p{position:static;top:auto;align-self:start;justify-self:end;margin-top:13px;margin-bottom:0;
@@ -2378,6 +2387,27 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
 <style id="cta-btn-arrow">
 /* the send button keeps the site pill and gains the small outbound arrow from the reference */
 .cta .form__foot .btn::after{content:"\2197";margin-inline-start:8px;font-size:13px;line-height:1;display:inline-block}
+</style>
+
+<style id="hero-mobile-v13">
+/* mobile: the same hero treatments as the desktop — arabic name ink aligned, english watermark behind it,
+   the role line on the same left edge with the bar, and one clear order: name, role, copy, card, links */
+@media (max-width:900px){
+ .hero.hv .hv__in>.hv__copy{order:1!important}
+ .hero.hv .hv__in>.hv__stats{order:2!important}
+ .hero.hv .hv__in>.hv__ctas{order:3!important}
+ html[dir="rtl"] .hero.hv .hv__h1{text-align:left;align-items:flex-end}
+ html[dir="rtl"] .hero.hv .hv__h1[data-ghost]{position:relative;isolation:isolate}
+ html[dir="rtl"] .hero.hv .hv__h1[data-ghost]::before{content:attr(data-ghost);position:absolute;left:0;right:auto;
+  top:50%;transform:translateY(-50%);z-index:-1;direction:ltr;text-align:left;
+  font-family:'Inter',sans-serif;font-weight:700;font-size:var(--ghost-fs,2rem);line-height:.92;
+  letter-spacing:-.03em;white-space:pre-line;color:color-mix(in oklab,#56192E 11%,transparent);
+  pointer-events:none;user-select:none}
+ html[dir="rtl"] .hero.hv .hv__role{border-inline-start:0;padding-inline-start:0;
+  border-left:2px solid #56192E;padding-left:12px;text-align:left;
+  color:#56192E!important;text-shadow:none!important;margin-top:14px}
+ html[dir="rtl"] .hero.hv .hv__p{text-shadow:none!important}
+}
 </style>
 
 </body>
