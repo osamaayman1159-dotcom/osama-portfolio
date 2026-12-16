@@ -712,7 +712,8 @@ html.restoring body{opacity:0!important;transition:none!important}
 /* section ghost words: original place on the heading line, only the letter rendering fixed
    (faint fill instead of an outline, smaller size + positive tracking so the letters never collide) */
 .h2[data-ghost]::before{font-size:1.5em;letter-spacing:.02em;
- -webkit-text-stroke:0!important;color:color-mix(in oklab,#F6F7FE 7%,transparent)!important}
+ -webkit-text-stroke:0!important;color:#F6F7FE!important;
+ opacity:var(--go,.045);transform:translate3d(var(--gx,0px),var(--gy,0px),0);will-change:transform,opacity}
 .h2[data-ghost="VIDEO"]::before{font-size:1.95em;letter-spacing:.02em}
 
 /* experience rows: hovered/focused row gets a blue date and a leader line that grows from it */
@@ -959,14 +960,12 @@ html[dir="ltr"] .hv__scrim{background:linear-gradient(to right,
 }
 
 /* ===== numbers card v1 — one glass card, reused wherever the site shows figures ===== */
-.ncard{position:relative;transition:scale .3s cubic-bezier(.22,.61,.36,1)}
+.ncard{position:relative;transform-origin:50% 62%;transition:scale .3s cubic-bezier(.22,.61,.36,1)}
 .ncard:hover{scale:1.02}
-/* the whole card floats and sways on its own; the pointer magnet is layered on its content */
-html .ncard.is-live{animation:ncardFloat 5.6s ease-in-out infinite,ncardSway 5.6s ease-in-out infinite}
-@keyframes ncardFloat{0%,100%{translate:0 0}25%{translate:0 -9px}50%{translate:0 0}75%{translate:0 9px}}
-@keyframes ncardSway{0%,100%{rotate:-1.5deg}50%{rotate:1.5deg}}
-.ncard__in{display:block;transform-origin:50% 50%;
- transform:translate(var(--mtx,0px),var(--mty,0px)) rotateX(var(--mrx,0deg)) rotateY(var(--mry,0deg))}
+/* one element, one transform: float, sway and the pointer magnet all land on the card itself,
+   and the card's own entrance animation is dropped so nothing overrides the inline transform */
+html .ncard.is-live{animation:none!important;will-change:transform}
+.ncard__in{display:block}
 /* a soft ring that breathes, so the card reads as alive even when the pointer is still */
 .ncard::after{content:'';position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
  box-shadow:0 0 0 1px rgba(246,247,254,.2),0 0 26px rgba(224,130,158,.3);
@@ -975,8 +974,6 @@ html .ncard.is-live{animation:ncardFloat 5.6s ease-in-out infinite,ncardSway 5.6
 .ncard__path{transition:stroke-dashoffset 1.4s cubic-bezier(.22,.61,.36,1)}
 @media (prefers-reduced-motion:reduce){
  .ncard,.ncard:hover{transition:none!important;scale:none!important}
- html .ncard.is-live{animation:none!important}
- .ncard__in{transform:none!important}
  .ncard::after{animation:none!important;opacity:.3}
  .ncard__path{transition:none!important}
 }
@@ -1968,40 +1965,61 @@ var i=0,iv=setInterval(function(){i++;
   }
   function live(card){
     if(card.__live) return; card.__live=true;
-    /* let the hero entrance finish before the float takes over the card */
-    setTimeout(function(){ card.classList.add('is-live'); },900);
-    if(reduce) return;
-    /* touch has no pointer to follow: the float and sway carry the motion there */
     var host=card.closest('section')||card.parentElement||document.body;
-    var tx=0,ty=0,cx=0,cy=0,raf=null,active=false;
-    function frame(){
-      var lift=card.matches&&card.matches(':hover')?-3:0;
-      cx+=(tx-cx)*0.08; cy+=((ty+lift)-cy)*0.08;
-      card.style.setProperty('--mtx',cx.toFixed(2)+'px');
-      card.style.setProperty('--mty',cy.toFixed(2)+'px');
-      card.style.setProperty('--mry',(cx*0.55).toFixed(2)+'deg');
-      card.style.setProperty('--mrx',(-cy*0.55).toFixed(2)+'deg');
-      if(active||Math.abs(cx)>0.05||Math.abs(cy)>0.05){ raf=requestAnimationFrame(frame); }
-      else { raf=null; }
+    var tx=0,ty=0,cx=0,cy=0,phase=0,last=0,raf=null,inView=true,hoverLift=0,started=false;
+    function nowRM(){ return !!(RM&&RM.matches); }
+    function period(){ return nowRM()?7:5.6; }
+    function ampY(){ return nowRM()?4:9; }
+    function ampR(){ return nowRM()?0:1.5; }
+    function paint(ts){
+      raf=null;
+      if(!last) last=ts;
+      var dt=Math.min(64,ts-last)/1000; last=ts;
+      phase+=dt;
+      var w=2*Math.PI/period();
+      var fy=Math.sin(phase*w)*ampY();
+      var sway=Math.sin(phase*w+1.15)*ampR();
+      cx+=(tx-cx)*0.08; cy+=(ty-cy)*0.08;
+      var rm=nowRM();
+      var rx=rm?0:-cy*0.55, ry=rm?0:cx*0.55;
+      card.style.transform='perspective(900px) translate3d('+cx.toFixed(2)+'px,'+(cy+fy+hoverLift).toFixed(2)+'px,0) rotate('+sway.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+      if(started&&inView&&!document.hidden){ raf=requestAnimationFrame(paint); }
     }
+    function kick(){ if(raf===null&&started&&inView&&!document.hidden){ last=0; raf=requestAnimationFrame(paint); } }
+    function go(){
+      if(started) return; started=true;
+      card.classList.add('is-live');
+      kick();
+    }
+    /* let the hero entrance finish before the card takes over its own transform */
+    setTimeout(go,900);
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){ inView=e.isIntersecting; });
+        if(inView) kick();
+      },{threshold:.1});
+      io.observe(card);
+    }
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden) kick(); });
+    /* pointer magnet: the whole card leans toward the cursor, inside the hero */
     host.addEventListener('pointermove',function(e){
-      if(e.pointerType==='touch') return;
+      if(e.pointerType==='touch'||nowRM()) return;
       var b=card.getBoundingClientRect();
       var kx=(e.clientX-(b.left+b.width/2))/Math.max(160,window.innerWidth*0.25);
       var ky=(e.clientY-(b.top+b.height/2))/Math.max(160,window.innerHeight*0.25);
       kx=Math.max(-1,Math.min(1,kx)); ky=Math.max(-1,Math.min(1,ky));
-      tx=kx*12; ty=ky*12; active=true;
-      if(!raf) raf=requestAnimationFrame(frame);
+      tx=kx*12; ty=ky*12;
+      kick();
     });
-    host.addEventListener('pointerleave',function(){
-      tx=0; ty=0; active=false;
-      if(!raf) raf=requestAnimationFrame(frame);
-    });
+    host.addEventListener('pointerleave',function(){ tx=0; ty=0; kick(); });
+    card.addEventListener('pointerenter',function(){ if(!nowRM()) hoverLift=-3; kick(); });
+    card.addEventListener('pointerleave',function(){ hoverLift=0; kick(); });
+    if(RM&&RM.addEventListener) RM.addEventListener('change',function(){ tx=0; ty=0; cx=0; cy=0; hoverLift=0; phase=0; last=0; kick(); });
   }
   function fire(card){
     if(card.__fired) return; card.__fired=true;
-    if(reduce){ settle(card); return; }
-    count(card,false); drawSpark(card,false); live(card);
+    /* reduced motion keeps the numbers still but keeps a light float on the card itself */
+    count(card,reduce); drawSpark(card,reduce); live(card);
   }
   cards.forEach(function(c){
     if(reduce){ settle(c); return; }
@@ -2014,7 +2032,6 @@ var i=0,iv=setInterval(function(){i++;
   var armed=false;
   function arm(){
     if(armed) return; armed=true;
-    if(reduce) return;
     cards.forEach(function(c){
       if(c.__fired) return;
       if('IntersectionObserver' in window){
@@ -2028,6 +2045,49 @@ var i=0,iv=setInterval(function(){i++;
   document.addEventListener('mv:intro',arm);
   if(document.documentElement.classList.contains('intro-done')) arm();
   setTimeout(arm,4200);
+})();
+</script>
+<script>/* ===== section ghost words v1 — the big word behind each heading drifts and breathes with the scroll ===== */
+(function(){
+  var words=Array.prototype.slice.call(document.querySelectorAll('.h2[data-ghost]'));
+  if(!words.length) return;
+  var RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  function still(){
+    words.forEach(function(el){
+      el.style.setProperty('--gx','0px'); el.style.setProperty('--gy','0px'); el.style.setProperty('--go','.045');
+    });
+  }
+  if(RM&&RM.matches){ still(); return; }
+  var dir=document.documentElement.getAttribute('dir')==='rtl'?-1:1;
+  var items=words.map(function(el){ return {el:el,seen:false,p:null}; });
+  var vh=window.innerHeight||1, tick=false;
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function paint(){
+    tick=false;
+    items.forEach(function(it){
+      if(!it.seen) return;
+      var r=it.el.getBoundingClientRect();
+      var p=clamp(1-((r.top+r.height/2)/vh),0,1);
+      if(it.p!==null&&Math.abs(p-it.p)<0.0005) return;
+      it.p=p;
+      it.el.style.setProperty('--gx',((p-0.5)*2*46*dir).toFixed(2)+'px');
+      it.el.style.setProperty('--gy',((0.5-p)*2*18).toFixed(2)+'px');
+      it.el.style.setProperty('--go',(0.03+p*0.04).toFixed(3));
+    });
+  }
+  function onScroll(){ if(tick) return; tick=true; requestAnimationFrame(paint); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        for(var i=0;i<items.length;i++){ if(items[i].el===e.target) items[i].seen=e.isIntersecting; }
+      });
+      onScroll();
+    },{rootMargin:'25% 0px 25% 0px'});
+    items.forEach(function(it){ io.observe(it.el); });
+  } else { items.forEach(function(it){ it.seen=true; }); }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){ vh=window.innerHeight||1; onScroll(); });
+  paint();
 })();
 </script>
 </body>
