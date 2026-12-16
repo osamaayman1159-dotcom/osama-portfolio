@@ -1069,12 +1069,12 @@ html .ncard.is-live{animation:none!important;will-change:transform}
       <p class="hv__role">Graphic Designer &amp; Videographer</p>
       <p class="hv__p">I build brands people remember — identity, packaging, video and campaigns for restaurants, stores and clinics.</p>
     </div>
-    <div class="hv__card ncard" data-ncard><div class="ncard__in">
+    <div class="hv__stats"><div class="hv__card ncard" data-ncard><div class="ncard__in">
       <span class="hv__cardLab">Projects delivered</span>
       <svg class="hv__spark" viewBox="0 0 132 44" fill="none" aria-hidden="true"><path class="ncard__path" d="M2 35 L22 31 L42 33 L62 23 L82 26 L102 14 L130 7" stroke="url(#hvsp)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="hvsp" x1="0" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#A6314F"/><stop offset="1" stop-color="#E0829E"/></linearGradient></defs></svg>
       <b class="hv__cardNum"><span dir="ltr" data-count="210" data-suffix="+">210+</span></b>
       <span class="hv__cardMeta">70+ clients · 20+ categories · 6 years</span>
-      </div></div>
+      </div></div><div class="hv__stat2"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></i><b dir="ltr">6</b><span>Years of experience</span></div></div>
     <div class="hv__ctas">
       <a class="hv__cta" href="#work"><span>View my work</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></i></a>
       <a class="hv__cta2" href="#contact">Get in touch</a>
@@ -2108,5 +2108,72 @@ var i=0,iv=setInterval(function(){i++;
   setTimeout(arm,4200);
 })();
 </script>
-</body>
+
+<style id="proc-flat">
+/* process: stages sit as open text on the track — no per-stage card */
+.proc .stp{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+</style>
+
+<style id="contact-restore">
+/* contact: restored from commit cce11bd (the styling that preceded the liquid-glass clear pass 11eaf86) */
+.fld,.clink{background:var(--glass-bg)!important;border:var(--glass-border)!important;border-top-color:var(--glass-top)!important;border-bottom-color:var(--glass-bottom)!important;box-shadow:var(--glass-shadow)!important;-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))!important;backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat))!important}
+.fld{border-radius:14px!important;padding:12px 14px!important}
+.clink{border-radius:14px!important;padding:12px 16px!important}
+.clink *,.fld *{text-shadow:none!important}
+@media (hover:hover){.clink:hover,.fld:focus-within{box-shadow:var(--glass-shadow-lift)!important}}
+@media (max-width:520px){.clink{padding:11px 13px!important}}
+</style>
+<style id="hero-layout">
+/* hero composition: name + role on one side, two stat cards floating, tagline + buttons on the far side */
+@media (min-width:861px){
+ .hero.hv .hv__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.66fr) minmax(0,1fr);
+  grid-template-rows:auto 1fr auto;align-items:start;
+  min-height:0;height:calc(var(--imgH) - 1px);padding:clamp(88px,10.5vh,120px) var(--pad) clamp(22px,3.4vh,34px);
+  gap:clamp(14px,2.2vh,24px) clamp(16px,3vw,38px)}
+ .hero.hv .hv__copy,.hero.hv .hv__stats{display:contents}
+ .hero.hv .hv__h1{grid-area:1/1/2/2;justify-self:start;text-align:start;margin:0}
+ .hero.hv .hv__w1,.hero.hv .hv__w2{display:block}
+ .hero.hv .hv__role{grid-area:2/1/3/2;align-self:start;justify-self:start;margin:0;
+  border-inline-start:2px solid rgba(246,247,254,.5);padding-inline-start:12px;max-width:22ch}
+ .hero.hv .hv__p{grid-area:2/3/3/4;align-self:end;justify-self:end;text-align:start;margin:0;
+  max-width:23ch;color:var(--rose);font-weight:500}
+ .hero.hv .hv__ctas{grid-area:3/3/4/4;justify-self:end;align-self:end;margin:0}
+ .hero.hv .hv__card{grid-area:1/3/2/4;justify-self:end;align-self:start;margin:0;min-width:150px}
+ .hero.hv .hv__stat2{grid-area:3/1/4/2;justify-self:start;align-self:end}
+ .hero.hv .hv__cta{background:linear-gradient(180deg,#E0829E,#A6314F);border-color:transparent;color:#0A0710;
+  font-weight:700;padding:13px 22px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(166,49,79,.85)}
+ .hero.hv .hv__cta i{display:none}
+ .hero.hv .hv__cta:after{content:"↓";margin-inline-start:9px;font-size:15px;line-height:1}
+ .hero.hv .hv__cta2{border:1px solid rgba(246,247,254,.28);border-radius:999px;padding:12px 20px;color:var(--fg)}
+ .hero.hv .hv__cta2:after{content:"↗";margin-inline-start:8px;font-size:12.5px;color:rgba(246,247,254,.8)}
+}
+.hero.hv .hv__stat2{display:grid;gap:3px;padding:14px 16px;border-radius:16px;min-width:132px;
+ background:rgba(246,247,254,.055);border:1px solid rgba(246,247,254,.14);
+ -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+.hero.hv .hv__stat2 i{color:rgba(246,247,254,.55);display:block;margin-bottom:4px}
+.hero.hv .hv__stat2 b{font-family:'Inter',sans-serif;font-size:1.45rem;font-weight:600;line-height:1;letter-spacing:-.02em}
+.hero.hv .hv__stat2 span{font-size:.6rem;letter-spacing:.13em;color:rgba(246,247,254,.62)}
+@media (max-width:860px){
+ .hero.hv .hv__role{border-inline-start:2px solid rgba(246,247,254,.45);padding-inline-start:10px}
+ .hero.hv .hv__p{color:var(--rose);max-width:none;margin-top:14px;font-weight:500}
+ .hero.hv .hv__stats{display:flex;gap:10px;width:100%;margin-top:16px;order:4}
+ .hero.hv .hv__stats>*{flex:1 1 0;min-width:0}
+ .hero.hv .hv__stat2{padding:11px 12px;border-radius:14px;min-width:0}
+ .hero.hv .hv__stat2 b{font-size:1.2rem}
+ .hero.hv .hv__cta{background:linear-gradient(180deg,#E0829E,#A6314F);border-color:transparent;color:#0A0710;font-weight:700;padding:11px 18px}
+ .hero.hv .hv__cta i{display:none}
+ .hero.hv .hv__cta:after{content:"↓";margin-inline-start:7px}
+ .hero.hv .hv__cta2:after{content:" ↗";font-size:12px}
+}
+</style><style id="hero-mobile-stack">
+/* mobile: both stat cards in one row, CTAs below them, nothing absolutely placed over the copy */
+@media (max-width:860px){
+ .hero.hv .hv__card{position:static!important;inset:auto!important;margin:0!important;width:auto!important;min-width:0!important;flex:1 1 0;transform:none!important}
+ .hero.hv .hv__stats{display:flex!important;flex-direction:row!important;align-items:stretch;gap:10px!important;width:100%;margin-top:14px!important}
+ .hero.hv .hv__stats>*{flex:1 1 0;min-width:0}
+ .hero.hv .hv__stat2{min-width:0;width:auto}
+ .hero.hv .hv__ctas{position:static!important;inset:auto!important;margin-top:18px!important;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}
+ .hero.hv .hv__in{height:auto!important;min-height:calc(var(--imgH) - 1px);padding-bottom:clamp(20px,4vh,34px)}
+}
+</style></body>
 </html>
