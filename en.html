@@ -2473,6 +2473,14 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
  html[dir="rtl"] .hero.hv .hv__p{text-align:right}
 }
 </style>
+<style id="hero-mobile-copy-tight">
+/* mobile only (under 901): the role line and the copy sit a touch smaller and closer under the name;
+   the desktop hero is untouched */
+@media (max-width:900px){
+ html[dir="rtl"] .hero.hv .hv__role,html[dir="ltr"] .hero.hv .hv__role{font-size:.8rem;margin-top:7px}
+ html[dir="rtl"] .hero.hv .hv__p,html[dir="ltr"] .hero.hv .hv__p{font-size:.745rem}
+}
+</style>
 <style id="section-ghost-paint">
 /* desktop: the ghost word behind a section heading paints above its section's own background gradient,
    so it reads like the ABOUT / CONTACT ones instead of being hidden behind the section fill */
