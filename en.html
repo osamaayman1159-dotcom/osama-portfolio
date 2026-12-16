@@ -2614,5 +2614,23 @@ html body .vcard__play svg,html body .play svg{fill:#fff!important;color:#fff!im
  html body .hero.hv .hv__p{color:#56192E!important;text-shadow:none!important}
 }
 </style>
+<style id="nav-ink-switch">
+/* nav ink: burgundy while the hero is under the bar, light once the hero has scrolled past */
+html body header.nav.nav--light .nav__b,html body header.nav.nav--light .nav__l a,
+html body header.nav.nav--light .nav__lang{color:#F6F7FE!important}
+html body header.nav.nav--light .nav__l a:hover,html body header.nav.nav--light .nav__lang:hover,
+html body header.nav.nav--light .nav__l a:focus-visible{color:#fff!important}
+html body header.nav.nav--light .nav__burger span{background:#F6F7FE!important}
+html body header.nav.nav--light .nav__burger{border-color:rgba(246,247,254,.38)!important;background:rgba(246,247,254,.10)!important}
+</style>
+<script id="nav-ink-switch-js">
+(function(){
+ var nav=document.getElementById('nav'),hero=document.getElementById('top');
+ if(!nav||!hero||!('IntersectionObserver' in window))return;
+ var io=new IntersectionObserver(function(es){nav.classList.toggle('nav--light',!es[0].isIntersecting)},
+   {rootMargin:'-80px 0px 0px 0px',threshold:0});
+ io.observe(hero);
+})();
+</script>
 </body>
 </html>
