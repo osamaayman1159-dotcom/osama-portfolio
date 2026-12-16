@@ -2234,16 +2234,31 @@ var i=0,iv=setInterval(function(){i++;
 </style>
 
 <style id="hero-nudge">
-/* hero: years card removed; tagline and projects card sit a little lower in the frame */
+/* hero: tagline and projects card sit on the vertical middle band of the frame */
 @media (min-width:861px){
- .hero.hv .hv__card{margin-top:28px}
- .hero.hv .hv__p{margin-bottom:-20px}
- .hero.hv .hv__ctas{margin-bottom:-8px}
+ .hero.hv .hv__card{margin-top:61px}
+ .hero.hv .hv__p{margin-bottom:73px}
+ .hero.hv .hv__ctas{margin-bottom:0;position:relative;top:-73px}
 }
 @media (max-width:860px){
  .hero.hv .hv__p{margin-top:14px}
  .hero.hv .hv__card{margin-top:14px}
 }
+</style>
+
+<style id="glass-matte">
+/* glass: matte, dim, burgundy-tinted — no sheen, no bright rim highlight, no glow */
+:root{
+ --cg-sheen:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0));
+ --cg-edge:0 20px 44px -18px rgba(0,0,0,.62);
+ --cg-edge-sm:0 10px 24px -14px rgba(0,0,0,.55);
+ --cg-dim:rgba(62,17,31,.46);
+ --cg-dim2:rgba(82,23,41,.58);
+}
+.nav__pill,.nav.is-scrolled .nav__pill{background-image:none!important;border-color:rgba(246,247,254,.13)!important;box-shadow:0 12px 32px -18px rgba(0,0,0,.55)!important}
+.hero.hv .hv__card{background-image:none!important;border-color:rgba(246,247,254,.13)!important;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)!important}
+.chip,.btn--ghost,.clink,.fld,.ov__note,.stp,.st,.xp,.sk,.hcard,.glass,.foot__in,.ov__h{background-image:none!important;border-color:rgba(246,247,254,.12)!important}
+.nav__b,.nav__l a,.nav__lang,.nav__cta,.chip,.clink,.clink *,.fld *,.xp *,.sk *,.stp *,.st *,.foot__in *,.ov__note,.hcard *{text-shadow:none!important}
 </style>
 </body>
 </html>
