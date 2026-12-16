@@ -1920,13 +1920,15 @@ $$('.sw-visual').forEach(f=>{
   function pad(n){return (n<10?'0':'')+n;}
   sec.classList.add('xps--pin');
   var slot=0,dist=0,cur=-1,tick=false;
+  var wrapEl=sec.querySelector('.wrap');
   function measure(){
-    var vh=window.innerHeight||800;
+    var vh=(wrapEl&&wrapEl.offsetHeight)||window.innerHeight||800;
     slot=big.offsetHeight||40;
     var step=vh<700?vh*0.17:vh*0.235;
     dist=Math.round(step*(rows.length-1));
     sec.style.height=(vh+dist)+'px';
   }
+  function remeasure(){ measure(); onScroll(); }
   function frame(){
     tick=false;
     var top=sec.getBoundingClientRect().top;
@@ -1945,7 +1947,9 @@ $$('.sw-visual').forEach(f=>{
   }
   function onScroll(){ if(!tick){ tick=true; requestAnimationFrame(frame); } }
   addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('resize',function(){ measure(); onScroll(); });
+  addEventListener('resize',function(){ remeasure(); });
+  addEventListener('orientationchange',function(){ setTimeout(remeasure,120); });
+  if(window.visualViewport) window.visualViewport.addEventListener('resize',function(){ remeasure(); });
   addEventListener('load',function(){ measure(); onScroll(); });
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ measure(); onScroll(); });
   measure(); frame();
@@ -2098,7 +2102,8 @@ var i=0,iv=setInterval(function(){i++;
       kick();
     }
     /* let the hero entrance finish before the card takes over its own transform */
-    setTimeout(go,900);
+    function whenIntroDone(){ if(!document.documentElement.classList.contains('intro-done')){ setTimeout(whenIntroDone,180); return; } setTimeout(go,950); }
+    whenIntroDone();
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){
         es.forEach(function(e){ inView=e.isIntersecting; });
@@ -2407,6 +2412,40 @@ html[dir="rtl"] .nav__l a::after,html[dir="rtl"] .nav__lang::after{transform-ori
   border-left:2px solid #56192E;padding-left:12px;text-align:left;
   color:#56192E!important;text-shadow:none!important;margin-top:14px}
  html[dir="rtl"] .hero.hv .hv__p{text-shadow:none!important}
+}
+</style>
+
+<style id="mobile-pin-fix">
+/* mobile: overflow-x:clip instead of hidden so the pinned experience keeps its sticky on ios,
+   and the pin is measured from the sticky block itself, not from the toolbar-dependent innerHeight */
+@supports (overflow:clip){body{overflow-x:clip}}
+</style>
+
+<style id="hero-seq-v13">
+/* after the intro: a real sequence instead of one fade — the name's two lines rise out of a mask one after
+   the other, then the watermark, the role, the copy, the card and the links, 70ms apart on the site easing.
+   transform/opacity/clip-path only, final layout from the first frame, and it never replays on scroll. */
+@media (prefers-reduced-motion:no-preference){
+ html.intro-done .hv__w1,html.intro-done .hv__w2{
+  animation-name:mvLineUp;animation-duration:.42s;animation-timing-function:var(--mv-ease);
+  animation-fill-mode:both;will-change:clip-path,translate}
+ html.intro-done .hv__w1{animation-delay:0ms}
+ html.intro-done .hv__w2{animation-delay:90ms}
+ html[dir="rtl"] .hv__h1[data-ghost]::before{animation:mvGhostIn .46s var(--mv-ease) 210ms both}
+ html.intro-done .hv__role{animation:mvHeroIn .42s var(--mv-ease) 330ms both}
+ html.intro-done .hv__p{animation:mvHeroIn .42s var(--mv-ease) 400ms both}
+ html.intro-done .hv__card{animation:mvHeroIn .42s var(--mv-ease) 470ms both}
+ html.intro-done .hv__ctas{animation:mvHeroIn .42s var(--mv-ease) 540ms both}
+ html.intro-done .nav{animation:mvHeroIn .5s var(--mv-ease) 0ms both}
+ html.intro-done .hv__bg{animation:mvHeroIn .5s var(--mv-ease) 0ms both}
+}
+@keyframes mvLineUp{
+ from{clip-path:inset(0 0 100% 0);translate:0 .32em}
+ to{clip-path:inset(-40% -14% -40% -14%);translate:0 0}
+}
+@keyframes mvGhostIn{
+ from{opacity:0;translate:0 6px}
+ to{opacity:1;translate:0 0}
 }
 </style>
 
