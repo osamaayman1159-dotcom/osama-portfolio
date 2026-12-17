@@ -3135,6 +3135,11 @@ html[dir="rtl"] .prt__herot b{font-size:clamp(27px,3.2vw,44px);line-height:1.24}
  html body .hero.hv .hv__cta2:hover,html body .hero.hv .hv__cta2:focus-visible{color:#6B2039!important;border-bottom-color:#6B2039!important}
 }
 </style>
+<style id="hv-cta-vcenter">
+@media (min-width:901px){
+ html body .hero.hv .hv__cta,html body .hero.hv .hv__cta2{padding-top:2px!important;padding-bottom:2px!important}
+}
+</style>
 <script id="aiv-fb">/* HEVC fallback: if a video element cannot decode, switch it to its data-fb file */
 document.addEventListener('error',function(e){var t=e.target;if(!t)return;var v=t.tagName==='VIDEO'?t:(t.tagName==='SOURCE'?t.parentNode:null);if(!v||v.tagName!=='VIDEO')return;var fb=v.getAttribute('data-fb');if(!fb||v.dataset.fbDone)return;v.dataset.fbDone='1';var t0=v.currentTime||0,pl=!v.paused;v.querySelectorAll('source').forEach(function(s){s.remove()});v.setAttribute('src',fb);v.load();if(t0)try{v.currentTime=t0}catch(err){}if(pl||v.controls){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}},true);</script>
 <style id="strip-peek-css">
