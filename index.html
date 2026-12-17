@@ -3306,7 +3306,7 @@ html.mv-on #ai .aiv__grid>.vcard:not(:first-child){opacity:1!important;transform
     }else{
       d=name.getBoundingClientRect().top-card.getBoundingClientRect().top;
     }
-    card.style.marginTop=(Math.abs(d)>0.5?Math.round(d*10)/10:0)+'px';
+    card.style.marginTop=(Math.round((d+28)*10)/10)+'px';  /* 28px under the name's top edge */
   }
   align();
   window.addEventListener('resize',align,{passive:true});
