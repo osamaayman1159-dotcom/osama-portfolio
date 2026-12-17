@@ -3356,5 +3356,19 @@ html body .skills.section .sk:last-child{border-bottom:0!important}
 html body .skills.section .sk h3{transition:color .18s ease}
 html body .skills.section .sk:hover h3,html body .skills.section .sk:focus-within h3{color:#A6314F!important}
 </style>
+<style id="proc-glow">
+/* طريقة الشغل: كل نقطة بتولّع بجلو لما توصلها، والخط الواصل بيلمع معاها — بنفس الوردي/البورجندي بتاع الموقع */
+@keyframes procDotGlow{
+ 0%{box-shadow:0 0 0 0 rgba(224,130,158,.50),0 0 0 0 rgba(224,130,158,.30)}
+ 45%{box-shadow:0 0 0 7px rgba(224,130,158,.12),0 0 18px 3px rgba(224,130,158,.62)}
+ 100%{box-shadow:0 0 0 4px rgba(224,130,158,.14),0 0 12px 2px rgba(224,130,158,.42)}}
+html body .proc .stp.on .stp__dot{
+ background:var(--blue)!important;border-color:var(--blue)!important;
+ box-shadow:0 0 0 4px rgba(224,130,158,.14),0 0 12px 2px rgba(224,130,158,.42);
+ animation:procDotGlow 900ms cubic-bezier(.2,.7,.2,1) both}
+html body .proc .stps::after{
+ box-shadow:0 0 10px rgba(224,130,158,.55),0 0 2px rgba(224,130,158,.85)}
+@media (prefers-reduced-motion: reduce){html body .proc .stp.on .stp__dot{animation:none!important}}
+</style>
 </body>
 </html>
