@@ -3244,5 +3244,26 @@ html.mv-on #ai .aiv__grid>.vcard:not(:first-child){opacity:1!important;transform
   setTimeout(function(){align();alignCtas();},1400);
 })();
 </script>
+<style id="cream-glass">
+/* the nav pill and the hero stat card take the page's own cream instead of white.
+   cream sampled from the rendered hero backdrop: #DADBD6 (218,219,214) */
+:root{--cream:#DADBD6}
+html body header.nav:where(:not(.nav--light)) .nav__pill,
+html body header.nav.is-scrolled:where(:not(.nav--light)) .nav__pill{
+ background-color:rgba(218,219,214,.62)!important;
+ background-image:linear-gradient(180deg,rgba(240,241,236,.70) 0%,rgba(224,225,220,.26) 11%,rgba(218,219,214,0) 30%)!important;
+ border:1px solid rgba(226,227,221,.62)!important;
+ box-shadow:inset 0 1.5px 0 rgba(240,241,236,.95),inset 0 0 0 1px rgba(226,227,221,.40),inset 0 -2px 0 rgba(198,199,193,.42),inset 0 -18px 30px -22px rgba(240,241,236,.60),0 10px 26px -16px rgba(0,0,0,.38)!important}
+html body .hero.hv .hv__card{
+ background-color:rgba(218,219,214,.66)!important;
+ background-image:linear-gradient(180deg,rgba(240,241,236,.70) 0%,rgba(224,225,220,.26) 11%,rgba(218,219,214,0) 30%)!important;
+ border:1px solid rgba(226,227,221,.62)!important;
+ box-shadow:inset 0 1.5px 0 rgba(240,241,236,.95),inset 0 0 0 1px rgba(226,227,221,.40),inset 0 -2px 0 rgba(198,199,193,.42),inset 0 -18px 30px -22px rgba(240,241,236,.60),0 10px 26px -16px rgba(0,0,0,.38)!important}
+</style>
+<style id="bottom-plate-off">
+/* the near-black plate these sections painted behind their own content is gone:
+   nothing dark sits behind the خبراتي / طريقة الشغل / التواصل headings now */
+html body .skills.section,html body .proc.section,html body .cta.section{background:none!important;background-image:none!important}
+</style>
 </body>
 </html>
