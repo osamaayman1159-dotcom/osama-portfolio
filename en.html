@@ -1591,8 +1591,7 @@ html .ncard.is-live{animation:none!important;will-change:transform}
           <span class="prt__paper"><img src="assets/print/print-pellero-venice.webp" width="1000" height="1419" alt="Pellero Venice brochure" loading="lazy" decoding="async"></span>
           <span class="prt__cap"><b>Pellero</b><i>Furniture catalogue</i><em>2026</em></span>
         </button>
-    </div>
-    <div class="prt__row prt__row--alt">
+    
         <button class="prt__sheet" type="button" data-name="Elabbasy" data-meta="Restaurant menu · 2026" aria-label="Open Elabbasy — Restaurant menu">
           <span class="prt__paper"><img src="assets/print/print-prince-menu-2.webp" width="1000" height="1419" alt="Elabbasy restaurant menu, inner page" loading="lazy" decoding="async"></span>
           <span class="prt__cap"><b>Elabbasy</b><i>Restaurant menu</i><em>2026</em></span>
@@ -2704,15 +2703,17 @@ html body .chip:not(.is-on){background-color:rgba(7,9,17,.62)!important;backgrou
 <style id="print-section">
 /* ===== print section: full-width shelves ===== */
 .prt{position:relative;overflow-x:clip}
-.prt__rows{display:flex;flex-direction:column;gap:clamp(24px,4vw,58px);margin-top:clamp(20px,2.4vw,38px)}
-.prt__row{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;justify-items:center;gap:clamp(16px,3vw,48px);padding:clamp(12px,1.8vw,26px) var(--pad) clamp(26px,3vw,44px);perspective:1050px;perspective-origin:50% 42%}
-.prt__row--alt{grid-template-columns:1fr 1fr 1.42fr}
+.prt__rows{display:flex;flex-direction:column;gap:clamp(24px,4vw,58px);margin:clamp(20px,2.4vw,38px) auto 0;max-width:1400px}
+.prt__row{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 2fr;align-items:end;justify-items:stretch;gap:clamp(10px,1.5vw,24px);padding:clamp(12px,1.8vw,26px) var(--pad) clamp(60px,5.4vw,74px);perspective:1050px;perspective-origin:50% 42%}
 .prt__row::after{content:"";position:absolute;inset-inline:0;bottom:var(--shelfY,38px);height:1px;background:linear-gradient(90deg,transparent,rgba(166,49,79,.55) 12%,rgba(166,49,79,.55) 88%,transparent);pointer-events:none}
 .prt__row::before{content:"";position:absolute;inset-inline:0;bottom:calc(var(--shelfY,38px) - clamp(16px,2vw,30px));height:clamp(16px,2vw,30px);background:linear-gradient(to bottom,rgba(224,130,158,.17),rgba(166,49,79,.07) 42%,transparent);pointer-events:none}
-.prt__sheet{--rot:-1.7deg;--d:0ms;position:relative;width:100%;max-width:272px;display:block;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.prt__sheet{--rot:-1.7deg;--d:0ms;position:relative;width:100%;max-width:none;display:block;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 .prt__sheet:nth-child(2){--rot:1.25deg}
 .prt__sheet:nth-child(3){--rot:-.7deg}
-.prt__sheet--wide{max-width:396px}
+.prt__sheet:nth-child(4){--rot:1.05deg}
+.prt__sheet:nth-child(5){--rot:-1.25deg}
+.prt__sheet:nth-child(6){--rot:.6deg}
+.prt__sheet--wide{max-width:none}
 .prt__sheet--wide .prt__paper{border-radius:2px}
 .prt--js .prt__sheet{opacity:0;transform:translateY(26px)}
 .prt--js .prt__sheet.is-in{opacity:1;transform:none;transition:opacity .55s ease var(--d),transform .85s cubic-bezier(.22,.61,.36,1) var(--d)}
@@ -2721,21 +2722,21 @@ html body .chip:not(.is-on){background-color:rgba(7,9,17,.62)!important;backgrou
 .prt__sheet:hover .prt__paper,.prt__sheet:focus-visible .prt__paper{--tz:46px;box-shadow:0 1px 0 rgba(255,255,255,.24) inset,0 3px 5px rgba(0,0,0,.6),0 12px 20px -8px rgba(0,0,0,.8),0 28px 46px -16px rgba(0,0,0,.9),0 64px 92px -40px rgba(166,49,79,1),0 92px 130px -70px rgba(224,130,158,.6)}
 .prt__sheet:focus-visible{outline:none}
 .prt__sheet:focus-visible .prt__paper{outline:2px solid rgba(224,130,158,.7);outline-offset:4px}
-.prt__cap{display:flex;align-items:baseline;gap:8px;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8b90a8;transition:color .25s ease}
+.prt__cap{position:absolute;inset-inline:0;top:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8b90a8;transition:color .25s ease}
 .prt__cap b{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;color:#F6F7FE}
 .prt__cap i{font-style:normal}
-.prt__cap em{font-style:normal;margin-inline-start:auto;color:rgba(224,130,158,.85)}
+.prt__cap em{font-style:normal;margin-inline-start:0;color:rgba(224,130,158,.85)}
 .prt__sheet:hover .prt__cap{color:#cfd3e4}
 .prt__sheet:hover .prt__cap b{color:#fff}
-@media (max-width:640px){
-  .prt__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;align-items:end;padding-inline:22px;perspective:900px;perspective-origin:50% 40%}
-  .prt__sheet{width:100%;max-width:none}
-  .prt__cap{flex-wrap:wrap;font-size:9.5px;gap:4px 6px;margin-top:9px;padding-top:8px;border-top:1px solid rgba(166,49,79,.34)}
+@media (max-width:860px){
+  .prt__row{display:flex;flex-wrap:nowrap;align-items:flex-end;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;gap:14px;padding:16px 22px 26px;scroll-padding-inline:22px;perspective:900px;perspective-origin:50% 40%;scrollbar-width:none}
+  .prt__row::-webkit-scrollbar{display:none}
+  .prt__sheet{flex:0 0 auto;width:66vw;max-width:262px;scroll-snap-align:center}
+  .prt__sheet--wide{width:86vw;max-width:340px}
+  .prt__cap{position:static;inset:auto;top:auto;flex-wrap:wrap;font-size:9.5px;gap:4px 6px;margin-top:9px;padding-top:8px;border-top:1px solid rgba(166,49,79,.34)}
   .prt__cap b{font-size:11px}
   .prt__cap em{margin-inline-start:0;width:auto}
   .prt__row::after,.prt__row::before{display:none}
-  .prt__sheet:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
-  .prt__sheet--wide:last-child:nth-child(odd){width:100%;justify-self:stretch}
 }
 @media (prefers-reduced-motion:reduce){
   .prt--js .prt__sheet{opacity:1!important;transform:none!important;transition:none!important}
