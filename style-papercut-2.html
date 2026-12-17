@@ -3732,6 +3732,20 @@ html::before{content:'';position:fixed;top:0;left:0;right:0;height:7px;backgroun
 html body .ov .ov__s img{filter:sepia(.55) saturate(.72) contrast(1.08) brightness(1.02)!important}
 html body .ov .ov__s::after{background-size:3px 3px!important;opacity:.85}
 </style>
+<style id="print11">
+/* 1) readable nav: clean paper patch behind the links, ink text, no clipping on the CTA */
+html body #nav .nav__l{background:#F3E9D6!important;background-image:none!important;padding:6px 14px!important}
+html body #nav .nav__pill a,html body #nav .nav__pill .nav__b{color:#14110A!important;text-shadow:none!important}
+html body #nav .nav__pill .nav__cta{flex:0 0 auto!important;width:auto!important;min-width:0!important;padding:0 14px!important;white-space:nowrap!important;overflow:visible!important}
+html body #nav .nav__burger span{background:#14110A!important}
+/* 2) kill the pink band under the work cards */
+html body #grid .proj .sw-visual::after,html body #grid .proj .th::after,html body #grid .proj .th::before,
+html body #grid .proj .sw-visual::before{display:none!important;background:none!important;content:none!important}
+html body #grid .proj .th,html body #grid .proj .sw-visual{background-image:var(--pc-dots)!important}
+</style>
+<style id="print12">
+html body #nav .nav__cta{min-width:90px!important;padding:0 18px!important;font-size:13px!important;letter-spacing:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;text-overflow:clip!important}
+</style>
 
 </body>
 </html>
