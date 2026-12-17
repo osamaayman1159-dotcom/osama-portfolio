@@ -2848,9 +2848,11 @@ html body .chip:not(.is-on){background-color:rgba(7,9,17,.62)!important;backgrou
   .prt__herof .prt__paper{max-width:100%;--rot:0deg}
   .prt__herot{gap:5px;margin-top:12px}
   .prt__rows{gap:4px}
-  .prt__row{display:flex;flex-wrap:nowrap;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;gap:14px;padding:12px 22px 20px;scroll-padding-inline:22px;perspective:900px;perspective-origin:50% 40%;scrollbar-width:none}
-  .prt__row::-webkit-scrollbar{display:none}
-  .prt__row .prt__sheet{flex:0 0 auto;width:min(38vw,190px)}
+  /* one single horizontal strip holding every print piece, in order */
+  .prt__rows{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;gap:14px;padding:12px 22px 20px;scroll-padding-inline:22px;perspective:900px;perspective-origin:50% 40%;scrollbar-width:none}
+  .prt__rows::-webkit-scrollbar{display:none}
+  .prt__row{display:contents}
+  .prt__row .prt__sheet{flex:0 0 auto;scroll-snap-align:start;width:min(38vw,190px)}
   .prt__row .prt__sheet[data-u="2"]{width:min(46vw,240px)}
   .prt__row .prt__sheet[data-u="3"]{width:min(56vw,290px)}
   .prt__row .prt__sheet[data-u="4"]{width:min(72vw,320px)}
