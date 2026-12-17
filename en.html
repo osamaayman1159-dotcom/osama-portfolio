@@ -3024,9 +3024,10 @@ html body .chip:not(.is-on){background-color:rgba(7,9,17,.62)!important;backgrou
 @media (max-width:860px){
   /* each grid row is one horizontal swipeable strip */
   .grid{display:block}
-  .grow{display:flex;flex-wrap:nowrap;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:26px}
+  .grow{display:flex;flex-wrap:nowrap;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 16px 26px}
   .grow::-webkit-scrollbar{display:none}
   .grow .proj{flex:0 0 auto;width:min(64vw,300px);scroll-snap-align:start}
+  .grow .sw-visual{--spread:clamp(22px,6.5vw,40px)}
 }
 </style>
 </body>
