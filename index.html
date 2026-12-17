@@ -3291,5 +3291,29 @@ html.mv-on #ai .aiv__grid>.vcard:not(:first-child){opacity:1!important;transform
   .hero.hv .hv__in{grid-template-rows:minmax(0,1fr) auto;min-height:100vh;min-height:100dvh}
 }
 </style>
+<script id="hero-card-align">
+/* desktop: the stats card's top edge lines up with the top of the big name block (vertical position only) */
+(function(){
+  var hero=document.querySelector('.hero.hv'); if(!hero) return;
+  var card=hero.querySelector('.hv__card'), name=hero.querySelector('.hv__h1');
+  if(!card||!name) return;
+  function align(){
+    if(window.innerWidth<=900){ card.style.marginTop=''; return; }
+    card.style.marginTop='0px';
+    var d;
+    if(name.offsetParent&&name.offsetParent===card.offsetParent){
+      d=name.offsetTop-card.offsetTop;
+    }else{
+      d=name.getBoundingClientRect().top-card.getBoundingClientRect().top;
+    }
+    card.style.marginTop=(Math.abs(d)>0.5?Math.round(d*10)/10:0)+'px';
+  }
+  align();
+  window.addEventListener('resize',align,{passive:true});
+  window.addEventListener('load',align);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(align);
+  setTimeout(align,1400);
+})();
+</script>
 </body>
 </html>
