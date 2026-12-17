@@ -2913,7 +2913,13 @@ html[dir="rtl"] .prt__herot b{font-size:clamp(27px,3.2vw,44px);line-height:1.24}
 .prt__herotk{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(224,130,158,.9)}
 .prt__herot b{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:clamp(25px,3.1vw,42px);line-height:1.14;font-weight:600;color:#F6F7FE;letter-spacing:-.01em}
 .prt__herot i{font-style:normal;font-size:clamp(13.5px,1.45vw,18px);line-height:1.55;color:#cfd3e4}
+/* uniform shelf height: every piece the same height, wide pieces keep their slot span */
+.prt__rows{--rowh:clamp(180px,19vw,250px)}
+.prt__row{align-items:flex-start}
+.prt__row .prt__paper{height:var(--rowh);overflow:hidden}
+.prt__row .prt__paper img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 @media (max-width:860px){
+  .prt__rows{--rowh:clamp(150px,44vw,210px)}
   .prt__heroin{padding:10px 10px 14px;border-radius:14px}
   .prt__herof .prt__paper{max-width:100%;--rot:0deg}
   .prt__herot{gap:5px;margin-top:12px}
