@@ -2229,30 +2229,7 @@ $$('.sw-visual').forEach(f=>{
 </script>
 <script>setTimeout(function(){document.documentElement.classList.remove('restoring')},1200)</script>
 <script>document.querySelectorAll('.vcard').forEach(function(c){var v=c.querySelector('video'),b=c.querySelector('.vcard__play');b.addEventListener('click',function(){c.classList.add('is-playing');v.controls=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});});v.addEventListener('play',function(){v.controls=true;c.classList.add('is-playing');});v.addEventListener('ended',function(){v.controls=false;c.classList.remove('is-playing');});});</script>
-<script>
-(function(){
-  var st=document.querySelector('.proc .stps'); if(!st) return;
-  var steps=[].slice.call(st.querySelectorAll('.stp'));
-  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
-  function setP(v){
-    st.style.setProperty('--p', v+'%');
-    var per=100/Math.max(1,steps.length-1);
-    for(var i=0;i<steps.length;i++){ steps[i].classList.toggle('on', v >= i*per-0.5); }
-  }
-  function upd(){
-    if(rm&&rm.matches){ setP(100); return; }
-    var r=st.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
-    var t=(vh*0.85-r.top)/(vh*0.55);
-    setP(Math.max(0,Math.min(100,t*100)));
-  }
-  var raf=null;
-  function onScroll(){ if(raf) return; raf=requestAnimationFrame(function(){raf=null;upd();}); }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',onScroll);
-  if(rm&&rm.addEventListener) rm.addEventListener('change',upd);
-  upd();
-})();
-</script>
+
 
 
 <script>
@@ -3426,5 +3403,194 @@ html body .proc .stps::after{
  html body .hero.hv .hv__bg{transform:translateY(24px)!important}
 }
 </style>
+<style id="procmotion">
+html body .proc .proc__wrap{position:relative}
+html body .proc .stps::before,html body .proc .stps::after{display:none!important}
+html body .proc .pm-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+html body .proc .pm-ghost{fill:none;stroke:rgba(246,247,254,.13);stroke-width:1.5;stroke-linecap:round}
+html body .proc .pm-ink{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round}
+html body .proc .pm-nib{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;z-index:4;
+ opacity:0;transition:opacity .3s ease;pointer-events:none}
+html body .proc.pm-live .pm-nib{opacity:1}
+html body .proc .stp{position:relative;z-index:1}
+/* the site's generic .mv reveal slides the row 24px; the anchor must not travel with it,
+   otherwise the dot leaves the route while the copy is still sliding in */
+html body .proc .stp{transform:none!important;translate:none!important}
+html body .proc .stp__dot{transition:border-color 320ms,background 320ms,box-shadow 320ms,transform 420ms cubic-bezier(.16,1,.3,1)}
+html body .proc .stp.on .stp__dot{transform:scale(1.3)}
+html body .proc .stp p{display:block!important;opacity:0;transform:translateY(12px);
+ transition:opacity .5s ease .08s,transform .7s cubic-bezier(.16,1,.3,1) .08s}
+html body .proc .stp.on p{opacity:1;transform:none}
+html body .proc .stp h3{transition:color 320ms ease}
+html body .proc .stp__n{transition:color 320ms ease}
+@media (prefers-reduced-motion:reduce){
+ html body .proc .stp p{transition:none;opacity:1;transform:none}
+ html body .proc .pm-nib{display:none}
+}
+</style>
+<style id="procmotion-vertical">
+@media (min-width:901px){
+ /* rows stacked like the reference: copy hugging its own anchor, route swinging between them */
+ html body .proc .stps{display:block!important;margin:var(--s5) 0 0!important;padding:0!important;height:auto!important}
+ html body .proc .stp{display:block!important;width:100%!important;min-height:172px;margin:0 0 34px!important;padding:0!important}
+ html body .proc .stp:last-child{margin-bottom:6px!important}
+ /* the anchor is placed by script from a point on the route itself, never from hand-written offsets */
+ html body .proc .stp .stp__dot{position:absolute!important;left:0;top:0;right:auto!important;margin:0!important;
+  transform:translate(-50%,-50%);visibility:hidden}
+ html body .proc.pm-ready .stp .stp__dot{visibility:visible}
+ html body .proc .stp.on .stp__dot{transform:translate(-50%,-50%) scale(1.3)!important}
+ html body .proc .stp:nth-child(odd) .stp__n,
+ html body .proc .stp:nth-child(odd) h3,
+ html body .proc .stp:nth-child(odd) p{width:calc(34% - 34px)!important;max-width:none!important;margin-right:0!important;margin-left:auto!important;text-align:right}
+ html body .proc .stp:nth-child(even) .stp__n,
+ html body .proc .stp:nth-child(even) h3,
+ html body .proc .stp:nth-child(even) p{width:calc(34% - 34px)!important;max-width:none!important;margin-left:0!important;margin-right:auto!important;text-align:left}
+ /* english runs the other way: the first step starts on the left */
+ html[dir="ltr"] body .proc .stp:nth-child(odd) .stp__n,
+ html[dir="ltr"] body .proc .stp:nth-child(odd) h3,
+ html[dir="ltr"] body .proc .stp:nth-child(odd) p{margin-left:0!important;margin-right:auto!important;text-align:left}
+ html[dir="ltr"] body .proc .stp:nth-child(even) .stp__n,
+ html[dir="ltr"] body .proc .stp:nth-child(even) h3,
+ html[dir="ltr"] body .proc .stp:nth-child(even) p{margin-right:0!important;margin-left:auto!important;text-align:right}
+}
+</style>
+<script>
+/* process: one continuous wavy route drawn by the scroll, a nib riding the tip, and each
+   anchor dot taken straight off the route with getPointAtLength so dot and line always meet
+   on the exact same pixel. Text and dots only, no images. */
+(function(){
+  var sec=document.getElementById('process'); if(!sec) return;
+  var wrap=sec.querySelector('.proc__wrap'), stps=sec.querySelector('.stps');
+  if(!wrap||!stps) return;
+  var steps=[].slice.call(stps.querySelectorAll('.stp'));
+  var dots=steps.map(function(s){ return s.querySelector('.stp__dot'); });
+  var desk=window.matchMedia?matchMedia('(min-width:901px)'):{matches:true};
+  var rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(NS,'svg'), ghost=document.createElementNS(NS,'path'), ink=document.createElementNS(NS,'path');
+  svg.setAttribute('class','pm-svg'); svg.setAttribute('aria-hidden','true'); svg.setAttribute('focusable','false');
+  ghost.setAttribute('class','pm-ghost'); ink.setAttribute('class','pm-ink');
+  svg.appendChild(ghost); svg.appendChild(ink); wrap.appendChild(svg);
+  var nib=document.createElement('span'); nib.className='pm-nib'; nib.setAttribute('aria-hidden','true');
+  nib.innerHTML='<svg viewBox="0 0 20 20" width="20" height="20"><path d="M10 1.6 16.2 12.6 10 18.4 3.8 12.6Z" fill="#E0829E" stroke="#05060E" stroke-width="1.1" stroke-linejoin="round"/><path d="M10 6.2 12.2 12.4 10 14.6 7.8 12.4Z" fill="#05060E" opacity=".5"/></svg>';
+  wrap.appendChild(nib);
+
+  var L=0, cur=0, at=[], raf=0, seen=false, TAB=[], TAB_STEP=1, stpsAbs=0, lastGeo=0, GAP=34;
+
+  function route(p){
+    var n=p.length;
+    var d1x=p[1].x-p[0].x, d1y=p[1].y-p[0].y, m1=Math.hypot(d1x,d1y)||1;
+    var d2x=p[n-1].x-p[n-2].x, d2y=p[n-1].y-p[n-2].y, m2=Math.hypot(d2x,d2y)||1;
+    var P=[{x:p[0].x-d1x/m1*44,y:p[0].y-d1y/m1*44}].concat(p,[{x:p[n-1].x+d2x/m2*44,y:p[n-1].y+d2y/m2*44}]);
+    var out='M'+P[0].x.toFixed(2)+' '+P[0].y.toFixed(2);
+    for(var i=0;i<P.length-1;i++){
+      var a=P[i-1]||P[i], b=P[i], c=P[i+1], e=P[i+2]||P[i+1];
+      var c1x=b.x+(c.x-a.x)/6, c1y=b.y+(c.y-a.y)/6;
+      var c2x=c.x-(e.x-b.x)/6, c2y=c.y-(e.y-b.y)/6;
+      out+=' C'+c1x.toFixed(2)+' '+c1y.toFixed(2)+','+c2x.toFixed(2)+' '+c2y.toFixed(2)+','+c.x.toFixed(2)+' '+c.y.toFixed(2);
+    }
+    return out;
+  }
+
+  /* the anchor sits 34px off its own copy, on the side the copy faces.
+     everything here is layout space (offsetLeft/offsetTop), so a transform on a row or on
+     the section can never move a dot off the route. */
+  function anchors(){
+    var top0=stps.offsetTop, left0=stps.offsetLeft, midW=wrap.clientWidth/2, out=[];
+    for(var i=0;i<steps.length;i++){
+      var s=steps[i];
+      if(desk.matches){
+        var h=s.querySelector('h3')||s;
+        var bl=left0+s.offsetLeft+h.offsetLeft, bw=h.offsetWidth;
+        out.push({x:((bl+bw/2)>midW) ? (bl-GAP) : (bl+bw+GAP),
+                  y:top0+s.offsetTop+h.offsetTop+h.offsetHeight/2});
+      } else {
+        var d=dots[i];
+        out.push({x:left0+s.offsetLeft+d.offsetLeft+d.offsetWidth/2,
+                  y:top0+s.offsetTop+d.offsetTop+d.offsetHeight/2});
+      }
+    }
+    return out;
+  }
+
+  function measure(){
+    var pts=anchors(); if(pts.length<2) return;
+    var W=Math.max(1,Math.round(wrap.clientWidth)), H=Math.max(1,Math.round(wrap.clientHeight));
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var d=route(pts); ghost.setAttribute('d',d); ink.setAttribute('d',d);
+    L=ink.getTotalLength(); ink.style.strokeDasharray=L;
+    TAB_STEP=Math.max(1.5,L/700); TAB=[];
+    for(var s=0;s<=L;s+=TAB_STEP){ var q=ink.getPointAtLength(s), q2=ink.getPointAtLength(Math.min(L,s+2));
+      TAB.push({x:q.x,y:q.y,a:Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI+90}); }
+    /* arclength of each anchor: nearest sample on the route */
+    at=pts.map(function(pt){ var best=0,bd=1e9;
+      for(var i=0;i<TAB.length;i++){ var dx=TAB[i].x-pt.x, dy=TAB[i].y-pt.y, dd=dx*dx+dy*dy; if(dd<bd){bd=dd;best=i*TAB_STEP;} }
+      return best; });
+    /* the dot is put on the route itself, so the two can never drift apart */
+    for(var k=0;k<dots.length;k++){
+      if(desk.matches){
+        var q=ink.getPointAtLength(at[k]);
+        var ro=stps.offsetTop+steps[k].offsetTop, lo=stps.offsetLeft+steps[k].offsetLeft;
+        dots[k].style.left=(q.x-lo).toFixed(2)+'px';
+        dots[k].style.top=(q.y-ro).toFixed(2)+'px';
+      } else {
+        dots[k].style.left=''; dots[k].style.top='';
+      }
+    }
+    sec.classList.add('pm-ready');
+    stpsAbs=stps.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0);
+    lastGeo=Date.now();
+    cur=Math.min(cur,L); paint();
+  }
+
+  function sample(s){
+    var f=s/TAB_STEP, i=Math.floor(f), t=f-i;
+    var a=TAB[Math.max(0,Math.min(TAB.length-1,i))], b=TAB[Math.max(0,Math.min(TAB.length-1,i+1))];
+    return {x:a.x+(b.x-a.x)*t, y:a.y+(b.y-a.y)*t, a:a.a+(b.a-a.a)*t};
+  }
+  function paint(){
+    if(!L||!TAB.length) return;
+    ink.style.strokeDashoffset=Math.max(0,L-cur);
+    var b=sample(Math.min(L,cur));
+    nib.style.transform='translate('+b.x.toFixed(1)+'px,'+b.y.toFixed(1)+'px) rotate('+b.a.toFixed(1)+'deg)';
+    for(var i=0;i<steps.length;i++){ steps[i].classList.toggle('on', cur>=at[i]-4); }
+    sec.classList.toggle('pm-live', cur>1 && cur<L-1);
+  }
+
+  function target(){
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    var top=stpsAbs-(window.scrollY||window.pageYOffset||0);
+    var span=Math.max(stps.offsetHeight, vh*0.45);
+    var t=(vh*0.62-top)/span;
+    return Math.max(0,Math.min(1,t))*L;
+  }
+
+  function frame(){
+    raf=0;
+    if(Date.now()-lastGeo>250){ stpsAbs=stps.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0); lastGeo=Date.now(); }
+    var to=target(), d=to-cur;
+    cur+=d*0.2;
+    if(Math.abs(d)<0.6) cur=to;
+    paint();
+    if(Math.abs(to-cur)>0.3) raf=requestAnimationFrame(frame);
+  }
+  function kick(){ if(!raf) raf=requestAnimationFrame(frame); }
+  function settle(){ if(rm&&rm.matches){ cur=L; paint(); return true; } return false; }
+
+  measure();
+  if(!settle()){
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; if(seen) kick(); }); },{rootMargin:'300px 0px'}).observe(sec);
+    } else seen=true;
+    window.addEventListener('scroll',function(){ if(seen) kick(); },{passive:true});
+  }
+  window.addEventListener('resize',function(){ measure(); if(!settle()) kick(); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ measure(); if(!settle()) kick(); });
+  if(rm&&rm.addEventListener) rm.addEventListener('change',function(){ if(!settle()){ measure(); kick(); } });
+  setTimeout(function(){ measure(); if(!settle()) kick(); },400);
+  setTimeout(function(){ measure(); if(!settle()) kick(); },1500);
+  setTimeout(function(){ sec.classList.add('pm-ready'); },2000);
+})();
+</script>
 </body>
 </html>
