@@ -3144,6 +3144,14 @@ html[dir="rtl"] .prt__herot b{font-size:clamp(27px,3.2vw,44px);line-height:1.24}
   window.addEventListener('resize',function(){fitRows();shelf();},{passive:true});
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){fitRows();shelf();});
   window.addEventListener('load',function(){fitRows();shelf();});
+  /* the row width shifts when the page scrollbar appears (lazy images grow the page): refit on any width change */
+  if('ResizeObserver' in window){
+    var lastW=-1, rowsBox=sec.querySelector('.prt__rows');
+    if(rowsBox){ new ResizeObserver(function(){
+      var w=rowsBox.clientWidth;
+      if(w===lastW) return; lastW=w; fitRows(); shelf();
+    }).observe(rowsBox); }
+  }
 
   /* pointer tilt + parallax, per shelf row */
   [].slice.call(sec.querySelectorAll('.prt__row')).forEach(function(row){
