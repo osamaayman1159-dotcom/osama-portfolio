@@ -1722,12 +1722,10 @@ html .ncard.is-live{animation:none!important;will-change:transform}
     <p class="lab"><span>06</span> — AI VIDEOS</p>
     <h2 class="h2" data-ghost="AI">AI videos</h2>
     <p class="lead">Videos made with AI. Tap a video to play it in place.</p>
-    <div class="aiv__hero">
-      <figure class="vcard">
+    <div class="aiv__grid">
+      <figure class="vcard vcard--hero">
         <video class="vcard__v" src="assets/video/ai-drama-final-book.mp4" poster="assets/vid-ai-drama-final-book.webp" preload="none" playsinline></video><button class="vcard__play" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5v9l8-4.5z" fill="currentColor"/></svg></button>
       </figure>
-    </div>
-    <div class="aiv__grid">
       <figure class="vcard">
         <video class="vcard__v" src="assets/video/ai-golden-rozz-1.mp4" poster="assets/vid-ai-golden-rozz-1.webp" preload="none" playsinline></video><button class="vcard__play" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5v9l8-4.5z" fill="currentColor"/></svg></button>
       </figure>
@@ -3027,21 +3025,20 @@ html body .chip:not(.is-on){background-color:rgba(7,9,17,.62)!important;backgrou
 }
 </style>
 <style id="aiv-css">
-/* AI videos: hero film on top, portrait reels in a grid, swipeable strip on mobile */
-.aiv__hero{margin-top:26px}
-.aiv__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:18px;margin-top:18px}
+/* AI videos: hero film on top, portrait reels in a grid; one swipeable strip on mobile */
+.aiv__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:18px;margin-top:26px}
 .aiv .vcard__v{aspect-ratio:9/16}
+.aiv .vcard--hero{grid-column:1/-1}
+.aiv .vcard--hero .vcard__v{aspect-ratio:1290/720}
 .aiv .vcard--four5 .vcard__v{aspect-ratio:1080/1352}
 .aiv .vcard--wide2{grid-column:span 2}
 .aiv .vcard--wide2 .vcard__v{aspect-ratio:16/9}
-.aiv .aiv__hero .vcard__v{aspect-ratio:1290/720}
 @media (max-width:1100px){.aiv__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
-  .aiv__hero .vcard{border-radius:14px}
-  .aiv__grid{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:24px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 24px 26px}
+  .aiv__grid{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:24px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 24px 26px;margin-top:26px}
   .aiv__grid::-webkit-scrollbar{display:none}
   .aiv__grid>.vcard{flex:0 0 auto;width:min(64vw,300px);scroll-snap-align:start;border-radius:14px}
-  .aiv__grid>.vcard--wide2{width:min(86vw,400px)}
+  .aiv__grid>.vcard--hero,.aiv__grid>.vcard--wide2{width:min(86vw,400px)}
 }
 </style>
 <script id="aiv-fb">/* HEVC fallback: if a video element cannot decode, switch it to its data-fb file */
