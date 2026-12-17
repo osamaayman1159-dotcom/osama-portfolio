@@ -3199,6 +3199,14 @@ html.mv-on #ai .aiv__grid>.vcard:not(:first-child){opacity:1!important;transform
   html body .mnav a:hover,html body .mnav a:focus-visible{color:#F2A9BF!important;background:rgba(246,247,254,.07)!important}
   html body .mnav a+a{border-top-color:rgba(246,247,254,.10)!important}
 }
+/* hero fills the viewport on desktop: the photo band grows with it, so nothing of the next section shows at first load.
+   mobile (<=900px) is untouched. */
+@media (min-width:901px){
+  .hero.hv{min-height:100vh;min-height:100dvh}
+  .hero.hv .hv__figure{height:100%;aspect-ratio:auto}
+  .hero.hv .hv__bg{object-fit:cover;object-position:center top}
+  .hero.hv .hv__in{grid-template-rows:minmax(0,1fr) auto;min-height:100vh;min-height:100dvh}
+}
 </style>
 </body>
 </html>
