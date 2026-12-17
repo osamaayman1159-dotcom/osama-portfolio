@@ -2991,5 +2991,15 @@ html body .chip:not(.is-on){background-color:rgba(7,9,17,.62)!important;backgrou
   .grid>.proj{flex:0 0 auto;width:min(64vw,300px);scroll-snap-align:start}
 }
 </style>
+<style id="mnav-dark">
+/* mobile menu: darker panel + dim backdrop so the links read clearly over the hero */
+@media (max-width:860px){
+  body:has(.nav.is-open)::before{content:""!important;display:block!important;position:fixed;inset:0;z-index:79;background:rgba(5,6,14,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);pointer-events:none}
+  html body .mnav{background-color:rgba(8,9,18,.95)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 42%)!important;border-color:rgba(246,247,254,.17)!important;box-shadow:0 26px 64px rgba(0,0,0,.72)!important;-webkit-backdrop-filter:blur(20px) saturate(140%)!important;backdrop-filter:blur(20px) saturate(140%)!important}
+  html body .mnav a{color:#F6F7FE!important}
+  html body .mnav a:hover,html body .mnav a:focus-visible{color:#F2A9BF!important;background:rgba(246,247,254,.07)!important}
+  html body .mnav a+a{border-top-color:rgba(246,247,254,.10)!important}
+}
+</style>
 </body>
 </html>
