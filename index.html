@@ -3130,6 +3130,11 @@ document.addEventListener('error',function(e){var t=e.target;if(!t)return;var v=
 .swipe-hint.is-on{display:inline-flex;opacity:1;transform:translateX(-50%) translateY(0)}
 .swipe-hint svg{display:block;opacity:.9}
 @media (min-width:861px){.swipe-hint{display:none!important}}
+@media (max-width:860px){
+html.mv-on #work .grid>.proj:not(:first-child):not(.is-out),
+html.mv-on #print .prt__rows>*:not(:first-child),
+html.mv-on #ai .aiv__grid>.vcard:not(:first-child){opacity:1!important;transform:none!important;transition:none!important}
+}
 </style>
 <script id="swipe-hint">
 (function(){
@@ -3154,7 +3159,8 @@ document.addEventListener('error',function(e){var t=e.target;if(!t)return;var v=
         hint.className='swipe-hint';
         hint.setAttribute('aria-hidden','true');
         hint.innerHTML=chev+'<span>'+(rtl?'اسحب':'SWIPE')+'</span>';
-        hint.style.top=Math.max(70,Math.min(window.innerHeight-76,Math.round(cr.bottom+12)))+'px';
+        var ty=Math.round(cr.bottom+12);if(ty>window.innerHeight-58)ty=Math.round(cr.top-42);
+        hint.style.top=Math.max(70,Math.min(window.innerHeight-58,ty))+'px';
         hint.style.left=Math.round(Math.max(60,Math.min(window.innerWidth-60,cr.left+cr.width/2)))+'px';
         document.body.appendChild(hint);
         requestAnimationFrame(function(){hint.classList.add('is-on')});
