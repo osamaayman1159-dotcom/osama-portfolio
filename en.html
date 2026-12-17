@@ -1577,11 +1577,11 @@ html .ncard.is-live{animation:none!important;will-change:transform}
     <h2 class="h2" data-ghost="PRINT">Real paper</h2>
     <p class="lead">Menus, brochures, catalogues and event screens that were designed and printed. Move the pointer across a shelf and the paper follows it; click any piece to open it on its own.</p>
   </div>
-  <button class="prt__sheet prt__hero" type="button" data-name="Drama Event" data-meta="Event poster · 2026" aria-label="Open Drama Event — Event poster">
+  <button class="prt__sheet prt__hero" type="button" data-name="Drama Event" data-meta="Screen display · 2026" aria-label="Open Drama Event — Screen display">
     <span class="prt__heroin">
-      <span class="prt__herof"><span class="prt__paper"><img src="assets/print/print-drama-poster.webp" width="1200" height="1600" alt="Drama Event poster" loading="lazy" decoding="async"></span></span>
+      <span class="prt__herof"><span class="prt__paper"><img src="assets/print/print-drama-screen.webp" width="2000" height="1125" alt="Drama Event screen display" loading="lazy" decoding="async"></span></span>
       <span class="prt__herot">
-        <span class="prt__herotk">Event poster · 2026</span>
+        <span class="prt__herotk">Screen display · 2026</span>
         <b>Drama Event</b>
         <i>Golden Era Drama Stars Gathering</i>
       </span>
@@ -1599,9 +1599,9 @@ html .ncard.is-live{animation:none!important;will-change:transform}
         </button>
     </div>
     <div class="prt__row">
-        <button class="prt__sheet" type="button" data-u="2" data-name="Drama Event" data-meta="Screen display · 2026" aria-label="Open Drama Event — Screen display">
-          <span class="prt__paper"><img src="assets/print/print-drama-screen.webp" width="1600" height="900" alt="Drama Event — Screen display" loading="lazy" decoding="async"></span>
-          <span class="prt__cap"><b>Drama Event</b><i>Screen display</i><em>2026</em></span>
+        <button class="prt__sheet" type="button" data-u="1" data-name="Drama Event" data-meta="Event poster · 2026" aria-label="Open Drama Event — Event poster">
+          <span class="prt__paper"><img src="assets/print/print-drama-poster.webp" width="1200" height="1600" alt="Drama Event — Event poster" loading="lazy" decoding="async"></span>
+          <span class="prt__cap"><b>Drama Event</b><i>Event poster</i><em>2026</em></span>
         </button>
         <button class="prt__sheet" type="button" data-u="2" data-name="Bassam Media" data-meta="Exhibition stand · 2026" aria-label="Open Bassam Media — Exhibition stand">
           <span class="prt__paper"><img src="assets/print/print-bassam-stand.webp" width="1500" height="1000" alt="Bassam Media — Exhibition stand" loading="lazy" decoding="async"></span>
@@ -2814,10 +2814,10 @@ html body .chip:not(.is-on){background-color:rgba(7,9,17,.62)!important;backgrou
 .prt__sheet:hover .prt__cap b{color:#fff}
 /* hero piece */
 .prt__hero{width:100%;max-width:1520px;margin:clamp(18px,2.4vw,38px) auto 0;padding-inline:var(--pad);cursor:zoom-in}
-.prt__heroin{display:grid;grid-template-columns:minmax(0,440px) minmax(0,560px);justify-content:center;gap:clamp(18px,3.2vw,52px);align-items:center;padding:clamp(14px,2vw,30px);border:1px solid rgba(166,49,79,.26);border-radius:18px;background:linear-gradient(135deg,rgba(86,25,46,.34),rgba(14,15,33,.62) 48%,rgba(5,6,14,.38))}
+.prt__heroin{display:block;padding:clamp(12px,1.6vw,24px) clamp(12px,1.6vw,24px) clamp(16px,2vw,26px);border:1px solid rgba(166,49,79,.26);border-radius:18px;background:linear-gradient(135deg,rgba(86,25,46,.34),rgba(14,15,33,.62) 48%,rgba(5,6,14,.38))}
 .prt__herof{display:block;perspective:1100px}
-.prt__herof .prt__paper{max-width:min(100%,430px);margin-inline:auto;--rot:-1.1deg}
-.prt__herot{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.prt__herof .prt__paper{max-width:100%;margin-inline:auto;--rot:-.5deg}
+.prt__herot{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;margin-top:clamp(14px,1.8vw,24px)}
 .prt__herotk{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(224,130,158,.9)}
 .prt__herot b{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:clamp(25px,3.1vw,42px);line-height:1.14;font-weight:600;color:#F6F7FE;letter-spacing:-.01em}
 .prt__herot i{font-style:normal;font-size:clamp(13.5px,1.45vw,18px);line-height:1.55;color:#cfd3e4}
@@ -2825,9 +2825,9 @@ html body .chip:not(.is-on){background-color:rgba(7,9,17,.62)!important;backgrou
 .prt__hero:focus-visible{outline:none}
 .prt__hero:focus-visible .prt__paper{outline:2px solid rgba(224,130,158,.7);outline-offset:6px}
 @media (max-width:860px){
-  .prt__heroin{grid-template-columns:1fr;gap:16px;padding:14px 14px 18px;border-radius:14px}
-  .prt__herof .prt__paper{max-width:min(84vw,340px)}
-  .prt__herot{gap:6px}
+  .prt__heroin{padding:10px 10px 14px;border-radius:14px}
+  .prt__herof .prt__paper{max-width:100%;--rot:0deg}
+  .prt__herot{gap:5px;margin-top:12px}
   .prt__rows{gap:4px}
   .prt__row{display:flex;flex-wrap:nowrap;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;gap:14px;padding:12px 22px 20px;scroll-padding-inline:22px;perspective:900px;perspective-origin:50% 40%;scrollbar-width:none}
   .prt__row::-webkit-scrollbar{display:none}
