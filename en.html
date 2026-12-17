@@ -2830,11 +2830,11 @@ html body .chip:not(.is-on){background-color:rgba(7,9,17,.62)!important;backgrou
 .prt__herotk{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(224,130,158,.9)}
 .prt__herot b{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:clamp(25px,3.1vw,42px);line-height:1.14;font-weight:600;color:#F6F7FE;letter-spacing:-.01em}
 .prt__herot i{font-style:normal;font-size:clamp(13.5px,1.45vw,18px);line-height:1.55;color:#cfd3e4}
-/* uniform shelf height: every piece the same height, wide pieces keep their slot span */
+/* uniform shelf height: same height for every piece, image shown whole (contain, centred), no frame box */
 .prt__rows{--rowh:clamp(180px,19vw,250px)}
 .prt__row{align-items:flex-start}
-.prt__row .prt__paper{height:var(--rowh);overflow:hidden}
-.prt__row .prt__paper img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.prt__row .prt__paper{height:var(--rowh);background:none;border-radius:0;box-shadow:none;overflow:visible}
+.prt__row .prt__paper img{width:100%;height:100%;object-fit:contain;object-position:50% 50%;border-radius:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5)) drop-shadow(0 18px 30px rgba(0,0,0,.45))}
 @media (max-width:860px){
   .prt__rows{--rowh:clamp(150px,44vw,210px)}
   .prt__heroin{padding:10px 10px 14px;border-radius:14px}
