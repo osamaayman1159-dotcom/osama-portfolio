@@ -3398,5 +3398,20 @@ html body .proc .stps::after{
 .blobs i:nth-child(1){background:radial-gradient(circle,#56192E,transparent 68%)!important}
 .blobs i:nth-child(2){background:radial-gradient(circle,#DADBD6,transparent 68%)!important}
 </style>
+<style id="mhero-edges">
+@media (max-width:700px){
+ /* حدود صورة الهيرو: feather فوق وتحت + لون البلوك مطابق لبيكسل حرف الصورة، والفراغ تحت الصورة بيتلاشى للدارك */
+ html body .hero.hv{--mGap:84px;--mGapBg:#D1D2CD;--mFeather:56px;--mBottom:#BEBFBA;
+  background:linear-gradient(180deg,var(--mGapBg) 0,var(--mGapBg) calc(var(--mGap) + var(--mFeather)),
+   var(--mBottom) calc(100% - 110px),#05060E 100%)!important}
+ html body .hero.hv .hv__figure{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--mFeather),#000 calc(100% - var(--mFeather)),transparent 100%)!important;
+  mask-image:linear-gradient(180deg,transparent 0,#000 var(--mFeather),#000 calc(100% - var(--mFeather)),transparent 100%)!important}
+ html body .hero.hv .hv__figure::after{display:none!important}
+ /* الكلام والكارت يطلعوا 80px لفوق، والأزرار مكانها */
+ html body .hero.hv .hv__copy{top:max(78px, calc(var(--mGap) - 46px))!important}
+ html body .hero.hv .hv__card{top:calc(max(78px, calc(var(--mGap) - 46px)) + 222px)!important}
+}
+</style>
 </body>
 </html>
