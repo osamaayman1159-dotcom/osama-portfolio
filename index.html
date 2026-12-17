@@ -3312,13 +3312,13 @@ html.mv-on #ai .aiv__grid>.vcard:not(:first-child){opacity:1!important;transform
   function alignCtas(){
     if(!desc||!ctas) return;
     if(window.innerWidth<=900){ ctas.style.position=''; ctas.style.top=''; return; }
-    ctas.style.position='relative'; ctas.style.top='0px';
+    ctas.style.position='relative';
+    var cur=parseFloat(ctas.style.top)||0;
     var gap=ctas.getBoundingClientRect().top-desc.getBoundingClientRect().bottom;
-    var shift=44;                                  /* push the button row 44px lower */
-    if(gap<32) shift=Math.max(44, 32-gap);          /* never let the description touch it */
+    var next=cur+(24-gap);                         /* converge on a 24px gap under the description */
     var room=hero.getBoundingClientRect().bottom-ctas.getBoundingClientRect().bottom-40;
-    if(shift>room) shift=Math.max(0,room);
-    ctas.style.top=(shift>0.5?(Math.round(shift*10)/10):0)+'px';
+    if(24-gap>room) next=cur+Math.max(0,room);
+    ctas.style.top=(Math.round(next*10)/10)+'px';
   }
   align(); alignCtas();
   window.addEventListener('resize',function(){align();alignCtas();},{passive:true});
