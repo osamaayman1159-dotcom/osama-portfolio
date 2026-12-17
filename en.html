@@ -3037,11 +3037,61 @@ html body .chip:not(.is-on){background-color:rgba(7,9,17,.62)!important;backgrou
   .aiv__grid{display:flex;flex-wrap:nowrap;align-items:center;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:24px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 24px 26px;margin-top:26px}
   .aiv__grid::-webkit-scrollbar{display:none}
   .aiv__grid>.vcard{flex:0 0 auto;width:min(64vw,300px);scroll-snap-align:start;border-radius:14px}
-  .aiv__grid>.vcard--hero,.aiv__grid>.vcard--wide{width:min(86vw,400px)}
+  .aiv__grid>.vcard--hero,.aiv__grid>.vcard--wide{width:min(74vw,340px)}
 }
 </style>
 <script id="aiv-fb">/* HEVC fallback: if a video element cannot decode, switch it to its data-fb file */
 document.addEventListener('error',function(e){var t=e.target;if(!t)return;var v=t.tagName==='VIDEO'?t:(t.tagName==='SOURCE'?t.parentNode:null);if(!v||v.tagName!=='VIDEO')return;var fb=v.getAttribute('data-fb');if(!fb||v.dataset.fbDone)return;v.dataset.fbDone='1';var t0=v.currentTime||0,pl=!v.paused;v.querySelectorAll('source').forEach(function(s){s.remove()});v.setAttribute('src',fb);v.load();if(t0)try{v.currentTime=t0}catch(err){}if(pl||v.controls){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}},true);</script>
+<style id="swipe-hint-css">
+.swipe-hint{position:fixed;left:50%;transform:translateX(-50%) translateY(6px);display:none;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:rgba(5,6,14,.74);border:1px solid rgba(246,247,254,.22);color:#F6F7FE;font-size:12px;line-height:1;letter-spacing:.02em;pointer-events:none;opacity:0;z-index:90;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 26px rgba(0,0,0,.45);transition:opacity .35s ease,transform .35s ease}
+.swipe-hint.is-on{display:inline-flex;opacity:1;transform:translateX(-50%) translateY(0)}
+.swipe-hint svg{display:block;opacity:.9}
+@media (min-width:861px){.swipe-hint{display:none!important}}
+</style>
+<script id="swipe-hint">
+(function(){
+  if(window.matchMedia('(min-width:861px)').matches)return;
+  if(!('IntersectionObserver' in window))return;
+  var rtl=(document.documentElement.getAttribute('dir')||'').toLowerCase()==='rtl'||(document.documentElement.lang||'').slice(0,2)==='ar';
+  var chev='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M13.5 6.5L8 12l5.5 5.5M19 6.5L13.5 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  [['#work .grid','sh-work'],['#print .prt__rows','sh-print'],['#ai .aiv__grid','sh-ai']].forEach(function(pair){
+    var s=document.querySelector(pair[0]);
+    if(!s)return;
+    var key=pair[1];
+    try{if(sessionStorage.getItem(key))return}catch(e){}
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(!en.isIntersecting||en.intersectionRatio<0.35)return;
+        io.disconnect();
+        try{sessionStorage.setItem(key,'1')}catch(e){}
+        var first=s.children[0],i=0;
+        while(first&&first.getBoundingClientRect().width<1&&i<s.children.length-1){i++;first=s.children[i];}
+        var cr=(first?first.getBoundingClientRect():s.getBoundingClientRect());
+        var hint=document.createElement('div');
+        hint.className='swipe-hint';
+        hint.setAttribute('aria-hidden','true');
+        hint.innerHTML=chev+'<span>'+(rtl?'اسحب':'SWIPE')+'</span>';
+        hint.style.top=Math.max(70,Math.min(window.innerHeight-76,Math.round(cr.bottom+12)))+'px';
+        hint.style.left=Math.round(Math.max(60,Math.min(window.innerWidth-60,cr.left+cr.width/2)))+'px';
+        document.body.appendChild(hint);
+        requestAnimationFrame(function(){hint.classList.add('is-on')});
+        var gone=false;
+        function hide(){
+          if(gone)return; gone=true;
+          hint.classList.remove('is-on');
+          setTimeout(function(){if(hint.parentNode)hint.parentNode.removeChild(hint)},400);
+        }
+        var shownAt=Date.now();
+        function onMove(){ if(Date.now()-shownAt<400)return; hide(); }
+        setTimeout(hide,2000);
+        s.addEventListener('scroll',onMove,{passive:true});
+        s.addEventListener('touchstart',onMove,{passive:true});
+      });
+    },{threshold:[0.35,0.6]});
+    io.observe(s);
+  });
+})();
+</script>
 <style id="mnav-dark">
 /* mobile menu: darker panel + dim backdrop so the links read clearly over the hero */
 @media (max-width:860px){
