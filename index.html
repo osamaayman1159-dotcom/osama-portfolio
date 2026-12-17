@@ -1810,8 +1810,16 @@ html[dir="rtl"] .sw-caption .nm small{font-family:'IBM Plex Sans Arabic','Rubik'
           <span class="prt__paper"><img src="assets/print/print-jersey.webp" width="1100" height="1119" alt="تي شيرت مطبوع — طباعة على ملابس" loading="lazy" decoding="async"></span>
           <span class="prt__cap"><b>تي شيرت مطبوع</b><i>طباعة على ملابس</i><em>2023</em></span>
         </button>
+        <button class="prt__sheet" type="button" data-u="1" data-name="NSG" data-meta="طباعة على ملابس · 2026" aria-label="افتح مطبوعة NSG — طباعة على ملابس">
+          <span class="prt__paper"><img src="assets/print/print-nsg-hoodie-back-1.webp" width="1000" height="1250" alt="NSG — طباعة على ملابس" loading="lazy" decoding="async"></span>
+          <span class="prt__cap"><b>NSG</b><i>طباعة على ملابس</i><em>2026</em></span>
+        </button>
+        <button class="prt__sheet" type="button" data-u="1" data-name="NSG" data-meta="طباعة على ملابس · 2026" aria-label="افتح مطبوعة NSG — طباعة على ملابس">
+          <span class="prt__paper"><img src="assets/print/print-nsg-hoodie-back-2.webp" width="928" height="1152" alt="NSG — طباعة على ملابس" loading="lazy" decoding="async"></span>
+          <span class="prt__cap"><b>NSG</b><i>طباعة على ملابس</i><em>2026</em></span>
+        </button>
     </div>
-    <div class="prt__row">
+    <div class="prt__row prt__row--fill">
         <button class="prt__sheet" type="button" data-u="1" data-name="أوسكا" data-meta="منيو مطعم · 2026" aria-label="افتح مطبوعة أوسكا — منيو مطعم">
           <span class="prt__paper"><img src="assets/print/print-osca-menu-1.webp" width="1060" height="1500" alt="أوسكا — منيو مطعم" loading="lazy" decoding="async"></span>
           <span class="prt__cap"><b>أوسكا</b><i>منيو مطعم</i><em>2026</em></span>
@@ -1837,7 +1845,7 @@ html[dir="rtl"] .sw-caption .nm small{font-family:'IBM Plex Sans Arabic','Rubik'
           <span class="prt__cap"><b>منيو علاء السوري</b><i>منيو مطعم</i><em>2026</em></span>
         </button>
     </div>
-    <div class="prt__row">
+    <div class="prt__row prt__row--fill">
         <button class="prt__sheet" type="button" data-u="1" data-name="Pellero" data-meta="كتالوج أثاث · 2026" aria-label="افتح مطبوعة Pellero — كتالوج أثاث">
           <span class="prt__paper"><img src="assets/print/print-pellero-venice.webp" width="1000" height="1419" alt="Pellero — كتالوج أثاث" loading="lazy" decoding="async"></span>
           <span class="prt__cap"><b>Pellero</b><i>كتالوج أثاث</i><em>2026</em></span>
@@ -1845,14 +1853,6 @@ html[dir="rtl"] .sw-caption .nm small{font-family:'IBM Plex Sans Arabic','Rubik'
         <button class="prt__sheet" type="button" data-u="1" data-name="Pellero" data-meta="كتالوج أثاث · 2026" aria-label="افتح مطبوعة Pellero — كتالوج أثاث">
           <span class="prt__paper"><img src="assets/print/print-pellero-vindia.webp" width="1000" height="1419" alt="Pellero — كتالوج أثاث" loading="lazy" decoding="async"></span>
           <span class="prt__cap"><b>Pellero</b><i>كتالوج أثاث</i><em>2026</em></span>
-        </button>
-        <button class="prt__sheet" type="button" data-u="1" data-name="NSG" data-meta="طباعة على ملابس · 2026" aria-label="افتح مطبوعة NSG — طباعة على ملابس">
-          <span class="prt__paper"><img src="assets/print/print-nsg-hoodie-back-1.webp" width="1000" height="1250" alt="NSG — طباعة على ملابس" loading="lazy" decoding="async"></span>
-          <span class="prt__cap"><b>NSG</b><i>طباعة على ملابس</i><em>2026</em></span>
-        </button>
-        <button class="prt__sheet" type="button" data-u="1" data-name="NSG" data-meta="طباعة على ملابس · 2026" aria-label="افتح مطبوعة NSG — طباعة على ملابس">
-          <span class="prt__paper"><img src="assets/print/print-nsg-hoodie-back-2.webp" width="928" height="1152" alt="NSG — طباعة على ملابس" loading="lazy" decoding="async"></span>
-          <span class="prt__cap"><b>NSG</b><i>طباعة على ملابس</i><em>2026</em></span>
         </button>
         <button class="prt__sheet" type="button" data-u="2" data-name="OVEO" data-meta="فاوتشر · 2026" aria-label="افتح مطبوعة OVEO — فاوتشر">
           <span class="prt__paper"><img src="assets/print/print-voucher-oveo.webp" width="1500" height="675" alt="OVEO — فاوتشر" loading="lazy" decoding="async"></span>
@@ -3025,6 +3025,8 @@ html[dir="rtl"] .prt__herot b{font-size:clamp(27px,3.2vw,44px);line-height:1.24}
 .prt__row{align-items:flex-start}
 .prt__row .prt__paper{height:var(--rowh);background:none;border-radius:0;box-shadow:none;overflow:visible}
 .prt__row .prt__paper img{width:100%;height:100%;object-fit:contain;object-position:50% 50%;border-radius:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5)) drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.prt__row--fill .prt__paper{overflow:hidden}
+.prt__row--fill .prt__paper img{object-fit:cover}
 /* no hover card on print pieces: no background, shadow, border or rounded card (hover/touch/active) */
 .prt__row .prt__paper img{transition:transform .42s cubic-bezier(.22,.61,.36,1)}
 .prt__row .prt__sheet:hover .prt__paper,

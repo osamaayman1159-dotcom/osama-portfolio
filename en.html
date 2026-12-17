@@ -1715,8 +1715,16 @@ html .ncard.is-live{animation:none!important;will-change:transform}
           <span class="prt__paper"><img src="assets/print/print-jersey.webp" width="1100" height="1119" alt="Printed jersey — Apparel print" loading="lazy" decoding="async"></span>
           <span class="prt__cap"><b>Printed jersey</b><i>Apparel print</i><em>2023</em></span>
         </button>
+        <button class="prt__sheet" type="button" data-u="1" data-name="NSG" data-meta="Apparel print · 2026" aria-label="Open NSG — Apparel print">
+          <span class="prt__paper"><img src="assets/print/print-nsg-hoodie-back-1.webp" width="1000" height="1250" alt="NSG — Apparel print" loading="lazy" decoding="async"></span>
+          <span class="prt__cap"><b>NSG</b><i>Apparel print</i><em>2026</em></span>
+        </button>
+        <button class="prt__sheet" type="button" data-u="1" data-name="NSG" data-meta="Apparel print · 2026" aria-label="Open NSG — Apparel print">
+          <span class="prt__paper"><img src="assets/print/print-nsg-hoodie-back-2.webp" width="928" height="1152" alt="NSG — Apparel print" loading="lazy" decoding="async"></span>
+          <span class="prt__cap"><b>NSG</b><i>Apparel print</i><em>2026</em></span>
+        </button>
     </div>
-    <div class="prt__row">
+    <div class="prt__row prt__row--fill">
         <button class="prt__sheet" type="button" data-u="1" data-name="Osca" data-meta="Restaurant menu · 2026" aria-label="Open Osca — Restaurant menu">
           <span class="prt__paper"><img src="assets/print/print-osca-menu-1.webp" width="1060" height="1500" alt="Osca — Restaurant menu" loading="lazy" decoding="async"></span>
           <span class="prt__cap"><b>Osca</b><i>Restaurant menu</i><em>2026</em></span>
@@ -1742,7 +1750,7 @@ html .ncard.is-live{animation:none!important;will-change:transform}
           <span class="prt__cap"><b>Alaa Al-Souri</b><i>Restaurant menu</i><em>2026</em></span>
         </button>
     </div>
-    <div class="prt__row">
+    <div class="prt__row prt__row--fill">
         <button class="prt__sheet" type="button" data-u="1" data-name="Pellero" data-meta="Furniture catalogue · 2026" aria-label="Open Pellero — Furniture catalogue">
           <span class="prt__paper"><img src="assets/print/print-pellero-venice.webp" width="1000" height="1419" alt="Pellero — Furniture catalogue" loading="lazy" decoding="async"></span>
           <span class="prt__cap"><b>Pellero</b><i>Furniture catalogue</i><em>2026</em></span>
@@ -1750,14 +1758,6 @@ html .ncard.is-live{animation:none!important;will-change:transform}
         <button class="prt__sheet" type="button" data-u="1" data-name="Pellero" data-meta="Furniture catalogue · 2026" aria-label="Open Pellero — Furniture catalogue">
           <span class="prt__paper"><img src="assets/print/print-pellero-vindia.webp" width="1000" height="1419" alt="Pellero — Furniture catalogue" loading="lazy" decoding="async"></span>
           <span class="prt__cap"><b>Pellero</b><i>Furniture catalogue</i><em>2026</em></span>
-        </button>
-        <button class="prt__sheet" type="button" data-u="1" data-name="NSG" data-meta="Apparel print · 2026" aria-label="Open NSG — Apparel print">
-          <span class="prt__paper"><img src="assets/print/print-nsg-hoodie-back-1.webp" width="1000" height="1250" alt="NSG — Apparel print" loading="lazy" decoding="async"></span>
-          <span class="prt__cap"><b>NSG</b><i>Apparel print</i><em>2026</em></span>
-        </button>
-        <button class="prt__sheet" type="button" data-u="1" data-name="NSG" data-meta="Apparel print · 2026" aria-label="Open NSG — Apparel print">
-          <span class="prt__paper"><img src="assets/print/print-nsg-hoodie-back-2.webp" width="928" height="1152" alt="NSG — Apparel print" loading="lazy" decoding="async"></span>
-          <span class="prt__cap"><b>NSG</b><i>Apparel print</i><em>2026</em></span>
         </button>
         <button class="prt__sheet" type="button" data-u="2" data-name="OVEO" data-meta="Voucher · 2026" aria-label="Open OVEO — Voucher">
           <span class="prt__paper"><img src="assets/print/print-voucher-oveo.webp" width="1500" height="675" alt="OVEO — Voucher" loading="lazy" decoding="async"></span>
@@ -2942,6 +2942,8 @@ html body .chip:not(.is-on){background-color:rgba(7,9,17,.62)!important;backgrou
 .prt__row{align-items:flex-start}
 .prt__row .prt__paper{height:var(--rowh);background:none;border-radius:0;box-shadow:none;overflow:visible}
 .prt__row .prt__paper img{width:100%;height:100%;object-fit:contain;object-position:50% 50%;border-radius:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5)) drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.prt__row--fill .prt__paper{overflow:hidden}
+.prt__row--fill .prt__paper img{object-fit:cover}
 /* no hover card on print pieces: no background, shadow, border or rounded card (hover/touch/active) */
 .prt__row .prt__paper img{transition:transform .42s cubic-bezier(.22,.61,.36,1)}
 .prt__row .prt__sheet:hover .prt__paper,
