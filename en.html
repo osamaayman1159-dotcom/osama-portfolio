@@ -3040,6 +3040,16 @@ html body .chip:not(.is-on){background-color:rgba(7,9,17,.62)!important;backgrou
   .aiv__grid>.vcard--hero,.aiv__grid>.vcard--wide{width:min(74vw,340px)}
 }
 </style>
+<style id="hv-cta-mobile">
+@media (max-width:860px){
+ html body .hero.hv .hv__cta{background:#56192E!important;border-color:#56192E!important;color:#fff!important;
+  text-shadow:none!important;box-shadow:0 10px 24px -12px rgba(86,25,46,.75)!important}
+ html body .hero.hv .hv__cta:hover,html body .hero.hv .hv__cta:focus-visible{background:#6B2039!important;
+  border-color:#6B2039!important;color:#fff!important}
+ html body .hero.hv .hv__cta i{background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.34)!important;color:#fff!important}
+ html body .hero.hv .hv__cta svg{color:#fff!important}
+}
+</style>
 <script id="aiv-fb">/* HEVC fallback: if a video element cannot decode, switch it to its data-fb file */
 document.addEventListener('error',function(e){var t=e.target;if(!t)return;var v=t.tagName==='VIDEO'?t:(t.tagName==='SOURCE'?t.parentNode:null);if(!v||v.tagName!=='VIDEO')return;var fb=v.getAttribute('data-fb');if(!fb||v.dataset.fbDone)return;v.dataset.fbDone='1';var t0=v.currentTime||0,pl=!v.paused;v.querySelectorAll('source').forEach(function(s){s.remove()});v.setAttribute('src',fb);v.load();if(t0)try{v.currentTime=t0}catch(err){}if(pl||v.controls){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}},true);</script>
 <style id="strip-peek-css">
