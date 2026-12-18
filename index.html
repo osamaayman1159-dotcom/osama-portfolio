@@ -5,17 +5,41 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SRC8VDT24F"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(){window.dataLayer.push(arguments);}
   gtag('js', new Date());
+  /* strip the query string from the address bar before Google's tag runs:
+     campaign params kept, everything else dropped, so no stray value can leak into page_location */
+  (function () {
+    var keep = /^(utm_[a-z]+|gclid|fbclid|msclkid)$/i;
+    var q = location.search.replace(/^\?/, '');
+    var parts = q ? q.split('&').filter(function (p) { return keep.test(p.split('=')[0]); }) : [];
+    var clean = location.origin + location.pathname + (parts.length ? '?' + parts.join('&') : '') + location.hash;
+    if (clean !== location.href) { try { history.replaceState(history.state, '', clean); } catch (e) {} }
+  })();
   gtag('config', 'G-SRC8VDT24F');
 </script>
 <script>
-/* portfolio events: contact CTA clicks and project opens */
+/* portfolio events: no field values, no link URLs, no addresses, no query strings */
 (function () {
-  function send(name, params) { if (typeof gtag === 'function') gtag('event', name, params); }
+  function send(n, p) { if (typeof gtag === 'function') gtag('event', n, p || {}); }
+  function host(u) { try { return new URL(u, location.href).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    var a = t.closest('a[href]');
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      var external = /^https?:/i.test(href) && host(href) !== location.hostname.replace(/^www\./, '');
+      if (href.indexOf('mailto:') === 0) send('contact_link_click', { channel: 'email' });
+      else if (href.indexOf('tel:') === 0) send('contact_link_click', { channel: 'phone' });
+      else if (/wa\.me|whatsapp\.com/i.test(href)) send('contact_link_click', { channel: 'whatsapp' });
+      else if (external) send('outbound_click', { link_domain: host(href) });
+      /* keep the address out of Google's own click event: it copies the whole href into link_url */
+      if (external || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) {
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+      }
+    }
     var cta = t.closest('a[href="#contact"]');
     if (cta) send('contact_click', { placement: /nav__cta/.test(cta.className) ? 'nav' : 'hero' });
     var card = t.closest('.proj');
@@ -27,6 +51,13 @@
     if (!t || !t.closest) return;
     var card = t.closest('.proj');
     if (card) send('project_open', { project: card.getAttribute('data-open') || '', category: card.getAttribute('data-cat') || '' });
+  }, true);
+  /* form handoff: a signal only, and only when the same two fields the site requires are filled */
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.id !== 'cform' || !f.name || !f.details) return;
+    if (!f.name.value.trim() || !f.details.value.trim()) return;
+    send('contact_form_submit');
   }, true);
 })();
 </script>
@@ -474,6 +505,7 @@ html{scroll-behavior:smooth}
 .foot__ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 .foot__btm{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:40px}
 .foot__cp{margin:0;font-size:13px;color:var(--dim3)}
+.foot__note{margin:10px 0 0;font-size:11.5px;line-height:1.7;color:var(--dim3);opacity:.85}
 .foot__top{color:var(--dim);letter-spacing:.14em}
 .foot__top:hover{color:#F6F7FE}
 @media (max-width:760px){.foot .wrap{padding-top:22px} .foot__ic{width:40px;height:40px;border-radius:12px} .foot__ic svg{width:17px;height:17px} .foot__btm{margin-top:26px}}
@@ -1995,6 +2027,7 @@ html[dir="rtl"] .sw-caption .nm small{font-family:'IBM Plex Sans Arabic','Rubik'
     <p class="foot__cp">© 2026 أسامة أ. الحسيني</p>
     <a class="lab-mini foot__top" href="#top">فوق ↑</a>
   </div>
+<p class="foot__note">يستخدم هذا الموقع Google Analytics لمعرفة عدد الزوار فقط، ولا تُرسل أي بيانات شخصية.</p>
 </div></footer>
 </main>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
@@ -2094,7 +2127,8 @@ $('#cform').addEventListener('submit',e=>{
   e.preventDefault(); const f=e.target;
   const n=f.name.value.trim(), t=f.type.value, d=f.details.value.trim();
   if(!n||!d){ (n?f.details:f.name).focus(); return; }
-  location.href='https://wa.me/Osama_A.Elhosainy?text='+encodeURIComponent('مرحبًا أسامة، أنا '+n+'.\nنوع المشروع: '+t+'\nالتفاصيل: '+d);
+  var _wa='https://wa.me/Osama_A.Elhosainy?text='+encodeURIComponent('مرحبًا أسامة، أنا '+n+'.\nنوع المشروع: '+t+'\nالتفاصيل: '+d);
+  setTimeout(function(){ location.href=_wa; }, 150);   /* let the analytics event leave before the handoff */
 });
 
 /* audit: mobile menu + field errors */
