@@ -1,6 +1,35 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SRC8VDT24F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SRC8VDT24F');
+</script>
+<script>
+/* portfolio events: contact CTA clicks and project opens */
+(function () {
+  function send(name, params) { if (typeof gtag === 'function') gtag('event', name, params); }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var cta = t.closest('a[href="#contact"]');
+    if (cta) send('contact_click', { placement: /nav__cta/.test(cta.className) ? 'nav' : 'hero' });
+    var card = t.closest('.proj');
+    if (card) send('project_open', { project: card.getAttribute('data-open') || '', category: card.getAttribute('data-cat') || '' });
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var card = t.closest('.proj');
+    if (card) send('project_open', { project: card.getAttribute('data-open') || '', category: card.getAttribute('data-cat') || '' });
+  }, true);
+})();
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* remember-scroll: if a language switch just happened, restore before first paint */
