@@ -53,12 +53,17 @@
     if (card) send('project_open', { project: card.getAttribute('data-open') || '', category: card.getAttribute('data-cat') || '' });
   }, true);
   /* form handoff: a signal only, and only when the same two fields the site requires are filled */
-  document.addEventListener('submit', function (e) {
-    var f = e.target;
-    if (!f || f.id !== 'cform' || !f.name || !f.details) return;
-    if (!f.name.value.trim() || !f.details.value.trim()) return;
-    send('contact_form_submit');
-  }, true);
+  function bindForm() {
+    var f = document.getElementById('cform');
+    if (!f || f.getAttribute('data-ga-bound')) return;
+    f.setAttribute('data-ga-bound', '1');
+    f.addEventListener('submit', function () {
+      if (!f.name.value.trim() || !f.details.value.trim()) return;
+      send('contact_form_submit');
+    }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindForm);
+  else bindForm();
 })();
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2033,7 +2038,7 @@ $('#cform').addEventListener('submit',e=>{
   const n=f.name.value.trim(), t=f.type.value, d=f.details.value.trim();
   if(!n||!d){ (n?f.details:f.name).focus(); return; }
   var _wa="https://wa.me/Osama_A.Elhosainy?text="+encodeURIComponent("Hi Osama, I'm "+n+".\nProject type: "+t+"\nDetails: "+d);
-  setTimeout(function(){ location.href=_wa; }, 150);   /* let the analytics event leave before the handoff */
+  setTimeout(function(){ location.href=_wa; }, 400);   /* let the analytics event leave before the handoff */
 });
 
 /* audit: mobile menu + field errors */
