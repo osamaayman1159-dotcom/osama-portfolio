@@ -3574,7 +3574,7 @@ html body .proj .sw-visual::before{inset:8% 6% 3%;opacity:.26}
 html body .proj .dstack{position:relative;display:block;filter:drop-shadow(0 22px 30px rgba(0,0,0,.8));
   transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease}
 html body .proj .dstack .dcard{display:block;width:100%;height:auto;border-radius:0;box-shadow:none;background:none}
-html body .proj .dstack .dc-p{position:absolute;inset:0;will-change:transform}
+html body .proj .dstack .dc-p{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:720/919;object-fit:contain;will-change:transform}
 html body .proj .dstack .dc-p1{transform-origin:78% 42%}
 html body .proj .dstack .dc-p2{transform-origin:22% 58%}
 html body .proj .dstack .dc-p3{transform-origin:58% 66%}
@@ -3587,6 +3587,19 @@ html body .proj:hover .dc-p1,html body .proj:focus-visible .dc-p1{animation:dcLi
 html body .proj:hover .dc-p2,html body .proj:focus-visible .dc-p2{animation:dcLift2 860ms cubic-bezier(.16,.84,.3,1) 60ms forwards}
 html body .proj:hover .dc-p3,html body .proj:focus-visible .dc-p3{animation:dcLift3 880ms cubic-bezier(.16,.84,.3,1) 120ms forwards}
 html body .proj .sw-caption{margin-top:14px}
+/* keep a lifted sheet above the cards it travels over */
+html body .proj:hover,html body .proj:focus-visible{z-index:3}
+/* mobile: the work strip is a horizontal scroll container, so it clips at its own top edge.
+   give the sheets the room they travel into, without moving the cards in the page */
+@keyframes dcLift1m{0%{transform:translate(0,0) rotate(0deg) scale(1)}100%{transform:translate(5px,-28px) rotate(-1.9deg) scale(1.012)}}
+@keyframes dcLift2m{0%{transform:translate(0,0) rotate(0deg) scale(1)}100%{transform:translate(-26px,-14px) rotate(1.7deg) scale(1.016)}}
+@keyframes dcLift3m{0%{transform:translate(0,0) rotate(0deg) scale(1)}100%{transform:translate(7px,15px) rotate(-.7deg) scale(1.04)}}
+@media (max-width:860px){
+  html body #work .grid{margin-top:24px;padding-top:48px;padding-inline:40px;scroll-padding-inline:40px}
+  html body .proj:hover .dc-p1,html body .proj:focus-visible .dc-p1{animation-name:dcLift1m}
+  html body .proj:hover .dc-p2,html body .proj:focus-visible .dc-p2{animation-name:dcLift2m}
+  html body .proj:hover .dc-p3,html body .proj:focus-visible .dc-p3{animation-name:dcLift3m}
+}
 @media (prefers-reduced-motion:reduce){
   html body .proj .dstack{transition:none}
   html body .proj:hover .dc-p,html body .proj:focus-visible .dc-p{animation:none!important}
