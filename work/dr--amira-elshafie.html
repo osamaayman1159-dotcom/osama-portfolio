@@ -115,7 +115,7 @@
 
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="skip" href="../index.html#main" style="position:fixed;top:-80px">تخطَّ</a>
-<header class="nav" id="nav"><div class="nav__pill"><div class="nav__in">
+<header class="nav nav--light" id="nav"><div class="nav__pill"><div class="nav__in">
   <a class="nav__b" href="../index.html#top">أسامة أ. الحسيني</a>
   <nav class="nav__l" aria-label="التنقل"><a href="../index.html#about">من أنا</a><a href="../index.html#experience">تجربتي</a><a href="../index.html#work">شغلي</a><a href="../index.html#print">مطبوعات</a><a href="../index.html#video">فيديوجرافي</a><a href="../index.html#ai">فيديوهات AI</a><a href="../index.html#skills">خبراتي</a></nav>
   <button class="nav__burger" id="navBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
@@ -734,9 +734,7 @@ var i=0,iv=setInterval(function(){i++;
 (function(){
  var nav=document.getElementById('nav'),hero=document.getElementById('top');
  if(!nav||!hero||!('IntersectionObserver' in window))return;
- var io=new IntersectionObserver(function(es){nav.classList.toggle('nav--light',!es[0].isIntersecting)},
-   {rootMargin:'-80px 0px 0px 0px',threshold:0});
- io.observe(hero);
+ nav.classList.add('nav--light');
 })();
 </script>
 
