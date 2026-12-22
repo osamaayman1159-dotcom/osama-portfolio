@@ -1,0 +1,11 @@
+{
+  "name": "أسامة أ. الحسيني — بورتفوليو",
+  "short_name": "Osama A.",
+  "icons": [
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+  ],
+  "theme_color": "#56192E",
+  "background_color": "#05060E",
+  "display": "standalone"
+}
