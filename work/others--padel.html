@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SRC8VDT24F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* strip the query string from the address bar before Google's tag runs:
+     campaign params kept, everything else dropped, so no stray value can leak into page_location */
+  (function () {
+    var keep = /^(utm_[a-z]+|gclid|fbclid|msclkid)$/i;
+    var q = location.search.replace(/^\?/, '');
+    var parts = q ? q.split('&').filter(function (p) { return keep.test(p.split('=')[0]); }) : [];
+    var clean = location.origin + location.pathname + (parts.length ? '?' + parts.join('&') : '') + location.hash;
+    if (clean !== location.href) { try { history.replaceState(history.state, '', clean); } catch (e) {} }
+  })();
+  gtag('config', 'G-SRC8VDT24F');
+</script>
+<script>
+/* portfolio events: no field values, no link URLs, no addresses, no query strings */
+(function () {
+  function send(n, p) { if (typeof gtag === 'function') gtag('event', n, p || {}); }
+  function host(u) { try { return new URL(u, location.href).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href]');
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      var external = /^https?:/i.test(href) && host(href) !== location.hostname.replace(/^www\./, '');
+      if (href.indexOf('mailto:') === 0) send('contact_link_click', { channel: 'email' });
+      else if (href.indexOf('tel:') === 0) send('contact_link_click', { channel: 'phone' });
+      else if (/wa\.me|whatsapp\.com/i.test(href)) send('contact_link_click', { channel: 'whatsapp' });
+      else if (external) send('outbound_click', { link_domain: host(href) });
+      /* keep the address out of Google's own click event: it copies the whole href into link_url */
+      if (external || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) {
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+      }
+    }
+    var cta = t.closest('a[href="../index.html#contact"]');
+    if (cta) send('contact_click', { placement: /nav__cta/.test(cta.className) ? 'nav' : 'hero' });
+    var card = t.closest('.proj');
+    if (card) send('project_open', { project: card.getAttribute('data-open') || '', category: card.getAttribute('data-cat') || '' });
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var card = t.closest('.proj');
+    if (card) send('project_open', { project: card.getAttribute('data-open') || '', category: card.getAttribute('data-cat') || '' });
+  }, true);
+  /* form handoff: a signal only, and only when the same two fields the site requires are filled */
+  function bindForm() {
+    var f = document.getElementById('cform');
+    if (!f || f.getAttribute('data-ga-bound')) return;
+    f.setAttribute('data-ga-bound', '1');
+    f.addEventListener('submit', function () {
+      if (!f.name.value.trim() || !f.details.value.trim()) return;
+      send('contact_form_submit');
+    }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindForm);
+  else bindForm();
+})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* remember-scroll: if a language switch just happened, restore before first paint */
+(function(){try{
+  var raw=sessionStorage.getItem('osama-pos'); if(!raw) return;
+  var st=JSON.parse(raw); if(!st) return;
+  var here=(location.pathname.split('/').pop()||'index.html');
+  if(st.to!==here) return;
+  if(Date.now()-(st.t||0)>60000){ sessionStorage.removeItem('osama-pos'); return; }
+  document.documentElement.classList.add('restoring');
+  window.__posRestore=st;
+}catch(e){}})();
+</script>
+<title>Padel — أسامة أ. الحسيني</title>
+<meta name="description" content="Padel — منوّع من شغل أسامة أ. الحسيني، مصمم جرافيك ومصور فيديو في الإسكندرية.">
+<link rel="canonical" href="https://osamaayman1159-dotcom.github.io/osama-portfolio/work/others--padel.html">
+<link rel="alternate" hreflang="ar" href="https://osamaayman1159-dotcom.github.io/osama-portfolio/">
+<link rel="alternate" hreflang="en" href="https://osamaayman1159-dotcom.github.io/osama-portfolio/en.html">
+<link rel="alternate" hreflang="x-default" href="https://osamaayman1159-dotcom.github.io/osama-portfolio/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Padel — أسامة أ. الحسيني">
+<meta property="og:description" content="بورتفوليو أسامة أ. الحسيني في الإسكندرية — +210 مشروع منجز، +90 عميل، +20 تصنيف، ٥+ دول، 6 سنين خبرة.">
+<meta name="theme-color" content="#05060E">
+<meta property="og:url" content="https://osamaayman1159-dotcom.github.io/osama-portfolio/">
+<meta property="og:image" content="https://osamaayman1159-dotcom.github.io/osama-portfolio/assets/og-ar.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أسامة أ. الحسيني — مصمم جرافيك ومصور فيديو">
+<meta name="twitter:description" content="بورتفوليو أسامة أ. الحسيني في الإسكندرية — +210 مشروع منجز، +90 عميل، +20 تصنيف، ٥+ دول، 6 سنين خبرة.">
+<meta name="twitter:image" content="https://osamaayman1159-dotcom.github.io/osama-portfolio/assets/og-ar.jpg">
+<link rel="icon" type="image/png" href="../assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="../assets/favicon.png?v=2">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Osama A. Elhosainy","alternateName":"أسامة أ. الحسيني","jobTitle":"Graphic Designer & Videographer","address":{"@type":"PostalAddress","addressLocality":"Alexandria","addressCountry":"EG"},"url":"https://www.behance.net/osamaayman10"}</script>
+<link rel="stylesheet" href="../assets/site-ar.css"><script>/* motion: keep the reveal targets hidden from the first paint; the engine clears this */document.documentElement.classList.add('mv-on');setTimeout(function(){if(!window.__mv)document.documentElement.classList.remove('mv-on')},3000)</script>
+
+
+
+
+
+</head>
+<body>
+<svg id="lensdefs" width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="lnNavD" filterUnits="userSpaceOnUse" x="-64" y="-17" width="1408" height="92" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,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" x="0" y="0" width="1280" height="58" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="42" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnNavM" filterUnits="userSpaceOnUse" x="-17" y="-16" width="386" height="86" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK8AAAAbCAYAAAAKyd8WAAAD/0lEQVR42u1c7XHbMAx9j6S/MkBH6AJdq0N0wS7QETpAr0ltsT9I2SAN0pSTNlYOuMOBpAjKlh5gyRIe+fVbhJSy1+0zNuZpbc2vYRmrsQhQtLUxyvGpHOOU29lyulY321PW3PZHwJ+ShiMQst0cge0R2J2AXbaHE7CfgKcJOETgCUkPBJ4csHfAwQM7D+xCstsAbAIQAhB8st5nDYDzgHPZeoAu9akpAWRLB4B5TPTlGJiPIUstxiB8UI5Je96uzem02Zoz0A9wwJedAtLap7P9DLoe6CEAhzbQeWtbb6wGuQgEDeis29Nl7AzqeAH3rH7KgM7tMAGbWWOyIX+kI4BnAJMDngn8csDGAcEBflafrBNKBziWwJxBSQFCdgBZAE6CEkq/M1Y0O2CjBjhtjda8+nN0tn95BsI86/O2u8+bwB2e3wL7knXjQHDV++hkfirgp9hWg50xgzpbqT4CDskCwAnACxOIX5gAKZXC1mCkzGoVsDiQ+djJYLxxsjkIBC48+VwIMG3K5z9pQ4giYj+55Qvds/Mhn/iG+xgJsNgOlAIXShBQac8++QoGzACegUblZ5PsZ7FbQFkCDC48If/13Hfk03QJ7gBXeux5/47f1I/vd4Be40MlJuIr13gkn/f028sD6fJlg8y+A5cjH/4g/Su/OOgT79hXvOMzxju/27/y6303eRM5X0a5OvOamDy8yMzbu4M0MXkYieW/J5fMa6A1WUvWzZnXGWhN1gpiy7wmK8+8tOtdk5UAVwA4/c9rwDVZIYCDgdZkrQC+gDfaMTFZG3gd1NcWTUwe+oaNdsNmsuIbNvurzGSdmdceUpisGcSWeU1Wm3ntxRyT1QLYXok0WSd458wri/cQxcu/inz0l56X+tR+b/Eiv1VSNPwyRmPxeFis+psPclD5hvvgwNxWFUlVv6XVnFFpV9XkRV1b3YbWVqKJN6KMCyJ40XmJDxZQc+aVWfenv3OhpR92pE6ut+5IyXWngrZZeauUjWsVvawqf6V65uphAh6XSuKzrVRWImuVymdQV2X+zQpoOdYCchysyB4IBA4Gyz0B1sRIzr7nx8M/tq/IhBoYG/X7XSCys8YIz4BCmEGFSKPFe3DFjyC4EySnguRa8JmDYTMrk90igdcjtSWnwyZzPfiKA0JyQ0jOiCs+iQbvRE3GwhZxCzDGg1G1e9tavxbqGreAGwdoEebLhu+HDug6fQ4womhP74bYV1qEGQ1ml4J0Q2GLqdlkaj0TffiSpcYLBhvJarMJie1Gst8cfGLFecqg3yKRj+xiYtHZT4lVR7LsbDP7jmTjmRl6/LFk73Gnkt3nSitWoJo1CB2gt5iIoAWCYnmDJakZEJ1guNX/C5zyR+BU9yI1AAAAAElFTkSuQmCC" x="0" y="0" width="351" height="54" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="30" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnCardD" filterUnits="userSpaceOnUse" x="-13" y="-54" width="288" height="289" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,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" x="0" y="0" width="262" height="181" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="48" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnCardM" filterUnits="userSpaceOnUse" x="-7" y="-30" width="173" height="164" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE8AAAAzCAYAAADW1FU8AAADhElEQVR42u1bO47cMAx9pDTAAtkqmzQBUuwB9gI5XS65fap0SRcgQHbNFBItSiOOPxukogCBlGmP7Tf82TOPPnz5KhCABKCll6y6rqvOVZ/NtABJjL4A2ci8AFmavKi0E86kNjMBFy4yW8lAMjIxwAwkavp0EkBVp6qTbte1kSAgLww8fQKACpwAEIDGtTN5olu5Am3WSSWMbtYJAJdLwgLgpVwCXgn4gwIEUwUETWc7uek0kaM+Ttg1+jUAPH0HsjAgDDw+1J0qaBh0QgPVk+SsPcm6NjqjSQVP5avayByn+oaEs3YlGlBWJwCPP4oHFvDqlbx/Z4AyQwG52ubYO5s4+09shPn5l7ptme1LNz6f5tdkAZqdb7TbfR5+tfDNktC+RgLuMtxBOG67uV22jxl3kR03evaatmx3Lw0nSiZs/+VJbtk6O+0/Vk7YZOcXste2btNistSwla07jrGmAqoFqYQtYyMJxFhdslYzSgDbghGg7cg3pu9jSSXnSXjdrkRNmvPU88LrTnif9bwA8BhwxfNMwZCAZztyu4KRolU506q0nBdheyhswebxTKLPO9TnrTmve/8T3rftdah4jQUjxk4QredFwTheMIrn5SgYpwpGtjkvgDsUtmvOkwDvEHhabXPneRG6xzwvwvY8eBk5vO7Yw21zthK2MU41ywU8MTPGPvAIYESfd6rPQ/R5by0YCeWn+CUAPOR5CWBKpekL4PYDKAxI9HlvbJIpCsapsBUtGPZ/ZzFuj/X1nea8CNvjYSvxGv7ck8XaqkyrbQC4r9pS/PR4rmCw9nlRMA4XDBkLRuC3AdxYMLqcF+jtCts+5wVwpwBcPY+i0m6DVkO38zyK1/DHvK56Xqb4Q/f5J4yVqBaAHWpVFgayEjLc0uw45F6bRy4hx+gRUuhG//C/GEDrKdmGrcl5vy8O74r8k4z2zraDG+Zxzgg+L83jr81sV58tG1lKfO7ZmveSel7d8PO+v6mrG9xgCnoMQ0/O2Isj6xHDNo8tucWw9JiZrsSc/bmGrg3bbx8Hrikc7ukwZ/xVK0fuq+XGJlxzZ1UCjXeb0HNxR46u5fDOOL4zLvCoj7PjGKNfa7uSmYHnz3M2MxvGs/KtlP3sMaZTZVWzYVpb9nUe2NnK1rYs7kv1KgUvozK9DRvcssQ79vjALk/KQJemT2dltbNluy8G4IEFvwjwF1a/HUajjZvyAAAAAElFTkSuQmCC" x="0" y="0" width="158" height="103" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="30" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnWideD" filterUnits="userSpaceOnUse" x="-58" y="-30" width="1284" height="160" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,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" x="0" y="0" width="1168" height="100" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnWideM" filterUnits="userSpaceOnUse" x="-17" y="-27" width="386" height="148" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK8AAAAuCAYAAABefkkIAAAED0lEQVR42u1dW27bMBCcpSQD7Uf7kUPkCrlNr9Lr9Qg9RH/6UxSJxX6IkperJUW1SWEGMwCzfIlh5OF6KdoZGb98jQCA5SeyvKqTWGiLgDj1Xv+szpQlmmt1Xczrtvxs6udb+5ZXNszJqrJNwwyE62LXNCo7Xhc7xWRTforAZQYmAJeYbEoTgIskG4BJUgrAmMpjAMZhsUO42TWFIVknSQCCJJvKIo5Veajyllf1MHmRlQiqHXnfrAxTh7xesO+36+/1UfkxCvD0aU9c3XdHZEt2GCI77RILY0Xn+sLCkFq9qhNnEei6o7SRW5VtGhw7QNk01WuyM4BnAX4DGGQhm7U2iShSKoLV0vriW9JtZThkLBBNaoQrkczW67FdYqmxnbGyoqp/+gmMSCvv8QPKiMVxi/2loU9xvNYFdLCopLJQvLzE/DoxbaJtJR/U/OY0hRnAy9pX1HVeXpPQvLjieCepEEoaSHKWOC1tu34NxKnNQ+Px13KTR+3yH6Y2Yp4icm2Cr9xf4j+OWVl0cvD7Cs5mu13Xwlgi7fOrkaD1Poncx2t1lrArHp5vYcoYTUwxHt0cefs/6L1dFwtlKURfvKc+xpiHNwEBiPJ3N5Eg/je2sCoAQYcNBNEPg4EQQ/6ogyB6IK5snpcgOiQxwwai37ABDBuIDom737CRwMS9E9fdsBFERyTON2wkMNGZ990OKQiiG/7ykILofdM27p42kMjEvSKi8rSBIDryvDxhI7olcB42kMjEvXtcMGwg3kXYwEMKokfy2q8BEUQ3oQNWz0sQvWHzvCv4XSCio00bY16i25iXTxuIPsm7+zA6SUx0QNrc8xJEh0Rm2EB064Hz4+FIIhOdhA7csBHdb9iE5CU6Qtxt2Ehgohevu27YhIcURIcEjvy/DUSvXpf/MYfodrPGpw1E1wTmCRvRLYFvGzaSmOjI60aGDUTfYUNQkkkEceeIuB1SjFad8EUaWL/Pnlo0b9W/9aRQKg2npKwkV/Yp9a+2xfb5FcUbT9wniffxWrnXxPYLopgvYP6YXomwLZ5cKuOV2rx52Lpa+SAvRqnRE/Q7FABcnIJ+d8uEBZuECI1wodaHs4KHtfxOVy76ZKkRSCrEkkbSSSMxm4lsP1X2/eNJ4hzJcErFKx4pNp6UFi1Jk2Yau0batJasZKonrepJsA5QNqWg8lri1ZOAtcmTkj1KG+mNvnNJ4rZVIndXRqMkr10kR7K/rQtoDRu+fS68z3kkaxRBdsWSzQnJkRhzScBZlCKMFYG2AtHaeiLTNmmR6sGIWGtx61XselJC2JdwE8mGIm0mpq2Etqc5F+FeRbm1WPdgxLw9sW8rBu6JhltBcS02vhMkLwiWAyiKnO/KhQVRWhhuf69PykcAfwB7FD41e/la9gAAAABJRU5ErkJggg==" x="0" y="0" width="351" height="93" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="24" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnMidD" filterUnits="userSpaceOnUse" x="-14" y="-42" width="321" height="224" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJIAAABGCAYAAAAn1M23AAAFgklEQVR42u2dwY7kNBCG/3LCHmAEQkh73tu+Co/Fc3LizAUJIS4sqT3EzpQrZSdOMmiE/l+KXC47nZ746yo76Z7Iy8+/KABAAVmtyhZd61BAbFvQx5bejuqyuHr2JVNPiyudLxnfZHyT8U0KTNZ226zAhLWckX3IPrOV+iTZJ9knqy/c0qudsp2snXI922J84nxSfAKIqW+b80HadfgSgR9rGfXx9qwJ+PyjASLDUtVdmwR9mhBa0JxdgYUANASgubYKOl/CgGZ8U/HZ9gxKylClvEn+UxdzahYA/wrwpfQrIGR7ynYZdNu+gWDKykYASKMNzmcHX5y9DXwEgykrgKzf9bH1z38AcyHu0/dVnw2Ups/Yu7rW+3Ttns/Ch4bPgbX5bGnsFLQla5v+yfxJG0iy2gkrSJLh2Y4jzhe02cGrQIADAA2fH+yOr2d7UHZ1ceMf+D79uVZmlfXkQICP39aw7F4EDVjQgcq/Vuv1NTieO4Y04I76SKtuYTQ+29/71cEkABYJ9kUAgRsgCQZMGoPW6lOZ0hgn6YyPdMan1+YcH/9+/RDMmupeLx868Jw5wCBcZ18nioq9/eQE+CN1DexT+8vF9yuD52UQmqvjWPq+/GOATSa12Vea07UDXN3nPfXv9VXXTzvt/5fzEe3zzeJCsE1t6uKz/Edv6r2erCPpQH8dPMad/mf20Qt/u0Zp2C4WkLBP6BR19lOXVyjJTrYpahSmMCIpTw01Og2wESmacFPUIUnmqndCYmqj7qW2KiIxrVGX0ttujsT0Rl1Ia/s5EkXdSG+cI1GPzJHm5qqNYFGRtLNqO7z7SFEtNsocqYCkhIcaZcpPtnlRkrq6apNuaqOoEaiSv45EUVci0+46EmGiRifdVWpjeqNupLUttfF+G3UpINmbtmBqo26mNgiQ1E+2CRM1CJFw1UY9tmqrrmwTJmoAIntle95m3lHooqhIdlWWACxMbdRDqW3efUOSokYn3Cm610aYqLMQwc+RGI2om0DN20SbIFE3otIrSLw/Ql1RshFJG0s7ijoz2ZYyRyJE1J3lv3DVRj20aku8jkTdjUb8qi31DEzVvbaF6Y26uGqzcyRhVKIGo5EytVFPp7Yk/IYkdXXVVr7rz+9sU0/BlJDcA1Eo6oTUzpMSf9dG3Y1K5XdtwtRG3UxtKly1UU+t2pjWqCfSW7JPH2RkooYikXkgUn1lm6JGVm6HqY1QUUeTbJfaZuF/taUeSG/VBUmKGoVJ7WSbEFF3YeKzSKhbaQ0+IpEfanjVBs6RqDebIxEm6u6qbXv8Nk8PNZLWgMYtEoq6kNp2EYkwUUOpzUSkWcyDSWzu05NsaecYZ/c5w6++cf+yjwyex6f7vsf+u31yRU1ECv8/0pf0/Js6uiksZ48j5/aTwHF0S1EOALxU14vvVwfPS6td3w4uy84s7qbtXx9OHqBz7akFjfRAkJh8abyuHPSRVt3s44Lw1l8aEbyyteHPEPjZgmhc98BJAwIPpRwBp53x0c746Bjo5Vcks51s//5d/MkPfdKBRxoDHdk9XxlwCSAQM/CRz5bGTkFbkuoi7dZeAnOyber6AUhqjqPOF7RtUNk+zlfB6H0awNfw9ewIKtGDqOh8u9T22w9unuQjgOwHG27wtvaozQ621M+ykKhuBzzaymDbh8/5MkOSnG8qPtsOYMr1Ca8QTQamsk0ZlNIvad6KX1+hS1q3F58tK9uAtdtcGzyIFjRnwwGMyBcBGUHn20pq+/WnGoAdDMHgR33EPVXQg7EDJQWAJAdHcqXzJeObjG8yvkmAydpumzM8swAzgCWXPhpNWP2TruWcYZozPOG2vNop28naiwFtyVAtBralLjfolgC0JQCtUYcvEfgLNNqBUNfqV+qUkxjeZC5/AAAAAElFTkSuQmCC" x="0" y="0" width="292" height="140" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="36" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnMidM" filterUnits="userSpaceOnUse" x="-16" y="-40" width="361" height="216" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKQAAABDCAYAAAAS9K57AAAE+klEQVR42u1dS5LjNgx9gLiY3iSLTE6QHGBukivlijlAbpBsspqqVAtZmJJBCJSldsfi4r0qNvEhZVl6BAnaLcvbb78bAOD2F2J3GQbIni/Krr1vu/pcvSdv9Ln1yQyo03Vu7erlpJ6SejJg8nItZQYmAGXRDSiLjiqHMgEoUnUBJqk1gKI3vSnOprqtNall0ass1SdSZWdfi9MhrQ8P5LVGsAUdaOVNP/R9AFBMgG8/tcRbIF63+3E2hO34ZY/YHb8Esvvakz7Ka4l6sDdErnZ1dnV6KqOVp3otDcB7fTszgHcB/l3aiqsTeSGQ1humEohV7SJJwVZHJnuyICEUAqHQJ1IkkXTk1Ob7oz3+t7+BcrsiwC8/BAJGWHPMxz5rzum4LdFTX5AlGURifb8k/sbm5OiLxZ/eeyVk00a2OhIfpLUhtPV+7PiRyClxdvQztox0R33Le/j1n9voLeau6te3nFQPjpefQIe4h9ohJ+mRvnKkbTKAJMrWsXdkC6f6sJ/02/RuonRu5uF7ICev+4OL/WFOhI4/f79H8hKdX6YnSffJfR72s9efmxw4FXPt7JXXU158/Z/s8+W97VRMAZNjo/Ey0mE/3I96jnain33g9c72sQ++N3tycB6JmEvSpZAn7hBBfBYqDzVdnRPEBWSEAGpKMhJjkHKdsu3ZxRVBPBMd3a6CGqdsYpApWwTQZWPceFmIK4OkAFAmNcRgSU1JkxqSk3gFrJfUCIlIXJzUrPuQGqZskpJ4MRlX/umSZRPECPyMn9Qw0yYuy7A3UzZBXM1M5cY4MQoZ/cY4s2xiiCybG+PESBGSa0hi4DUkQVxMSEk3xgniqilb47d9SEriisjop2x+ZEiMkmlD3IMCNk6CeAUsJDXc9iGGWUNy24cYipSMkMTYEZKkJC5MaKDLs30YIYkRSIklyyaIQaZtJjXEUElN2TxxkyCY1BBMasBtH2L0CEkQF68hGSGJoSLkbdtnTuZ0grgsQpKIxCCJzbqGFJKSuIiM1kRI/gsDMcoaUgEVkpEYJVJy24cYM6lhlCRGmLKXCCnMtImLM2zbrCFJRuLiCMk1JDH2GpK8JF4Ni2tIIQuJUcjJh94TIyQ07bN9hFk2MUiWLUAR/nASMQgxjRvjxDBRMn5jnHwkLs+0uTFOjBQhbfnhJOHakbg6qamyCj+pIZjUEEQvqSEZiYFIWUTvv1W8yXweT/15xnSyz1P95Fz73msdGZN2cqktJ+/HB5dfhy+kPMGV/7VPTWhs82wfAN+n/KifcnHl3EnvJVu9vnKkrex/FuD/4S17/Lp17LJ3vCjb/qPdJSFX9p7FzpNVzt4/++QBZ/1GxUfHv972jyhnfMkNPWRL9NQXZEkIKdL3S+JvbE6OvlgANF8J2BTb6kh8C0nFkdW39X7s+JHIkeTSI6nlg2fP1htAR3x+hJv/FYY/f0wimHRIJ7ltQ5zYLtgz/1onbcV9TS7Ka4l6sKuzabWrs6vTUxmtPIUIOS1+c23N1Yksdtel+sTudvFEjQVbHZlsgcDmSGuBrKHu+btE3/GnUd3uo7qIAH98DWTZI5L3RTkSKvTz9Z680TWQSwOxtLWrl5N6SupJgMnLtRS9kawsugBl0UOSOOHmmwAUq+0MmKzWAMp805vibDpva01qmR2J50reORB5DmR1OgKx8UCGBYJGQlsgbGybEDv6DMB/l5ZiLJrNJqAAAAAASUVORK5CYII=" x="0" y="0" width="329" height="135" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnFldD" filterUnits="userSpaceOnUse" x="-11" y="-33" width="261" height="176" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHcAAAA3CAYAAAA2YdXmAAAEV0lEQVR42u1dQXLVMAx9stNNuwFm6AG67U04FadkyQFYMMMGZoB+sYgdy4qc5Bdm2ghpxmNZdvKTPltR/H/16O7DRwYDxABQ6lJoo9b60r70tqV9AZJop0uzaT1dgFzaWbTzBcjFNpX2xLM+cV9uRH0DYMJcdzoBE7W6K2muc5r1nIBc2jkBqdbU2qm0ydCp6qUmWVNrg3obDN2qFx3NNnECHt8VYFCk6gpw0n3SJsaudDUJCKqtSqoTgNe1LNnQMwMZRYdol1u7AHiqOgG/AfykMpYKWKXWei1k1RooXbABGtY6yjFQ+lJXsOQ4NP3xKzDVgx/eKIAluFab2zDa0bds3UQQE4WMPj05Eox2AZbQ+pO4By7gMoAnEseQOEaAodtSh+qD0WfVezatLwBqEDulAfvwTaxcLgPubzEWDTzUSdmwjSaJMRH0ecgYR8a1EJRHkTalC4cDLvYnY/wCkrLJayAy7pWMe6TB34UGf6vBeWBciyX3P5qLnzi1u2MAdzcbIBmA747BsTF0tI+3j9mz8UA/dD56xvU+o380CfbOc/dLuPEk3DKL0ZkOfjj9PagvNY6NsXxw3GjsS95z5vVzOnECOF3xSSGvW2oUngq4qwdTyKnBrQAniIAqAHYAbA3iYuU6X7krcAPkU6/atVtOfbQccuJgCmUbU7/nXh2jh7we4cHKjWeuv2fuElBFtOwvWm4rNzYxfAFcMA237N0tg1QJOS+oq4AqbW+Eh5zssSvdMstvhkLODSyNth/DJbtxzX20HOJH6g4VYofKh7ARLSPcss+IOQHT8rvP2KU6P7AsNjEgV26IL6C7Z26sWifvQm0VTxEp+wV4BpdVxBXiDNwA2Fe0TBFQuQ6oUrwKOQymEoAcmxh+3XJsPzoGOL44cCr1+1wKt+zSLXNdud2/6YecVuo/FrB2ywGsI4CHbjlQdrGBwfHT1v8lWg5w/YAr3TLF7pQfYDEHVOGWnbvliWKHyiW47T03HU89FPK6gWWU7ESrV6EA+PTP227lUjxznbvlWLXuomXEynW+cmsquQDXUVBVMhRNOlkzMOchPvRWRMe9+b/K2so712Yl6XxOdlfTxtdf73P6uzF8xXlkglZS77kE4PvN+EzX5ACmA5PAzEVsjCUjgfQqnzKN8y1jYB+OZ9vWBaVsA3Eop/TeRLkyt3V3SuGWJ7n9+OV2BxSywdzL9r1l0xnHsZONfCuL+SjrufXFl86irrOrj7Kxb2Vxh9Fn1Xu21aTgQbZ6a5Jw235c3PLnt8bKGOTcN3PvD3L163z+Vr5/XSpfgMUnkAb8A5KfIBeAK29BxlzqZde2xYcw4k6QxeRfuGzzNmheh44IBGt9yCUBdJwSKz6Kqle3/On9mjwBO4wYFmgYMG5YzBwpNZvWLeaPrBhCKmOIZBKRRTKPSFDLrz5ndhLFZNKVwngimVAqM0oeMKgkwcCidYuhxWJyMRlfdphiOjaZMjmYgT++uGJweNw7KgAAAABJRU5ErkJggg==" x="0" y="0" width="238" height="110" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="32" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnFldM" filterUnits="userSpaceOnUse" x="-17" y="-33" width="386" height="176" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK8AAAA3CAYAAAB6pxpbAAAEuklEQVR42u2dQa7jNhBEq1oyJoMESDZzhDnAHGdukxvOAXKErLIIEASJOwtRUpNq0faPf2AGVQDRzSYpS/YjTUqCxMvXnx0A4ABR5LWl3x/nib9t3+syehM7sa2/5a91bMtfAQt5u+6x1rcrMJX8FPLTFZhKbC752Rd/9jpdgr0AmLHYyicwc7dVssVOtviTAVPJTwbYarnnreSZ+Fz9Yhkt9zxYx5D4md18NDHsflXW+FUMD8SDP4PAlx9DwQpcA/IBbDQAt3WbeNu+BZ8nZcxiyDsAmzKGTkPvJ+vYLE0OGHZ/Wn0Uv+zuFcBf5dD+RoEPC5jGpd7mJ4kd201IQEQDIeqyFpwDeAh1O6CxAiZvU7VD0r7dRrOdL78Bs5fe9/n7BrIz3arj+eeelnmy/70Oku1D0zkOfi/mYaAIoK+fy8wmMUNdFuEFAOcCb1WXjc1iARCGHzD6B/g6sQwuJj8YO+AgA/EMuBtlvX04q/P59+VfY45D/KcPd8D7CMjoHMgN+O+q2/lHSNt3OhZvfDaTMibt2zIPADOBIN0WO8fBzv5nEHa+ND76e/Ff/rZvALat/+nPfZSY28bfGR4W8Ta9ejs+qW67NOCL7PNo7T5e6w1s04abQ/oAX8go+/oIxP7GjoIntuu1/a/bbQvDddrgfCI9kvQe8mZaRcDAuNLQdyS9sBpWbZs2aNSVXh3cuGi1deSVpAFhNtyxYJOkl5s6WJzzStJgAJuvZxsEsDQIuOsl733aoMWaNMqirZ02uL4aaRR+qQWb9L9YsEnSgBCb6+qaNODIe1ywSdIoAJvubZBGnO9u9/NmI68gll5N3ht5Ba706qNuMwIbTFfYpLEgpk6VSaNDrIsU0piLtsOcVwBLI8x7q7MNAlcaEOBZ0EqjAjxXT8eQpKHgNRyfiiFJr75goxZs0sALNp0qk8YceXWRQhoZYoM1D/2VpBeH1nVjjjTkfDdMHXRLpDQmyLoZXRpysXY42yBJo4281KgrDTj6OnWqTBoYYl2kkMac98YFm9iVRpDjbMEmgqVXH3XbBZuusEkjAezVgk3gSgPOe7VgkwZfsEnSgBAb9SoraaTF2jrv1b0N0pBThvjibOquMmkgrY8nm3nHgm2YlyrjuS+OfuTF1u/1Jne99T0ffd2S5zb8YY9t6OlfLh87QHYq8yTAs+10PptJGZP2p2Wr9U7Z6nvnOLyz/0kvZKfH8dHfy9+ho/nbIZ7jqPvrh/vg4h1HwHvL2IeoBSfdB9YQH/xejOGPZ/W5fy4zm8TiH9jyyPnqrA7oTT7GQtkh5jvQEf6qI3gNQi+WQZNB1HagtNP47c5zq+wRkLc67bThlx9ycA7A9cDiCYA8tifP28QyZrGsjDtI8UVzEcheso7N0lQAXf1p9bEkFGslrXHz4vviW/STxI7tphW4khA7g9ed4gB6U1bB7EcY6cmI7ifge7+DdGEP29mmDd9+ygE7A60X54kfocvAA2sIW9v6W94aEG23FvJme6z1zYCp5KeQn6yAacBc8jMXf2adLsFeAMwB3hlL7OLA7Lut0nWx03Xxp+sC9VR8W63veSt5Jj5Xv1hG63seDfRI/MxmHaDqBGcdwPvg34wH/x+Fa2f0VISbhAAAAABJRU5ErkJggg==" x="0" y="0" width="351" height="110" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnPillD" filterUnits="userSpaceOnUse" x="-30" y="-16" width="673" height="89" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATIAAAAcCAYAAADiFzM3AAAEuElEQVR42u2dfbajKBDF7wVMfLOA3kIvoLc2C+gNzgJmC7OCPjNR5g8xAgEVxWebV/ccThWohBD8pTQfRfz508JXWFuWrbifXb+da4+1G9sW6rSZbSnfJo7L2GC757+0WzcH1tse+ey9ej9Y9l7dK8q33WBVNxTtlwdgOqB5AI2ztw64P4B7B7Qd0PbAx1gA/IHBfqihtApoNXDXwN0ANw00BmicNRrQBtB6KmosCuBo1WTHAgWQrs6pDtcGTvUXH5M/LjB6/ks7om1IbE/tM+MzXtil9ZK2RDvXHLN2+9p9SvbL7G9A4IeZh0fpY6wBFnccWzwXhbAt7icH2BXA5Bww/fFkAMkFGL74/j42tE/IOV95bT7oVA9oz5qoND3QWOBmATUwE/+6J/Ig8EsBJiraQWm0AagchFQEI/qQ8i0iSCHhR4DhDHC4AJ9VAIqBtQEyL807IcGaYPEPqwyMpT5/PIAnwr7ryg9cGVIHzE8eJjvHz1pQtuuP5UIUmYIhZ6DIKOqjXxDW1Qg7By7tfI3B9hgAZgH8R0Bz2E852DxhNRaEdR80nIEP5yCUiWZYsshY5+Rn5QXNg04MHnSi1xzu986LyMaev6lPnoiz+7fnjJ2Vx8wdx3PN9pkokh68A99rswA6DkALrtQY+nPRzRJwuGNSWPlFOm3t8M3P10jfvAVl4nC65fs94aPfETeNfWMUSP7e886Zp2s/6bFOnQteeOwX6r+1YTQeRGS1BvoVJvLIa/6vMD+2Qv/2wPHbg+fnyP7twa/v2f2/3C4goA5f9SKRSHTwO6tKRWQikUh0FYjBfXj0OdcjIpFIVBtiTmFEJjATiURXgpjcIxOJRO8CNSP3yEQi0dUjMyWXlSKR6OqXl0YAJhKJrh+RiUQi0cU1RWRWJkMkEl01IpN7ZCKR6MIQk2/2i0Si68NMvkcmEoneAWbyzX6RSHTpy0r5raVIJLo+zCD3yEQi0dVhJvfIRCLRO8As+VvLon9oTOjd/6FyT9/P/nlw/wf1vdT/Udm/juqjet/2wmO/Yv/J/+y3wC9+oQnlBRcaK7zwc8emts+kPht9xn7cZl9SRj7bRh8Jf4TDqiQpG2nOyu8Gp60d++bna67DOCL7R508YJ4z0dUSerBwnEsgZSGQZnIrZlOlZdKppdKw5dK1jenclPv0SDtfY0r9pr30cNqljVNROrlcurk4LV0At1w9BcANgFzcf080VunXNLQngcf+BkB7RmROf+tPfIfhMbBjpeud4n5KEq+WJHZlHkI5GAV9rkhY61tGWbmV1+YnzFVRQt042W6jgIbAzY3PuHKzQ+LeJpHUV0eJf4PM51HC4GRCYYtVCYmDE38h0fELvOxMRGhXnOQliZxn2otBaDecFnsgZQ8A6kKfBgT+anbgsuZNkYIU7dwAmaI2FgBoyU/lbMxYRt+PSQEJUbQUQIohjJ51FcHKgYl+Ru/RagcsPRTtFwMYDTQGaJy9aeBugLsGWg20CvhQw2PoweAG4KMfStsDbQfcO+D+AG4d0DyAxlnTAfoB6G4qaiw9wC4CnVfQR5CLsqcHgIt9TH4KgFiAoW+ZyQyPBSguArEQmKWwZAnM7HaI7gZntP//kghhys4xss4AAAAASUVORK5CYII=" x="0" y="0" width="612" height="56" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="32" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnPillM" filterUnits="userSpaceOnUse" x="-17" y="-16" width="386" height="89" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK8AAAAcCAYAAAAXzO+uAAADs0lEQVR42u1cW3LjIBDsAaTY+c0hcoacaS+R2+0Z9hD7vdlaybMfgIzQ8FDZeSg1XTXF28KiQSB7mujHKyMHl9NUKVviQh7V6qV10rxC/pJuxOmS5F+ueZKZGM4+bmbAziGcABfSbgKGGRgmYJyAcQYeJuA0A6eLt/MFeGTgDG+PBJwNcIpmgQcHjBYYHTA4YLCAc4C1gLOAdYCxPm0sYIwPyfg4lYwAxJCSvJhuxZGkcS0X86UQQp1CvVU8bSeUbdIAHAzwcmqQN29fKF/Ihfbn1SYBlSZF2q6SRznRM9JTNilyose0iWTnQOjEbGKOAXfxNrA3F645EfAHPnwjwJlgBFhzNZMZBeKZhIASIeOAk0DCTRxCupG3kBadpCvVKRBw04dGecTLG+DizHoeuto0yVvrn/QZ1Fmvpy/UO1lYniQroudhiBNnFvIMAwbrEABmAEzABOAvhbJAMsKVlJTlLYSh9cBTiVTURyZqDBbtGEzaOei0s7BU//mfL3Rs/M0FgCe7g3x7OsY3Ev2GNnv6VV0YuP4kKj1Fw4KOOS+rrDREO74PfdC92tuG7nud2O5pvj6VXH633Xt8QXqHCXGPdvQx15OOAu/+3Q7YrtVmyFYHA3NDDxWKz0A4lJrVaVKhOAp5KbxtyF+HKBRfEpxwVVdexZFXXqPEVRyVwOttgxJZ8dVXXD2wKb7HtkFflSmOSF6T/DysUBxq64C48ioUR8Pq52Gg/m8xheKLHdp0z6s47J5X3zYojkne1cqrJFYchLTrlVehOCCRddugOOwKvP55mJXIioNsHfTApvgeBzaF4kjklXzYphs+b2/hpztg7vBho5p3K1VlDOSyivc07fHO5g+6V3vb8H2vI91Mt2gAAPhtOy90D89Q6qxP/X2puWKLOgV5e8rImIYNV3WTuLWvQshu8S1Xesn9fkNslt39RfJLk4Ub48edQ8N3mBzcX58J4PSPOb/GHStlQzyixz2bqEHCggAGdSi0UEHhpSbUQSaJC4IfuShIKhjiEjGRgYIFAlv28UWMJIiTOF4Ll+SiJpLwyULqS11ARVIaKgqzNPI2k0QgWm2yQHja1MjbvZLHtw0/Hxtkoz7S1Z6Z1HyObiWHSvm98kUpIZGo0EgWJZRSaaUotWRdkGAKkkyD9RJNY5BsenBewinKOZ3DtQZ4KYEzewmoKAd1ChJR4+wlo4YgIeWmICkVJKZSyakoQZVKU4mWSFvlRO+SygI2SkPFfCmErGpUkwITJwG3V+b/S2whpA6eDkQAAAAASUVORK5CYII=" x="0" y="0" width="351" height="56" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="24" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnSmD" filterUnits="userSpaceOnUse" x="-5" y="-11" width="121" height="60" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADcAAAATCAYAAAA05pVmAAACRUlEQVR42t2YQa7TMBCGvxmPG7UKRaw4wjsFXIPrcDhOwSWQukDqaxOz8DiZpikPCVg0kUZjp27if8at57PsvnwtMgIFop9smL1Gu0IaIF3ArpAv1bpX6C6wv8DhFfor9AMcBzjilqBP0BscdrDP0GXodpBzNTNIGVICNdA0myQQDd4NufVWDD59AAApwZdb34yxeo1+rILTWAXbCDZAHiCP0I3Q+bPOAieBs8JJISewBKZVSFIXoKAKIrPHfTOWntl//uHiSoKXA/h9aCJDv7VbAG6CQAhAaGs0/861xoezgLpNE+a2HScdJy5hctPHof/yE8RcHJ7KYwqDWXz5QX9579H4FpQBGOXtZ7/1nkf994Nn2MBKhuLikL9/wcMx4WbxblmMif3y4Nn8ZsyUbQXJoFPmtnR55rRkIP1BmJ7lkqpHMhhxWfLkIkvYDjIYFjInG8gargfP3KauliRt4gZPadmQuNSWZduAeHKBQRjmmZPRy4ayjd9d8T8UlY1uBSWDykY38WJgkmdMQP5NCbRWVt0UwOX/1JZxWZYMJqFwPtl9hd0asqjMp/ZKNd/aGs1Xf/LXRWJYIwohYNdaUFbI5T5zVqHv+7sFEy1YaWKoBWOpg6I6iyVnM0uV1bJCp9AJJAErle26sbJeHir7mbNgcjaUccGMgSWlrDNnC0AhiPv28Z5iJwvUG2lYzeHSqbkRdLerVL3PlbJ7q9R9TNBR7ThUOu+vldb3l0rv3etM9HatlJ+c+uMpQDwdiKcG8TShjPALmB24UfKzK30AAAAASUVORK5CYII=" x="0" y="0" width="110" height="38" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lnSmM" filterUnits="userSpaceOnUse" x="-2" y="-9" width="50" height="51" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABcAAAAQCAYAAAD9L+QYAAABjUlEQVR42rXUu47UQBCF4a9v9lhmR2yyIkWEBIQkJLwZb8dLkJBDCMt6bDdBeQTJRgwtHXUH1V2tqjp/enj/qZeVutAuDAvjE9PCvHC3cL7wcuO+c594WTg37gbmgWlgHBkGWqMOlEq9jHx4S94PbZSNutO20LiH4BF75kfmW6EVaqYUciHn0Mcv1PXEXnj9QOrxQOok5B7nfJxhwZoiSUrkFLEpHXcTb75TT9R1Yq9IjC0CeX7f0bE9E3NayZU6kbeJXunXiH9cKZEqZaJuM3s70t4iQSI3ykzeZzRR2FusHO/lmdpnernhz5EaKVO9OLpz7dQtfl5RqGkmPR4z5jY1740+kfN/qvk+U8tM/olft5uWvbHN5DLFXKYbNbOn8M02UesUjpJ4Gv4ygsPa6bD/dT9QkA9M5AMVV3To4fh1otZTAOfrqwM6JSBUc0CpFcYcOmHwB2RXsNU9YJe3gN++s56obeTzu8Bka4HNcQyMzkNg9dwCs6fE1AO/50vgeF4Cz+NT4LpdAt+Xld/jlmkIjlt5YwAAAABJRU5ErkJggg==" x="0" y="0" width="46" height="32" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="intro" id="intro" aria-hidden="true"><span class="intro__w" id="introW">أهلاً</span></div>
+
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="../index.html#main" style="position:fixed;top:-80px">تخطَّ</a>
+<header class="nav nav--light" id="nav"><div class="nav__pill"><div class="nav__in">
+  <a class="nav__b" href="../index.html#top">أسامة أ. الحسيني</a>
+  <nav class="nav__l" aria-label="التنقل"><a href="../index.html#about">من أنا</a><a href="../index.html#experience">تجربتي</a><a href="../index.html#work">شغلي</a><a href="../index.html#print">مطبوعات</a><a href="../index.html#video">فيديوجرافي</a><a href="../index.html#ai">فيديوهات AI</a><a href="../index.html#skills">خبراتي</a></nav>
+  <button class="nav__burger" id="navBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+  <a class="nav__lang" href="../en.html" hreflang="en" lang="en" aria-label="النسخة الإنجليزية">EN</a>
+  <a class="btn btn--grad nav__cta" href="../index.html#contact">كلمني</a>
+</div></div>
+  <div class="mnav" id="mnav">
+    <a href="../index.html#about">من أنا</a><a href="../index.html#experience">تجربتي</a><a href="../index.html#work">شغلي</a><a href="../index.html#print">مطبوعات</a><a href="../index.html#video">فيديوجرافي</a><a href="../index.html#ai">فيديوهات AI</a><a href="../index.html#skills">خبراتي</a>
+  </div>
+</header>
+<main id="main"><article class="pp">
+<a class="pp-back" href="../index.html#work">→ رجوع للشغل</a>
+<header class="pp-head"><p class="pp-kicker">منوّع · الإسكندرية · 2026</p><h1 class="pp-title">Padel</h1>
+<p class="pp-blurb">بادل. الشغل نسخ اللوجو وبوستات، رياضي وواضح.</p>
+</header>
+<p class="pp-brief">براند بادل، والمطلوب نسخ لوجو وبوسطات رياضية واضحة، والأخضر هو اللي يشد العين.</p>
+<p class="pp-brief pp-result"><span class="pp-lab">النتيجة:</span> اللوجو بيمشي على الصور والمضرب والملعب بنفس الشكل، فالبراند باين على الأرض وعلى السوشيال.</p>
+<div class="pp-pair">
+<figure class="pp-fig" style="--nat:850px"><img src="../assets/others--padel-1.webp" alt="صورة من المشروع" loading="lazy" decoding="async"></figure>
+<figure class="pp-fig" style="--nat:850px"><img src="../assets/others--padel-2.webp" alt="صورة من المشروع" loading="lazy" decoding="async"></figure>
+</div>
+<h2 class="pp-h2">كل صور المشروع</h2><p class="pp-brief">3 صورة — بنسبها الأصلية، من غير قص.</p>
+<div class="pp-grid">
+<figure class="pp-tile"><img src="../assets/others--padel-3.webp" alt="Padel" loading="lazy" decoding="async"></figure>
+<figure class="pp-tile"><img src="../assets/others--padel-4.webp" alt="Padel" loading="lazy" decoding="async"></figure>
+<figure class="pp-tile"><img src="../assets/others--padel-5.webp" alt="Padel" loading="lazy" decoding="async"></figure>
+</div>
+<a class="pp-cta" href="https://wa.me/201280811303?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A3%D8%B3%D8%A7%D9%85%D8%A9%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D9%86%D8%AA%D9%83%D9%84%D9%85." target="_blank" rel="noopener noreferrer">عايز حاجة زي دي؟ كلمني على واتساب</a>
+</article></main>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
+  <div class="ov__h"><span class="lab-mini" id="ovCat"></span><b id="ovName"></b><button class="ov__c" id="ovX" aria-label="إغلاق">✕</button></div>
+  <div class="ov__b"><div class="wrap">
+    <p class="lab" id="ovLab"><span>—</span> مشروع</p>
+    <h2 class="ov__t" id="ovT"></h2>
+    <div class="ov__d" id="ovD"></div>
+    <div class="ov__shots" id="ovShots"></div>
+  </div></div>
+</div>
+<svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#A6314F"/><stop offset=".5" stop-color="#E0829E"/><stop offset="1" stop-color="#FCCDD6"/></linearGradient></defs></svg>
+<script>
+const P=[{"s": "events--drama-event", "ar": "Drama Event", "en": "Drama Event", "cat": "مناسبات", "imgs": ["assets/events--drama-event-1.webp", "assets/events--drama-event-2.webp"], "vids": ["assets/video/drama-event.mp4"], "vpost": ["assets/drama-event-1.webp"], "drive": "Drama Event", "d": "دراما إيفنت إيفنت للدراما بيعمله الفنان محمد صبحي، وبيضم فنانين ومخرجين كتير من زمن الدراما في التمانينات والتسعينات وبداية الألفينات.\n\nالشغل معاهم فيديو ترويجي: مونتاج وجرافيك متحرك بيمشي مع الموسيقى، بيقدّم العرض ويجمع أقوى لقطاته.\n\nالإيفنت بيجمع أجيال من الدراما المصرية، فالفيديو لازم يحسّس بحجم الاسم والزمن اللي بيتكلم عنه من غير ما يبقى تقيل."},{"s": "video--one-health", "ar": "One Health Parasitology", "en": "One Health Parasitology", "cat": "مناسبات", "imgs": ["assets/one-health-1.webp", "assets/one-health-2.webp"], "vids": ["assets/video/one-health-fb.mp4", "assets/video/one-health-hq.mp4"], "drive": "One Health Parasitology", "d": "One Health مؤتمر تابع لكلية الطب البيطري في جامعة الإسكندرية، تحت رئاسة د. سمية سيف، ومنسق المشروع د. محمود طارق.\n\nفكرته إن صحة الإنسان والحيوان والنبات مكملين لبعض — صحة واحدة.\n\nالمؤتمر علمي وأكاديمي، فالشغل لازم يبان جدّي ومحترم من غير ما يبقى جاف.", "vpost": ["assets/vid-one-health-fb.webp", "assets/vid-one-health-ig.webp"]},{"s": "brands--mirath", "ar": "mirath", "en": "Mirath", "cat": "براندات", "imgs": ["assets/brands--mirath-1.webp", "assets/brands--mirath-2.webp", "assets/brands--mirath-3.webp", "assets/brands--mirath-4.webp", "assets/brands--mirath-5.webp", "assets/brands--mirath-6.webp", "assets/brands--mirath-7.webp", "assets/brands--mirath-8.webp", "assets/brands--mirath-9.webp", "assets/brands--mirath-10.webp"], "drive": "mirath", "d": "ميراث براند هوديز.\n\nالشغل كان هوية كاملة: اللوجو ونسخه، ولوحات التطبيق اللي بتوري الهوية على القطع نفسها.\n\nبراند هوديز القطعة فيه هي أول حاجة الناس بتشوفها، فالهوية لازم تشتغل على الهدي والتيشيرت نفسه مش على الورق بس."},{"s": "brands--nsg", "ar": "nsg", "en": "NSG", "cat": "براندات", "imgs": ["assets/brands--nsg-1.webp", "assets/brands--nsg-2.webp", "assets/brands--nsg-3.webp", "assets/brands--nsg-4.webp", "assets/brands--nsg-5.webp", "assets/brands--nsg-6.webp", "assets/brands--nsg-7.webp", "assets/brands--nsg-8.webp", "assets/brands--nsg-9.webp", "assets/brands--nsg-10.webp", "assets/brands--nsg-11.webp", "assets/brands--nsg-12.webp", "assets/brands--nsg-13.webp", "assets/brands--nsg-14.webp", "assets/brands--nsg-15.webp", "assets/brands--nsg-16.webp", "assets/brands--nsg-17.webp", "assets/brands--nsg-18.webp", "assets/brands--nsg-19.webp", "assets/brands--nsg-20.webp", "assets/brands--nsg-21.webp", "assets/brands--nsg-22.webp", "assets/brands--nsg-23.webp", "assets/brands--nsg-24.webp", "assets/brands--nsg-25.webp", "assets/brands--nsg-26.webp", "assets/brands--nsg-27.webp", "assets/brands--nsg-28.webp", "assets/brands--nsg-29.webp", "assets/brands--nsg-30.webp", "assets/brands--nsg-31.webp", "assets/brands--nsg-32.webp", "assets/brands--nsg-33.webp", "assets/brands--nsg-34.webp"], "drive": "nsg", "d": "NSG براند ملابس بيعمل هوديز وتيشيرتات، وفكرته إنه بيلف محافظات مصر ويعمل تصميمات مستوحاة من كل محافظة ومعالمها.\n\nأول موسم كان الفيوم، والموسم اللي عملته كان إسكندرية — كذا تصميم، وكمان صورت البرودكت النهائي.\n\nالشغل هنا مش لوجو على تيشيرت، ده هوية لكل موسم: التصميم والصور والطريقة اللي البرودكت بيظهر بيها."},{"s": "dr--amira-elshafie", "ar": "amira elshafie", "en": "Amira Elshafie", "cat": "عيادات", "imgs": ["assets/dr--amira-elshafie-1.webp", "assets/dr--amira-elshafie-2.webp", "assets/dr--amira-elshafie-3.webp", "assets/dr--amira-elshafie-4.webp", "assets/dr--amira-elshafie-5.webp", "assets/dr--amira-elshafie-6.webp", "assets/dr--amira-elshafie-7.webp", "assets/dr--amira-elshafie-8.webp", "assets/dr--amira-elshafie-9.webp", "assets/dr--amira-elshafie-10.webp", "assets/dr--amira-elshafie-11.webp", "assets/dr--amira-elshafie-12.webp", "assets/dr--amira-elshafie-13.webp", "assets/dr--amira-elshafie-14.webp", "assets/dr--amira-elshafie-15.webp"], "drive": "amira elshafie", "d": "د. أميرة الشافعي دكتورة تجميل.\n\nشغل الدكتورة لوحدها مختلف عن العيادة: الاسم هو البراند، فلازم يبان شخصي وقريب وموثوق، مش مؤسسي ولا بارد.\n\nده اللي ماشي عليه الشغل في الفولدر."},{"s": "dr--i-max-fax", "ar": "i max fax", "en": "IMAX FAX", "cat": "عيادات", "imgs": ["assets/dr--i-max-fax-2.webp", "assets/dr--i-max-fax-3.webp", "assets/dr--i-max-fax-4.webp", "assets/dr--i-max-fax-1.webp", "assets/dr--i-max-fax-5.webp", "assets/dr--i-max-fax-6.webp", "assets/dr--i-max-fax-7.webp", "assets/dr--i-max-fax-8.webp", "assets/dr--i-max-fax-9.webp", "assets/dr--i-max-fax-10.webp"], "drive": "i max fax", "d": "I Max Fax من أكبر عيادات التجميل في سموحة بالإسكندرية، فيها أكتر من دكتور متخصص في التجميل والجراحة التجميلية، وعلى رأسهم د. إسلام قاسم.\n\nالسوق في إسكندرية مزحوم بعيادات التجميل، فالمهم إن العيادة تبان متخصصة واسم معروف، مش مركز عام بيعمل كل حاجة.\n\nده اللي بيبني عليه الشغل في الفولدر."},{"s": "dr--ibrahim-elshafie", "ar": "ibrahim elshafie", "en": "Ibrahim Elshafie", "cat": "عيادات", "imgs": ["assets/dr--ibrahim-elshafie-1.webp", "assets/dr--ibrahim-elshafie-2.webp", "assets/dr--ibrahim-elshafie-3.webp", "assets/dr--ibrahim-elshafie-4.webp", "assets/dr--ibrahim-elshafie-5.webp", "assets/dr--ibrahim-elshafie-6.webp", "assets/dr--ibrahim-elshafie-7.webp", "assets/dr--ibrahim-elshafie-8.webp", "assets/dr--ibrahim-elshafie-9.webp", "assets/dr--ibrahim-elshafie-10.webp"], "drive": "ibrahim elshafie", "d": "د. إبراهيم الشافعي دكتور تغذية.\n\nالشغل معاه نصايح وتحفيز يومي، مش إعلانات: كل بوست بيقول حاجة المريض يقدر يعملها فعلاً.\n\nالتغذية موضوع الناس بتقعد تأجله، فالمحتوى لازم يبقى بسيط وقريب عشان حد يبدأ من أول بوست."},{"s": "dr--mohamed-elshafie", "ar": "mohamed elshafie", "en": "Mohamed Elshafie", "cat": "عيادات", "imgs": ["assets/dr--mohamed-elshafie-1.webp", "assets/dr--mohamed-elshafie-2.webp", "assets/dr--mohamed-elshafie-3.webp", "assets/dr--mohamed-elshafie-4.webp", "assets/dr--mohamed-elshafie-5.webp", "assets/dr--mohamed-elshafie-6.webp", "assets/dr--mohamed-elshafie-7.webp", "assets/dr--mohamed-elshafie-8.webp", "assets/dr--mohamed-elshafie-9.webp", "assets/dr--mohamed-elshafie-10.webp", "assets/dr--mohamed-elshafie-11.webp", "assets/dr--mohamed-elshafie-12.webp", "assets/dr--mohamed-elshafie-13.webp", "assets/dr--mohamed-elshafie-14.webp", "assets/dr--mohamed-elshafie-15.webp", "assets/dr--mohamed-elshafie-16.webp", "assets/dr--mohamed-elshafie-17.webp", "assets/dr--mohamed-elshafie-18.webp", "assets/dr--mohamed-elshafie-19.webp", "assets/dr--mohamed-elshafie-20.webp", "assets/dr--mohamed-elshafie-21.webp"], "drive": "mohamed elshafie", "d": "د. محمد الشافعي دكتور تغذية، ومؤسس عيادات OVEO، وصاحب عيادة فنان الرشاقة.\n\nالشغل معاه محتوى يومي: أكل صحي وهضم وطاقة، وستوريز عن الوجبات، والتايب كبير ومقروء عشان يتشاف من الموبايل.\n\nاسمه بقى هو الضمان، فالشغل لازم يبان منظم وثابت في الشكل عشان الناس تثق إن اللي بتقراه من نفس الدكتور."},{"s": "dr--mohamed-hussain", "ar": "mohamed hussain", "en": "Mohamed Hussain", "cat": "عيادات", "imgs": ["assets/dr--mohamed-hussain-1.webp", "assets/dr--mohamed-hussain-2.webp", "assets/dr--mohamed-hussain-3.webp", "assets/dr--mohamed-hussain-4.webp", "assets/dr--mohamed-hussain-5.webp", "assets/dr--mohamed-hussain-6.webp", "assets/dr--mohamed-hussain-7.webp", "assets/dr--mohamed-hussain-8.webp", "assets/dr--mohamed-hussain-9.webp", "assets/dr--mohamed-hussain-10.webp", "assets/dr--mohamed-hussain-11.webp", "assets/dr--mohamed-hussain-12.webp", "assets/dr--mohamed-hussain-13.webp", "assets/dr--mohamed-hussain-14.webp", "assets/dr--mohamed-hussain-15.webp"], "drive": "mohamed hussain", "d": "د. محمد حسين دكتور تغذية.\n\nالشغل معاه رمضان والمناسبات ونصايح الوزن، بنفس الستايل من أول بوست لآخره عشان الصفحة تبان كتلة واحدة.\n\nمحتوى التغذية بيكتر ويكرر، فالثبات في الشكل هو اللي بيخلي الناس تكمّل متابعة."},{"s": "dr--oveo", "ar": "OVEO", "en": "OVEO", "cat": "عيادات", "imgs": ["assets/dr--oveo-2.webp", "assets/dr--oveo-3.webp", "assets/dr--oveo-4.webp", "assets/dr--oveo-1.webp", "assets/dr--oveo-5.webp", "assets/dr--oveo-6.webp", "assets/dr--oveo-7.webp", "assets/dr--oveo-8.webp", "assets/dr--oveo-9.webp", "assets/dr--oveo-10.webp", "assets/dr--oveo-11.webp", "assets/dr--oveo-12.webp", "assets/dr--oveo-13.webp", "assets/dr--oveo-14.webp", "assets/dr--oveo-15.webp", "assets/dr--oveo-16.webp", "assets/dr--oveo-17.webp", "assets/dr--oveo-18.webp", "assets/dr--oveo-19.webp", "assets/dr--oveo-20.webp", "assets/dr--oveo-21.webp", "assets/dr--oveo-22.webp", "assets/dr--oveo-23.webp", "assets/dr--oveo-24.webp", "assets/dr--oveo-25.webp", "assets/dr--oveo-26.webp", "assets/dr--oveo-27.webp"], "drive": "oveo", "d": "OVEO مركز طبي في التجمع الخامس بالقاهرة، فيه مجموعة دكاترة منهم د. محمد الشافعي ود. إسلام قاسم ود. محمد أبو زيد.\n\nالمركز بيغطي التجميل والجراحة التجميلية والأسنان والتخسيس والجراحات النسائية، وكل تخصص ليه دكتوره.\n\nالفكرة اللي بنيت عليها إنه يبان مركز واحد بتخصصات كتير مش عيادة واحدة — نضيف وطبي وواضح من أول نظرة."},{"s": "dr--rania-elsharkawy", "ar": "rania elsharkawy", "en": "Rania Elsharkawy", "cat": "عيادات", "imgs": ["assets/dr--rania-elsharkawy-1.webp", "assets/dr--rania-elsharkawy-2.webp", "assets/dr--rania-elsharkawy-3.webp", "assets/dr--rania-elsharkawy-4.webp", "assets/dr--rania-elsharkawy-5.webp", "assets/dr--rania-elsharkawy-6.webp", "assets/dr--rania-elsharkawy-7.webp", "assets/dr--rania-elsharkawy-8.webp", "assets/dr--rania-elsharkawy-9.webp", "assets/dr--rania-elsharkawy-10.webp", "assets/dr--rania-elsharkawy-11.webp", "assets/dr--rania-elsharkawy-12.webp", "assets/dr--rania-elsharkawy-13.webp", "assets/dr--rania-elsharkawy-14.webp", "assets/dr--rania-elsharkawy-15.webp"], "drive": "rania elsharkawy", "d": "د. رانيا الشرقاوي دكتورة تجميل وجراحة تجميلية.\n\nشغل التجميل بيتباع بالثقة قبل أي حاجة، فالمحتوى لازم يبان طبي وواضح، ويشرح الإجراء بلغة المريض يفهمها من غير تهويل.\n\nده اللي ماشي عليه الشغل في الفولدر."},{"s": "dr--reaayah", "ar": "reaayah", "en": "Reaayah", "cat": "عيادات", "imgs": ["assets/dr--reaayah-1.webp", "assets/dr--reaayah-2.webp", "assets/dr--reaayah-3.webp", "assets/dr--reaayah-4.webp", "assets/dr--reaayah-5.webp", "assets/dr--reaayah-6.webp", "assets/dr--reaayah-7.webp", "assets/dr--reaayah-8.webp", "assets/dr--reaayah-9.webp", "assets/dr--reaayah-10.webp"], "drive": "reaayah", "d": "رعاية عيادة أسنان في الرياض بالسعودية.\n\nاللي بيدور على دنتست بيدور على الثقة قبل السعر، فشغل العيادة لازم يبان نضيف وواضح وهادي من أول نظرة، بعيد عن الزحمة والألوان الكتير.\n\nده الخط اللي ماشي عليه الشغل في الفولدر."},{"s": "gym--hoist", "ar": "hoist gym", "en": "Hoist", "cat": "جيم", "imgs": ["assets/gym--hoist-1.webp", "assets/gym--hoist-2.webp", "assets/gym--hoist-3.webp", "assets/gym--hoist-4.webp", "assets/gym--hoist-5.webp", "assets/gym--hoist-6.webp", "assets/gym--hoist-7.webp", "assets/gym--hoist-8.webp", "assets/gym--hoist-9.webp", "assets/gym--hoist-10.webp", "assets/gym--hoist-11.webp", "assets/gym--hoist-12.webp", "assets/gym--hoist-13.webp"], "drive": "hoist gym", "d": "هويست جيم في العجمي، وليه أكتر من ٣ فروع.\n\nالشغل عروض وتوعية تدريب، بألوان وتايب قريبين من روح الجيم.\n\nالجيم بيتباع بالاشتراك والانتظام، فالشغل لازم يفضل شكله واحد في كل فرع عشان الناس تحس إنها في نفس المكان مهما كان الفرع."},{"s": "gym--pro-fit", "ar": "pro fit gym", "en": "Pro Fit", "cat": "جيم", "imgs": ["assets/gym--pro-fit-1.webp", "assets/gym--pro-fit-2.webp", "assets/gym--pro-fit-3.webp", "assets/gym--pro-fit-4.webp", "assets/gym--pro-fit-5.webp", "assets/gym--pro-fit-6.webp", "assets/gym--pro-fit-7.webp", "assets/gym--pro-fit-8.webp", "assets/gym--pro-fit-9.webp", "assets/gym--pro-fit-10.webp", "assets/gym--pro-fit-11.webp", "assets/gym--pro-fit-12.webp", "assets/gym--pro-fit-13.webp", "assets/gym--pro-fit-14.webp", "assets/gym--pro-fit-15.webp", "assets/gym--pro-fit-16.webp", "assets/gym--pro-fit-17.webp"], "drive": "pro fit gym", "d": "برو فيت جيم من أكبر جيمات إسكندرية، وليه أكتر من ٧ فروع في كل مكان في المدينة.\n\nالشغل عروض اشتراكات وتحفيز، معمول عشان يتقرأ من الموبايل بسرعة.\n\nالحجم هو الفرق هنا: الجيم موجود في كل حتة، فاللي بيشوف البوست لازم يفهم في ثانية إن فيه فرع جنبه."},{"s": "store--dukkan-elkhaleej", "ar": "dukkan elkhaleej", "en": "Dukkan Elkhaleej", "cat": "متاجر", "imgs": ["assets/store--dukkan-elkhaleej-b1.webp", "assets/store--dukkan-elkhaleej-b2.webp", "assets/store--dukkan-elkhaleej-b3.webp", "assets/store--dukkan-elkhaleej-1.webp", "assets/store--dukkan-elkhaleej-2.webp", "assets/store--dukkan-elkhaleej-3.webp", "assets/store--dukkan-elkhaleej-4.webp", "assets/store--dukkan-elkhaleej-5.webp", "assets/store--dukkan-elkhaleej-6.webp", "assets/store--dukkan-elkhaleej-7.webp", "assets/store--dukkan-elkhaleej-8.webp", "assets/store--dukkan-elkhaleej-9.webp", "assets/store--dukkan-elkhaleej-10.webp", "assets/store--dukkan-elkhaleej-11.webp", "assets/store--dukkan-elkhaleej-12.webp", "assets/store--dukkan-elkhaleej-13.webp", "assets/store--dukkan-elkhaleej-14.webp", "assets/store--dukkan-elkhaleej-15.webp", "assets/store--dukkan-elkhaleej-16.webp", "assets/store--dukkan-elkhaleej-17.webp", "assets/store--dukkan-elkhaleej-18.webp", "assets/store--dukkan-elkhaleej-19.webp", "assets/store--dukkan-elkhaleej-20.webp", "assets/store--dukkan-elkhaleej-21.webp", "assets/store--dukkan-elkhaleej-22.webp"], "drive": "dukkan elkhaleej", "d": "دكان الخليج براند بيبيع حاجات جاية من الخليج والسعودية: بارفانات وتوابل وقهوة وأجهزة.\n\nالهوية كانت ريبراندينج لبراند موجود، مش براند جديد — شكل جديد ولسان بصري جديد، وبعدها كذا حملة على نفس الخط.\n\nالتحدي إنه بيبيع حاجات جاية من مكان تاني، فلازم يبان أصيل ومش تقليد، ويوصّل إحساس الخليج من غير ما يبان غريب على الناس هنا."},{"s": "store--egy-smart", "ar": "Egy Smart", "en": "Egy Smart", "cat": "متاجر", "imgs": ["assets/store--egy-smart-1.webp", "assets/store--egy-smart-2.webp", "assets/store--egy-smart-3.webp", "assets/store--egy-smart-4.webp", "assets/store--egy-smart-5.webp", "assets/store--egy-smart-6.webp", "assets/store--egy-smart-7.webp", "assets/store--egy-smart-8.webp", "assets/store--egy-smart-9.webp", "assets/store--egy-smart-10.webp", "assets/store--egy-smart-11.webp"], "drive": "Egy Smart", "vids": ["assets/video/es_2612-8-1.mp4"], "vpost": ["assets/vid-es_2612-8-1.webp"], "d": "إيجي سمارت متجر بيبيع كل حاجة تخص السمارت هوم، لحد ما تقدر تحوّل بيتك كله لبيت سمارت.\n\nالشغل بوستات أجهزة وعروض، وفيديوهات قصيرة بتوري المنتج في ثواني.\n\nالمنتجات كتير ومختلفة، فالشغل لازم يفضل شكله واحد عشان البراند يبان براند مش كتالوج."},{"s": "store--ezz-elarab", "ar": "ezz elarab", "en": "Ezz Elarab", "cat": "متاجر", "imgs": ["assets/store--ezz-elarab-1.webp", "assets/store--ezz-elarab-2.webp", "assets/store--ezz-elarab-3.webp", "assets/store--ezz-elarab-4.webp", "assets/store--ezz-elarab-5.webp", "assets/store--ezz-elarab-6.webp", "assets/store--ezz-elarab-7.webp", "assets/store--ezz-elarab-8.webp"], "drive": "ezz elarab", "d": "عز العرب بيعمل صيانة هواتف وبيع اكسسوارات، وكمان هواتف مستعملة وجديدة.\n\nالشغل بوستات منتجات وعروض موسمية، بسيط والصورة شايلة معظمه.\n\nاللي بيتعامل مع محل صيانة بيسأل الأول «أثق فيه؟»، فالشغل لازم يبان واضح ومباشر وبيقول الخدمة من غير لف."},{"s": "store--gharieb", "ar": "gharieb", "en": "Gharieb", "cat": "أثاث وأدوات منزلية", "imgs": ["assets/store--gharieb-1.webp", "assets/store--gharieb-2.webp", "assets/store--gharieb-3.webp", "assets/store--gharieb-4.webp", "assets/store--gharieb-5.webp", "assets/store--gharieb-6.webp", "assets/store--gharieb-7.webp", "assets/store--gharieb-8.webp", "assets/store--gharieb-9.webp", "assets/store--gharieb-10.webp", "assets/store--gharieb-11.webp", "assets/store--gharieb-12.webp", "assets/store--gharieb-13.webp", "assets/store--gharieb-14.webp", "assets/store--gharieb-15.webp", "assets/store--gharieb-16.webp", "assets/store--gharieb-17.webp", "assets/store--gharieb-18.webp", "assets/store--gharieb-19.webp", "assets/store--gharieb-20.webp", "assets/store--gharieb-21.webp", "assets/store--gharieb-22.webp"], "drive": "gharieb", "vids": ["assets/video/ge_2611-15-1.mp4", "assets/video/ge_2612-7-1.mp4", "assets/video/ge_2612-7-2.mp4"], "vpost": ["assets/vid-ge_2611-15-1.webp", "assets/vid-ge_2612-7-1.webp", "assets/vid-ge_2612-7-2.webp"], "d": "غريب بيبيع كل أدوات الكهرباء والإنارة والديكور.\n\nالشغل قايم على تصوير المنتج نفسه وإبراز شكل الوحدة وهي شغالة في مكان حقيقي، ومعاه ريلز قصيرة بنفس الإحساس.\n\nالمنتج هو اللي بيبيع هنا، والتصوير هو اللي بيوريه في مكانه، فالصفحة كلها لازم تفضل على هوية واحدة."},{"s": "store--hkaya-khashaba", "ar": "حكاية خشبة", "en": "Hkaya Khashaba", "cat": "أثاث وأدوات منزلية", "imgs": ["assets/store--hkaya-khashaba-1.webp", "assets/store--hkaya-khashaba-2.webp", "assets/store--hkaya-khashaba-3.webp", "assets/store--hkaya-khashaba-4.webp", "assets/store--hkaya-khashaba-5.webp", "assets/store--hkaya-khashaba-6.webp", "assets/store--hkaya-khashaba-7.webp", "assets/store--hkaya-khashaba-8.webp", "assets/store--hkaya-khashaba-9.webp", "assets/store--hkaya-khashaba-10.webp", "assets/store--hkaya-khashaba-11.webp", "assets/store--hkaya-khashaba-12.webp", "assets/store--hkaya-khashaba-13.webp", "assets/store--hkaya-khashaba-14.webp", "assets/store--hkaya-khashaba-15.webp", "assets/store--hkaya-khashaba-16.webp", "assets/store--hkaya-khashaba-17.webp", "assets/store--hkaya-khashaba-18.webp", "assets/store--hkaya-khashaba-19.webp", "assets/store--hkaya-khashaba-20.webp", "assets/store--hkaya-khashaba-21.webp", "assets/store--hkaya-khashaba-22.webp", "assets/store--hkaya-khashaba-23.webp", "assets/store--hkaya-khashaba-24.webp", "assets/store--hkaya-khashaba-25.webp", "assets/store--hkaya-khashaba-26.webp", "assets/store--hkaya-khashaba-27.webp", "assets/store--hkaya-khashaba-28.webp", "assets/store--hkaya-khashaba-29.webp", "assets/store--hkaya-khashaba-30.webp", "assets/store--hkaya-khashaba-31.webp", "assets/store--hkaya-khashaba-32.webp", "assets/store--hkaya-khashaba-33.webp", "assets/store--hkaya-khashaba-34.webp", "assets/store--hkaya-khashaba-35.webp", "assets/store--hkaya-khashaba-36.webp", "assets/store--hkaya-khashaba-37.webp", "assets/store--hkaya-khashaba-38.webp", "assets/store--hkaya-khashaba-39.webp", "assets/store--hkaya-khashaba-40.webp"], "drive": "حكاية خشبة", "vids": ["assets/video/hk_2611-22-1.mp4"], "vpost": ["assets/vid-hk_2611-22-1.webp"], "d": "حكاية خشبة ورشة بتعمل ديكورات بالخشب والمرايات.\n\nالشغل كتالوجات وعروض بتوري القطعة في مكانها، وريلز قصيرة بتوري الخشب وهو بيتشغل.\n\nالفرق إن القطعة هنا بتتعمل بإيد، فالشغل لازم يوري الصنعة نفسها مش المنتج النهائي بس."},{"s": "store--magic-store", "ar": "magic store", "en": "Magic Store", "cat": "متاجر", "imgs": ["assets/store--magic-store-1.webp", "assets/store--magic-store-2.webp", "assets/store--magic-store-3.webp", "assets/store--magic-store-4.webp", "assets/store--magic-store-5.webp", "assets/store--magic-store-6.webp", "assets/store--magic-store-7.webp", "assets/store--magic-store-8.webp", "assets/store--magic-store-9.webp", "assets/store--magic-store-10.webp", "assets/store--magic-store-11.webp", "assets/store--magic-store-12.webp", "assets/store--magic-store-13.webp", "assets/store--magic-store-14.webp"], "drive": "magic store", "d": "ماجيك ستور بيبيع أجهزة PC وكل الاكسسوارات اللي تخصها.\n\nالشغل بوستات منتجات وعروض متكررة، وبنفس الترتيب كل مرة عشان الصفحة تفضل منظمة.\n\nالسوق ده بيتباع بالتفاصيل والأرقام، فالبوست لازم يوري المواصفة والسعر بسرعة من غير ما يبقى صفحة كتالوج."},{"s": "store--pellero", "ar": "pellero", "en": "Pellero", "cat": "أثاث وأدوات منزلية", "imgs": ["assets/store--pellero-1.webp", "assets/store--pellero-2.webp", "assets/store--pellero-3.webp", "assets/store--pellero-4.webp", "assets/store--pellero-5.webp", "assets/store--pellero-6.webp", "assets/store--pellero-7.webp", "assets/store--pellero-8.webp", "assets/store--pellero-9.webp", "assets/store--pellero-10.webp", "assets/store--pellero-11.webp", "assets/store--pellero-12.webp", "assets/store--pellero-13.webp", "assets/store--pellero-14.webp", "assets/store--pellero-15.webp", "assets/store--pellero-16.webp", "assets/store--pellero-17.webp", "assets/store--pellero-18.webp", "assets/store--pellero-19.webp", "assets/store--pellero-20.webp", "assets/store--pellero-21.webp", "assets/store--pellero-22.webp", "assets/store--pellero-23.webp", "assets/store--pellero-24.webp", "assets/store--pellero-25.webp", "assets/store--pellero-26.webp", "assets/store--pellero-27.webp", "assets/store--pellero-28.webp", "assets/store--pellero-29.webp", "assets/store--pellero-30.webp", "assets/store--pellero-31.webp", "assets/store--pellero-32.webp", "assets/store--pellero-33.webp"], "drive": "pellero", "d": "بيليرو من أكبر معارض الأثاث في إسكندرية، وبيعمل الأثاث بتاعه من الجلد الطبيعي.\n\nالشغل كتالوجات بأقسام وبوستات لكل قسم، منظم عشان العميل يلاقي اللي بيدور عليه بسرعة.\n\nالجلد الطبيعي هو اللي بيفرّق، فلازم يبان في الصورة الأول، والتنظيم هو اللي بيخلي معرض كبير يفضل سهل تتصفح."},{"s": "store--pubg-store", "ar": "pubg store", "en": "PUBG Store", "cat": "متاجر", "imgs": ["assets/store--pubg-store-b1.webp", "assets/store--pubg-store-b2.webp", "assets/store--pubg-store-b3.webp", "assets/store--pubg-store-1.webp", "assets/store--pubg-store-2.webp", "assets/store--pubg-store-3.webp", "assets/store--pubg-store-4.webp", "assets/store--pubg-store-5.webp", "assets/store--pubg-store-6.webp", "assets/store--pubg-store-7.webp", "assets/store--pubg-store-8.webp", "assets/store--pubg-store-9.webp", "assets/store--pubg-store-10.webp"], "drive": "pubg store", "d": "متجر ببجي متجر جيمنج. الشغل بستايل الألعاب مش ستايل متجر عادي: منتجات وعروض بروح اللعبة نفسها."},{"s": "store--shihabb", "ar": "shihabb", "en": "Shihabb", "cat": "متاجر", "imgs": ["assets/store--shihabb-1.webp", "assets/store--shihabb-2.webp", "assets/store--shihabb-3.webp"], "drive": "shihabb", "d": "شهاب متجر موبايلات. الشغل بوستات قصيرة عن البطارية والأجهزة الجديدة، بسيطة وبتوصل بسرعة."},{"s": "store--x-shop", "ar": "x shop", "en": "X Shop", "cat": "متاجر", "imgs": ["assets/store--x-shop-b1.webp", "assets/store--x-shop-b2.webp", "assets/store--x-shop-b3.webp", "assets/store--x-shop-1.webp", "assets/store--x-shop-2.webp", "assets/store--x-shop-3.webp", "assets/store--x-shop-4.webp", "assets/store--x-shop-5.webp", "assets/store--x-shop-6.webp", "assets/store--x-shop-7.webp", "assets/store--x-shop-8.webp", "assets/store--x-shop-9.webp", "assets/store--x-shop-10.webp", "assets/store--x-shop-11.webp", "assets/store--x-shop-12.webp", "assets/store--x-shop-13.webp", "assets/store--x-shop-14.webp", "assets/store--x-shop-15.webp", "assets/store--x-shop-16.webp"], "drive": "x shop", "d": "إكس شوب متجر. الشغل جمع البراندنج والسوشيال: لوحات الهوية وبوستات المنتجات بروح واحدة."},{"s": "cafe--alaa-elsoury", "ar": "alaa al-souri", "en": "Alaa Al-Souri", "cat": "مطاعم وكافيهات", "imgs": ["assets/cafe--alaa-elsoury-1.webp", "assets/cafe--alaa-elsoury-2.webp", "assets/cafe--alaa-elsoury-3.webp", "assets/cafe--alaa-elsoury-4.webp", "assets/cafe--alaa-elsoury-5.webp", "assets/cafe--alaa-elsoury-6.webp", "assets/cafe--alaa-elsoury-7.webp", "assets/cafe--alaa-elsoury-8.webp", "assets/cafe--alaa-elsoury-9.webp", "assets/cafe--alaa-elsoury-10.webp", "assets/cafe--alaa-elsoury-11.webp", "assets/cafe--alaa-elsoury-12.webp"], "drive": "alaa elsoury", "d": "علاء السوري مطعم. الشغل بوستات أكل وعروض، والصور نفسها شايلة الشغل من غير فريمات كتير."},{"s": "cafe--aya-pati", "ar": "aya pati", "en": "Aya Pati", "cat": "مطاعم وكافيهات", "imgs": ["assets/cafe--aya-pati-1.webp", "assets/cafe--aya-pati-2.webp"], "drive": "aya pati", "d": "آية باتي كافيه. الشغل بوست منتج وتعريف بالمكان، ستايل بسيط وواضح."},{"s": "cafe--crepe-cast", "ar": "crepe cast", "en": "Crepe Cast", "cat": "مطاعم وكافيهات", "imgs": ["assets/cafe--crepe-cast-1.webp", "assets/cafe--crepe-cast-2.webp", "assets/cafe--crepe-cast-3.webp", "assets/cafe--crepe-cast-4.webp", "assets/cafe--crepe-cast-5.webp", "assets/cafe--crepe-cast-6.webp", "assets/cafe--crepe-cast-7.webp", "assets/cafe--crepe-cast-8.webp", "assets/cafe--crepe-cast-9.webp", "assets/cafe--crepe-cast-10.webp", "assets/cafe--crepe-cast-11.webp"], "drive": "crepe cast", "d": "كريب كاست مطعم كريب وبرجر في الشيخ زايد، قدام جامعة النيل.\n\nالبراند بتاع الممثلة نهال عنبر وابنها هيثم وجوزها.\n\nالشغل هنا على إنه يبان مكان شبابي وسريع وواضح من بره — قدام الجامعة يعني الجمهور بيمشي عليه كل يوم."},{"s": "cafe--elabbasy", "ar": "elabbasy", "en": "Elabbasy", "cat": "مطاعم وكافيهات", "imgs": ["assets/cafe--elabbasy-1.webp", "assets/cafe--elabbasy-2.webp", "assets/cafe--elabbasy-3.webp", "assets/cafe--elabbasy-4.webp", "assets/cafe--elabbasy-5.webp", "assets/cafe--elabbasy-6.webp", "assets/cafe--elabbasy-7.webp", "assets/cafe--elabbasy-8.webp", "assets/cafe--elabbasy-9.webp", "assets/cafe--elabbasy-10.webp", "assets/cafe--elabbasy-11.webp", "assets/cafe--elabbasy-12.webp"], "drive": "elabbasy", "d": "العباسي مطعم. الشغل منيو كامل وبوستات أكل، والمنيو هو اللي شايل الشغل هنا."},{"s": "cafe--elzaffar", "ar": "الزفر", "en": "Elzaffar", "cat": "مطاعم وكافيهات", "imgs": ["assets/cafe--elzaffar-1.webp", "assets/cafe--elzaffar-2.webp"], "drive": "الزفر", "d": "الزفر مطعم. الشغل فريم رمضان وكافر، بحس رمضاني مختلف عن باقي السنة."},{"s": "cafe--eva", "ar": "eva", "en": "Eva", "cat": "مطاعم وكافيهات", "imgs": ["assets/cafe--eva-1.webp", "assets/cafe--eva-2.webp", "assets/cafe--eva-3.webp"], "drive": "eva", "d": "إيفا كافيه. الشغل منيو وبوستات، بسيط وموجّه للسوشيال."},{"s": "cafe--fetera", "ar": "fetera", "en": "Fetera", "cat": "مطاعم وكافيهات", "imgs": ["assets/cafe--fetera-b1.webp", "assets/cafe--fetera-b2.webp", "assets/cafe--fetera-b3.webp", "assets/cafe--fetera-1.webp", "assets/cafe--fetera-2.webp", "assets/cafe--fetera-3.webp", "assets/cafe--fetera-4.webp"], "drive": "fetera", "d": "فطيرة مطعم فطير وبيتزا في دمنهور في البحيرة، ومن أكبر المطاعم هناك.\n\nشغل المطاعم في المدن بيكبر بالسمعة أكتر من الإعلان، فالبراند لازم يبان كبير ومألوف ومحبوب من أول نظرة.\n\nده اللي ماشي عليه الشغل في الفولدر."},{"s": "cafe--hagoog", "ar": "hagoog", "en": "Hagoog", "cat": "مطاعم وكافيهات", "imgs": ["assets/cafe--hagoog-1.webp", "assets/cafe--hagoog-2.webp", "assets/cafe--hagoog-3.webp", "assets/cafe--hagoog-4.webp", "assets/cafe--hagoog-5.webp", "assets/cafe--hagoog-6.webp", "assets/cafe--hagoog-7.webp"], "drive": "hagoog", "d": "هجوج مطعم. الشغل بوستات أكل وعروض موسمية، على الصورة أكتر من الجرافيك."},{"s": "cafe--mamlaket-elzaeem", "ar": "مملكة الزعيم", "en": "Mamlaket Elzaeem", "cat": "مطاعم وكافيهات", "imgs": ["assets/cafe--mamlaket-elzaeem-1.webp", "assets/cafe--mamlaket-elzaeem-2.webp", "assets/cafe--mamlaket-elzaeem-3.webp", "assets/cafe--mamlaket-elzaeem-4.webp"], "drive": "مملكة الزعيم", "d": "مملكة الزعيم مطعم. الشغل بوستات أكل وعروض، بسيط ومباشر."},{"s": "cafe--osca", "ar": "osca", "en": "Osca", "cat": "مطاعم وكافيهات", "imgs": ["assets/cafe--osca-1.webp", "assets/cafe--osca-3.webp", "assets/cafe--osca-4.webp", "assets/cafe--osca-2.webp", "assets/cafe--osca-5.webp", "assets/cafe--osca-6.webp", "assets/cafe--osca-7.webp", "assets/cafe--osca-8.webp", "assets/cafe--osca-9.webp", "assets/cafe--osca-10.webp", "assets/cafe--osca-11.webp"], "drive": "osca", "d": "أوسكا كافيه ولونج في بوينت ٦ في إسكندرية، على البحر، ومن أكبر الكافيهات الموجودة في المدينة دلوقتي.\n\nعملت الهوية كلها: الاسم واللوجو وهوية المكان، وكمان المنيو واليونيفورم.\n\nالمكان على البحر وكبير، فالهوية لازم تشيل حجم المكان من غير ما تبقى تقيلة."},{"s": "cafe--pizza-millano", "ar": "pizza millano", "en": "Pizza Millano", "cat": "مطاعم وكافيهات", "imgs": ["assets/cafe--pizza-millano-1.webp", "assets/cafe--pizza-millano-2.webp"], "drive": "pizza millano", "d": "بيتزا ميلانو مطعم بيتزا. الشغل بوستات منتج، الصورة والتايب بيعملوا كل حاجة."},{"s": "cafe--waha-awlad-saad", "ar": "واحة اولاد سعد", "en": "Waha Awlad Saad", "cat": "مطاعم وكافيهات", "imgs": ["assets/cafe--waha-awlad-saad-1.webp", "assets/cafe--waha-awlad-saad-2.webp", "assets/cafe--waha-awlad-saad-3.webp", "assets/cafe--waha-awlad-saad-4.webp", "assets/cafe--waha-awlad-saad-5.webp", "assets/cafe--waha-awlad-saad-6.webp", "assets/cafe--waha-awlad-saad-7.webp", "assets/cafe--waha-awlad-saad-8.webp", "assets/cafe--waha-awlad-saad-9.webp", "assets/cafe--waha-awlad-saad-10.webp", "assets/cafe--waha-awlad-saad-11.webp", "assets/cafe--waha-awlad-saad-12.webp", "assets/cafe--waha-awlad-saad-13.webp", "assets/cafe--waha-awlad-saad-14.webp", "assets/cafe--waha-awlad-saad-15.webp"], "drive": "واحة اولاد سعد", "d": "واحة أولاد سعد مطعم. الشغل بوستات أكل وعروض بنفس الستايل من أول بوست."},{"s": "travel--elhashem", "ar": "elhashem", "en": "Elhashem", "cat": "سفر", "imgs": ["assets/travel--elhashem-1.webp", "assets/travel--elhashem-2.webp", "assets/travel--elhashem-3.webp", "assets/travel--elhashem-4.webp", "assets/travel--elhashem-5.webp", "assets/travel--elhashem-6.webp", "assets/travel--elhashem-7.webp", "assets/travel--elhashem-8.webp", "assets/travel--elhashem-9.webp", "assets/travel--elhashem-10.webp", "assets/travel--elhashem-11.webp", "assets/travel--elhashem-12.webp", "assets/travel--elhashem-13.webp", "assets/travel--elhashem-14.webp"], "drive": "elhashem", "d": "الهاشم للسفر. الشغل عروض رحلات وبرامج سفر، والتايب كبير عشان يتقرأ من الموبايل."},{"s": "travel--go-world", "ar": "go world", "en": "Go World", "cat": "سفر", "imgs": ["assets/travel--go-world-1.webp", "assets/travel--go-world-2.webp", "assets/travel--go-world-3.webp", "assets/travel--go-world-4.webp", "assets/travel--go-world-5.webp", "assets/travel--go-world-6.webp", "assets/travel--go-world-7.webp", "assets/travel--go-world-8.webp", "assets/travel--go-world-9.webp"], "drive": "go world", "d": "جو وورلد للسفر. الشغل لكل وجهة على حدة: دهب وشرم وسيوة ومرسى علم، وكل تصميم بيبيع مكان واحد."},{"s": "travel--sms", "ar": "sms", "en": "SMS", "cat": "سفر", "imgs": ["assets/travel--sms-1.webp", "assets/travel--sms-2.webp", "assets/travel--sms-3.webp", "assets/travel--sms-4.webp", "assets/travel--sms-5.webp", "assets/travel--sms-6.webp", "assets/travel--sms-7.webp", "assets/travel--sms-8.webp", "assets/travel--sms-9.webp", "assets/travel--sms-10.webp", "assets/travel--sms-11.webp", "assets/travel--sms-12.webp", "assets/travel--sms-13.webp", "assets/travel--sms-14.webp", "assets/travel--sms-15.webp", "assets/travel--sms-16.webp", "assets/travel--sms-17.webp", "assets/travel--sms-18.webp", "assets/travel--sms-19.webp", "assets/travel--sms-20.webp", "assets/travel--sms-21.webp", "assets/travel--sms-22.webp", "assets/travel--sms-23.webp", "assets/travel--sms-24.webp", "assets/travel--sms-25.webp", "assets/travel--sms-26.webp", "assets/travel--sms-27.webp"], "drive": "sms", "d": "SMS للسفر. الشغل عروض لكل وجهة: شرم وسيوة وسانت كاترين والأقصر وأسوان والعمرة، وكل وجهة ليها تصميمها."},{"s": "travel--trplex", "ar": "trplex", "en": "Trplex", "cat": "سفر", "imgs": ["assets/travel--trplex-1.webp", "assets/travel--trplex-2.webp", "assets/travel--trplex-3.webp", "assets/travel--trplex-4.webp", "assets/travel--trplex-5.webp", "assets/travel--trplex-6.webp", "assets/travel--trplex-7.webp", "assets/travel--trplex-8.webp", "assets/travel--trplex-9.webp", "assets/travel--trplex-10.webp", "assets/travel--trplex-11.webp", "assets/travel--trplex-12.webp", "assets/travel--trplex-13.webp", "assets/travel--trplex-14.webp", "assets/travel--trplex-15.webp", "assets/travel--trplex-16.webp", "assets/travel--trplex-17.webp", "assets/travel--trplex-18.webp", "assets/travel--trplex-19.webp", "assets/travel--trplex-20.webp", "assets/travel--trplex-21.webp", "assets/travel--trplex-22.webp", "assets/travel--trplex-23.webp", "assets/travel--trplex-24.webp", "assets/travel--trplex-25.webp", "assets/travel--trplex-26.webp", "assets/travel--trplex-27.webp", "assets/travel--trplex-28.webp", "assets/travel--trplex-29.webp", "assets/travel--trplex-30.webp", "assets/travel--trplex-31.webp", "assets/travel--trplex-32.webp", "assets/travel--trplex-33.webp", "assets/travel--trplex-34.webp", "assets/travel--trplex-35.webp", "assets/travel--trplex-36.webp", "assets/travel--trplex-37.webp", "assets/travel--trplex-38.webp", "assets/travel--trplex-39.webp", "assets/travel--trplex-40.webp", "assets/travel--trplex-41.webp", "assets/travel--trplex-42.webp", "assets/travel--trplex-43.webp", "assets/travel--trplex-44.webp", "assets/travel--trplex-45.webp", "assets/travel--trplex-46.webp", "assets/travel--trplex-47.webp", "assets/travel--trplex-48.webp", "assets/travel--trplex-49.webp", "assets/travel--trplex-50.webp", "assets/travel--trplex-51.webp", "assets/travel--trplex-52.webp", "assets/travel--trplex-53.webp", "assets/travel--trplex-54.webp", "assets/travel--trplex-55.webp", "assets/travel--trplex-56.webp", "assets/travel--trplex-57.webp", "assets/travel--trplex-58.webp", "assets/travel--trplex-59.webp", "assets/travel--trplex-60.webp", "assets/travel--trplex-61.webp", "assets/travel--trplex-62.webp", "assets/travel--trplex-63.webp", "assets/travel--trplex-64.webp", "assets/travel--trplex-65.webp", "assets/travel--trplex-66.webp", "assets/travel--trplex-67.webp", "assets/travel--trplex-68.webp", "assets/travel--trplex-69.webp", "assets/travel--trplex-70.webp", "assets/travel--trplex-71.webp", "assets/travel--trplex-72.webp", "assets/travel--trplex-73.webp", "assets/travel--trplex-74.webp", "assets/travel--trplex-75.webp", "assets/travel--trplex-76.webp"], "drive": "trplex", "d": "تربلكس شركة رحلات وسياحة داخلية، رحلاتها في أماكن كتير: دهب وشمال سينا والفيوم والواحات وسيوة.\n\nاللي بيشتري رحلة مش بيشتري تذكرة، بيشتري صورة المكان اللي هيروحه، فالشغل على إن كل مكان يطلع بشكله وإحساسه.\n\nده اللي ماشي عليه الشغل في الفولدر."},{"s": "others--faculty-agriculture", "ar": "faculty of agriculture", "en": "Faculty Agriculture", "cat": "منوّع", "imgs": ["assets/others--faculty-agriculture-1.webp", "assets/others--faculty-agriculture-2.webp", "assets/others--faculty-agriculture-3.webp", "assets/others--faculty-agriculture-4.webp", "assets/others--faculty-agriculture-5.webp", "assets/others--faculty-agriculture-6.webp", "assets/others--faculty-agriculture-7.webp", "assets/others--faculty-agriculture-8.webp", "assets/others--faculty-agriculture-9.webp", "assets/others--faculty-agriculture-10.webp"], "drive": "faculty of agriculture", "d": "كلية الزراعة. الشغل موك أب كارت وبوستات توعية وتنظيم وقت، بجو أكاديمي مش تجاري."},{"s": "others--padel", "ar": "padel", "en": "Padel", "cat": "منوّع", "imgs": ["assets/others--padel-1.webp", "assets/others--padel-2.webp", "assets/others--padel-3.webp", "assets/others--padel-4.webp", "assets/others--padel-5.webp"], "drive": "padel", "d": "بادل. الشغل نسخ اللوجو وبوستات، رياضي وواضح."},{"s": "others--timber", "ar": "timber", "en": "Timber", "cat": "منوّع", "imgs": ["assets/others--timber-1.webp", "assets/others--timber-2.webp"], "drive": "timber", "d": "تيمبر. الشغل بوست وكوفر عن البيت من مكان واحد، صورة وتايب."},{"s": "events--graduation-ceremony", "ar": "graduation ceremony", "en": "Graduation Ceremony", "cat": "مناسبات", "imgs": ["assets/events--graduation-ceremony-1.webp", "assets/events--graduation-ceremony-2.webp", "assets/events--graduation-ceremony-3.webp", "assets/events--graduation-ceremony-4.webp"], "drive": "graduation ceremony", "d": "حفل تخرج. الشغل بوسترات وشهادات، معمولة للطباعة والشاشة في نفس الوقت."},{"s": "events--miss-arab", "ar": "miss arab", "en": "Miss Arab", "cat": "مناسبات", "imgs": ["assets/events--miss-arab-1.webp", "assets/events--miss-arab-2.webp", "assets/events--miss-arab-3.webp", "assets/events--miss-arab-4.webp", "assets/events--miss-arab-5.webp", "assets/events--miss-arab-6.webp", "assets/events--miss-arab-7.webp", "assets/events--miss-arab-8.webp", "assets/events--miss-arab-9.webp", "assets/events--miss-arab-10.webp", "assets/events--miss-arab-11.webp", "assets/events--miss-arab-12.webp"], "drive": "miss arab", "d": "ميس عرب. الشغل شاشات الريد كاربت والشاشات الأساسية وبوستات السوشيال."},{"s": "events--the-oscar", "ar": "the oscar", "en": "The Oscar", "cat": "مناسبات", "imgs": ["assets/events--the-oscar-1.webp"], "drive": "the oscar", "d": "أوسكار. الشغل بوستر الفعالية اللي نزل عليها."},{"s": "actors--nehal-anbar", "ar": "nehal anbar", "en": "Nehal Anbar", "cat": "ممثلين", "imgs": ["assets/actors--nehal-anbar-1.webp", "assets/actors--nehal-anbar-2.webp", "assets/actors--nehal-anbar-3.webp", "assets/actors--nehal-anbar-4.webp"], "drive": "nehal anbar", "d": "نهال عنبر ممثلة. الشغل ثمبنيل وبوستات اقتباسات ومناسبات، ووشها بياخد المساحة أكتر من الجرافيك."},{"s": "dr--mohamed-eltaweel", "ar": "Mohamed Eltaweel", "en": "Mohamed Eltaweel", "cat": "عيادات", "imgs": ["assets/dr--mohamed-eltaweel-1.webp", "assets/dr--mohamed-eltaweel-2.webp", "assets/dr--mohamed-eltaweel-3.webp", "assets/dr--mohamed-eltaweel-4.webp", "assets/dr--mohamed-eltaweel-5.webp", "assets/dr--mohamed-eltaweel-6.webp"], "drive": "dr mohamed eltaweel", "d": "د. محمد الطويل، عيادة تغذية وتخسيس. الشغل على السوشيال بيبدأ من حاجة واحدة: إن الناس تفهم جسمها قبل ما تبدأ أي نظام.\n\nالبوسترات بتشرح بأسلوب بسيط: إيه اللي بيحصل في الجسم في الحر، إزاي المقاسات بتتغير، وليه السمنة بتضغط على الركبة والقلب. كل بوستر فكرة واحدة واضحة وصورة توضيحية بدل كلام كتير.\n\nالخط البصري هادي: ألوان دافية وصور واقعية، عشان الموضوع يبقى مفهوم من غير تخويف."},{"s": "dr--fanan-elrashaqa", "ar": "فنان الرشاقة", "en": "Fanan Elrashaqa", "cat": "عيادات", "imgs": ["assets/dr--fanan-elrashaqa-1.webp", "assets/dr--fanan-elrashaqa-2.webp", "assets/dr--fanan-elrashaqa-3.webp", "assets/dr--fanan-elrashaqa-4.webp", "assets/dr--fanan-elrashaqa-5.webp", "assets/dr--fanan-elrashaqa-6.webp"], "drive": "فنان الرشاقة", "d": "فنان الرشاقة، حساب بيقدّم نفسه كمرشد في رحلة التخسيس. الأسلوب مباشر وحماسي، بيخاطب اللي بيأجّل القرار.\n\nالبوسترات بتبدأ من جملة قصيرة قوية: «كفاية هروب»، «قررت أخس»، «هنودع الدهون». العنوان هو البطل، والصورة بتدعمه من غير زحمة.\n\nاللغة عامية وقريبة من الناس، وكل بوستر بيقفل على خطوة واحدة بدل ما يشرح كل حاجة."},{"s": "dr--markaz-elzahraa", "ar": "مركز الزهراء", "en": "Markaz Elzahraa", "cat": "عيادات", "imgs": ["assets/dr--markaz-elzahraa-1.webp", "assets/dr--markaz-elzahraa-2.webp", "assets/dr--markaz-elzahraa-3.webp", "assets/dr--markaz-elzahraa-4.webp", "assets/dr--markaz-elzahraa-5.webp", "assets/dr--markaz-elzahraa-6.webp"], "drive": "مركز الزهراء للعلاج الطبيعي", "d": "مركز الزهراء للعلاج الطبيعي. المحتوى بيشرح العلاقة بين الحركة والتغذية والألم، وبيربطها بمواقف اليوم العادي.\n\nبوسترات رمضان جزء من السلسلة: اختيار الأكل، الحركة أثناء الصيام، وألم الظهر اللي بيزيد مع القعدة الطويلة. كل بوستر بياخد موقف واحد ويشرحه بهدوء.\n\nالشكل طبي ونضيف — صور هادية ونصوص واضحة — عشان يقراه مريض مش متخصص."},{"s": "dr--dalia", "ar": "Dr Dalia", "en": "Dr Dalia", "cat": "عيادات", "imgs": ["assets/dr--dalia-1.webp", "assets/dr--dalia-2.webp", "assets/dr--dalia-3.webp", "assets/dr--dalia-4.webp", "assets/dr--dalia-5.webp", "assets/dr--dalia-6.webp"], "drive": "dr dalia", "d": "د. داليا، عيادة تغذية. الفكرة اللي ماشية على كل بوستر: الدايت مش حرمان.\n\nالبوسترات بتقدّم اختيارات بدل منع: سناك يشبع، سحور يفرق في اليوم، وقرارات صغيرة في أول اليوم. الأسلوب ودود وفيه لمسة هزار.\n\nالشكل فاتح ومرتب، والعنوان هو أول حاجة تتقرأ، عشان الفكرة توصل من غير ما حد يحس إنه بيتحاسب على أكله."}];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* reveals */
+/* scroll reveals run from the motion engine at the end of the page */
+
+/* process line */
+const proc=$('.proc');
+if(proc){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){proc.classList.add('drawn');o.disconnect();}}),{threshold:.3});o.observe(proc);}
+
+/* coverflow */
+const track=$('.cf__track');
+if(track){
+  const items=$$('.cf__i'); let idx=2;
+  function layout(){
+    const w=items[0].getBoundingClientRect().width||240;
+    items.forEach((el,i)=>{
+      const d=i-idx;
+      const k=w<230?0.8:0.62, lim=w<230?2:4;
+      const x=d*w*k, z=Math.abs(d)*-140, r=d*-18, sc=1-Math.min(Math.abs(d)*0.12,.5);
+      el.style.transform=`translateX(${x}px) translateZ(${z}px) rotateY(${r}deg) scale(${sc})`;
+      el.style.opacity=Math.abs(d)>lim?0:(Math.abs(d)>1?0.5:1);
+      el.style.zIndex=100-Math.abs(d);
+    });
+  }
+  layout();
+  addEventListener('resize',layout);
+  let timer=null;
+  function play(){ if(reduce) return; clearInterval(timer); timer=setInterval(()=>{ idx=(idx+1)%items.length; layout(); },2600); }
+  play();
+  track.addEventListener('mouseenter',()=>clearInterval(timer));
+  track.addEventListener('mouseleave',play);
+  items.forEach((el,i)=>el.addEventListener('click',()=>{ idx=i; layout(); }));
+}
+
+/* filters */
+function applyFilter(k,instant){
+  $$('.chip').forEach(x=>x.classList.toggle('is-on',x.dataset.cat===k));
+  $$('.proj').forEach(p=>{
+    const show=(k==='all'||p.dataset.cat===k);
+    if(instant){
+      p.classList.toggle('is-out',!show);
+      p.style.display=show?'':'none';
+      return;
+    }
+    if(show){
+      if(p.style.display==='none'){ p.style.display=''; requestAnimationFrame(()=>p.classList.remove('is-out')); }
+      else p.classList.remove('is-out');
+    } else {
+      p.classList.add('is-out');
+      setTimeout(()=>{ if(p.classList.contains('is-out')) p.style.display='none'; },340);
+    }
+  });
+}
+$$('.chip').forEach(c=>c.addEventListener('click',()=>applyFilter(c.dataset.cat,false)));
+
+/* overlay */
+const ov=$('#ov'); let last=null; let curOv=null;
+const NUM={}; $$('#grid [data-open]').forEach(function(el,i){ NUM[el.dataset.open]=String(i+1).padStart(2,'0'); });
+function open(id){
+  const p=P.find(x=>x.s===id); if(!p) return; last=document.activeElement;
+  $('#ovName').textContent=p.ar||p.drive; $('#ovCat').textContent=p.cat;
+  $('#ovT').textContent=/[\u0600-\u06FF]/.test(p.ar||'')?p.ar:(p.en||p.drive); var dEl=$('#ovD');if(dEl){dEl.textContent='';String(p.d||'').split('\n\n').forEach(function(t){t=t.trim();if(!t)return;var q=document.createElement('p');q.textContent=t;dEl.appendChild(q);});}
+  var labEl=$('#ovLab'); if(labEl) labEl.innerHTML='مشروع — <span>'+(NUM[id]||'—')+'</span>';
+  const imgsH=p.imgs.map((src,i)=>`<figure class="ov__s" style="--i:${i}"><img src="${src}" alt="${p.drive} — ${i+1}" loading="lazy" decoding="async"><span class="lab-mini">${String(i+1).padStart(2,'0')}</span></figure>`).join('');
+  const vidsH=(p.vids||[]).map((src,i)=>`<figure class="ov__s ov__s--vid" style="--i:${p.imgs.length+i}"><video src="${src}" preload="none" playsinline poster="${(p.vpost||[])[i]||''}"></video><button class="ovplay" type="button" aria-label="شغّل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5v9l8-4.5z" fill="currentColor"/></svg></button></figure>`).join('');
+  $('#ovShots').innerHTML=imgsH+vidsH;
+  $('#ovShots').querySelectorAll('.ov__s--vid').forEach(function(f){var v=f.querySelector('video'),b=f.querySelector('.ovplay');if(!v||!b)return;b.addEventListener('click',function(){f.classList.add('is-playing');v.controls=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});});v.addEventListener('play',function(){v.controls=true;f.classList.add('is-playing');});v.addEventListener('ended',function(){v.controls=false;f.classList.remove('is-playing');});});
+  ov.classList.add('is-on'); document.body.style.overflow='hidden'; curOv=id; $('#ovX').focus({preventScroll:true});
+}
+function close(){ curOv=null; ov.querySelectorAll('video').forEach(v=>{v.pause();v.currentTime=0;v.controls=false;v.closest('.ov__s--vid')&&v.closest('.ov__s--vid').classList.remove('is-playing');}); ov.classList.remove('is-on'); document.body.style.overflow=''; last&&last.focus(); }
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open]'); if(t){e.preventDefault();open(t.dataset.open);}});
+document.addEventListener('keydown',e=>{
+  const t=e.target.closest('[data-open]');
+  if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(t.dataset.open);}
+  if(e.key==='Escape'&&ov.classList.contains('is-on'))close();
+});
+$('#ovX').addEventListener('click',close);
+
+/* contact */
+$('#cform').addEventListener('submit',e=>{
+  e.preventDefault(); const f=e.target;
+  const n=f.name.value.trim(), t=f.type.value, d=f.details.value.trim();
+  if(!n||!d){ (n?f.details:f.name).focus(); return; }
+  var _wa='https://wa.me/Osama_A.Elhosainy?text='+encodeURIComponent('مرحبًا أسامة، أنا '+n+'.\nنوع المشروع: '+t+'\nالتفاصيل: '+d);
+  setTimeout(function(){ location.href=_wa; }, 400);   /* let the analytics event leave before the handoff */
+});
+
+/* audit: mobile menu + field errors */
+(function(){
+  var nb=$('#navBurger'), nv=$('#nav');
+  if(nb&&nv){
+    nb.addEventListener('click',function(){var on=nv.classList.toggle('is-open');nb.setAttribute('aria-expanded',on?'true':'false');});
+    nv.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){nv.classList.remove('is-open');nb.setAttribute('aria-expanded','false');});});
+    addEventListener('keydown',function(e){if(e.key==='Escape'){nv.classList.remove('is-open');nb.setAttribute('aria-expanded','false');}});
+  }
+  var form=$('#cform');
+  if(form){
+    var req=[[form.name,'اكتب اسمك الأول'],[form.details,'اكتب تفاصيل المشروع']];
+    function check(show){
+      var bad=false;
+      req.forEach(function(p){
+        var el=p[0], box=el.closest('.fld'), err=box?box.querySelector('.fld__err'):null;
+        var empty=!el.value.trim();
+        if(empty){ bad=true; if(show&&box){box.classList.add('is-bad'); if(err) err.textContent=p[1];} }
+        else if(box){ box.classList.remove('is-bad'); if(err) err.textContent=''; }
+      });
+      return bad;
+    }
+    req.forEach(function(p){ p[0].addEventListener('input',function(){ check(true); }); });
+    form.addEventListener('submit',function(e){
+      if(check(true)){ e.preventDefault(); e.stopImmediatePropagation(); (form.name.value.trim()?form.details:form.name).focus(); }
+    },true);
+  }
+})();
+
+const navEl=$('#nav');
+if(navEl){const syncNav=()=>navEl.classList.toggle('is-scrolled',scrollY>60);
+ syncNav(); addEventListener('scroll',syncNav,{passive:true});}
+
+$$('.sw-visual').forEach(f=>{
+  f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();
+    f.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    f.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
+});
+/* the old 2.2s force-reveal is gone: reveals now wait for the scroll */
+
+/* language switch: remembers the exact spot so the other language opens where you were */
+(function(){var k='osama-lang',posKey='osama-pos',cur=document.documentElement.lang;
+ try{var v=localStorage.getItem(k);
+  if(v&&v!==cur&&!sessionStorage.getItem(k+'-r')){sessionStorage.setItem(k+'-r','1');location.replace(v==='en'?'en.html':'./');return;}}
+ catch(e){}
+ function savePos(target){
+   try{
+     var y=Math.round(window.pageYOffset||document.documentElement.scrollTop||0);
+     var st={to:target,t:Date.now(),y:y};
+     var probe=y+Math.min(140,innerHeight*0.28), best=null;
+     document.querySelectorAll('main section[id],main .proj[data-open]').forEach(function(el){
+       var r=el.getBoundingClientRect();
+       if(!r.height||!r.width) return;
+       var top=r.top+y;
+       if(top<=probe+1&&(!best||top>=best.top)) best={el:el,top:top,h:r.height};
+     });
+     if(best){
+       var key=best.el.getAttribute('data-open');
+       st.sel=key?('proj:'+key):('sec:'+best.el.id);
+       st.f=best.h>0?Math.max(0,Math.min(1,(y-best.top)/best.h)):0;
+     }
+     var max=document.documentElement.scrollHeight-innerHeight;
+     st.ratio=max>0?Math.max(0,Math.min(1,y/max)):0;
+     var on=document.querySelector('.chip.is-on');
+     if(on&&on.dataset.cat&&on.dataset.cat!=='all') st.cat=on.dataset.cat;
+     if(curOv){ st.ov=curOv; if(ov) st.ovy=Math.round(ov.scrollTop||0); }
+     sessionStorage.setItem(posKey,JSON.stringify(st));
+   }catch(e){}
+ }
+ document.querySelectorAll('.nav__lang').forEach(function(a){
+   a.addEventListener('click',function(){
+     try{localStorage.setItem(k,cur==='en'?'ar':'en');}catch(e){}
+     var t=(this.getAttribute('href')||'').split('#')[0];
+     savePos((t==='./'||t==='')?'index.html':t);
+   });
+ });
+})();
+
+/* interactions v3 */
+(function(){
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(RM) return;
+  var hover=matchMedia('(hover:hover)').matches;
+  // scroll progress
+  var bar=document.createElement('i'); bar.className='nav__prog'; document.body.appendChild(bar);
+  function prog(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')'; }
+  function onScroll(){ prog(); }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  // counters
+  var nums=document.querySelectorAll('.hero__stats b');
+  function count(el){ var t=el.textContent.trim(), m=t.match(/^(\d+)(.*)$/); if(!m) return;
+    var end=parseInt(m[1],10), suf=m[2]||'', t0=null;
+    function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/1100); var v=Math.round(end*(1-Math.pow(1-k,3)));
+      el.textContent=v+suf; if(k<1) requestAnimationFrame(step); } requestAnimationFrame(step); }
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ count(e.target); io.unobserve(e.target); } }); },{threshold:.6});
+    nums.forEach(function(n){ io.observe(n); }); }
+  // magnetic buttons + tilt cards
+  if(hover){
+    document.querySelectorAll('.btn,.nav__lang').forEach(function(b){ b.classList.add('mag');
+      b.addEventListener('pointermove',function(e){ var r=b.getBoundingClientRect();
+        b.style.transform='translate('+((e.clientX-r.left-r.width/2)*0.14)+'px,'+((e.clientY-r.top-r.height/2)*0.18)+'px)'; });
+      b.addEventListener('pointerleave',function(){ b.style.transform=''; }); });
+    document.querySelectorAll('.sw-visual').forEach(function(c){ var p=c.closest('.proj'); if(!p) return; p.classList.add('tilt');
+      p.addEventListener('pointermove',function(e){ var r=p.getBoundingClientRect();
+        var dx=(e.clientX-r.left)/r.width-0.5, dy=(e.clientY-r.top)/r.height-0.5;
+        p.classList.add('is-live');
+        p.style.transform='perspective(900px) rotateX('+(-dy*5)+'deg) rotateY('+(dx*6)+'deg) translateY(-4px)'; });
+      p.addEventListener('pointerleave',function(){ p.classList.remove('is-live'); p.style.transform=''; }); });
+  }
+})();
+
+/* restore the spot saved by the language switch (runs after open()/applyFilter() exist) */
+(function(){
+  var st=window.__posRestore; if(!st) return;
+  var revealed=false, userMoved=false;
+  function reveal(){ if(revealed) return; revealed=true; document.documentElement.classList.remove('restoring'); window.__posRestore=null; }
+  function targetY(){
+    var y=(typeof st.y==='number')?st.y:0, el=null;
+    if(st.sel&&st.sel.indexOf('proj:')===0) el=document.querySelector('.proj[data-open="'+st.sel.slice(5)+'"]');
+    else if(st.sel&&st.sel.indexOf('sec:')===0) el=document.getElementById(st.sel.slice(4));
+    else if(st.id) el=document.getElementById(st.id);
+    if(el){
+      var r=el.getBoundingClientRect();
+      if(r.height>0){ var top=r.top+(window.pageYOffset||document.documentElement.scrollTop||0); y=top+(st.f||0)*r.height; }
+    }
+    return Math.max(0,Math.round(y));
+  }
+  function apply(){
+    var html=document.documentElement, prev=html.style.scrollBehavior;
+    html.style.scrollBehavior='auto';
+    try{
+      if(st.cat) applyFilter(st.cat,true);
+      window.scrollTo(0,targetY());
+      if(st.ov){ open(st.ov); if(ov&&st.ovy) ov.scrollTop=st.ovy; }
+    }catch(e){}
+    html.style.scrollBehavior=prev;
+    requestAnimationFrame(function(){requestAnimationFrame(reveal);});
+  }
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){userMoved=true;},{passive:true,once:true});});
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+  addEventListener('load',function(){ if(!userMoved){ var h=document.documentElement.style.scrollBehavior; document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,targetY()); document.documentElement.style.scrollBehavior=h; } reveal(); });
+  if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(function(){ if(!userMoved){ var h=document.documentElement.style.scrollBehavior; document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,targetY()); document.documentElement.style.scrollBehavior=h; } }); }
+  setTimeout(reveal,1600);
+  try{sessionStorage.removeItem('osama-pos');}catch(e){}
+})();
+
+/* hero card parallax */
+(function(){ var st=document.querySelector('.hero__stage'); if(!st) return;
+ var cards=st.querySelectorAll('.hcard'); if(!cards.length) return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover)').matches) return;
+ var raf=false,mx=0,my=0;
+ st.addEventListener('pointermove',function(e){ var r=st.getBoundingClientRect();
+   mx=(e.clientX-r.left)/r.width-0.5; my=(e.clientY-r.top)/r.height-0.5;
+   if(raf) return; raf=true; requestAnimationFrame(function(){
+     cards.forEach(function(c,i){ var d=(i? -1:1)*10; c.style.setProperty('--px',(mx*d)+'px'); c.style.setProperty('--py',(my*d)+'px');
+       c.style.translate=(mx*d)+'px '+(my*d)+'px'; }); raf=false; });
+ },{passive:true});
+})();
+</script>
+<script>setTimeout(function(){document.documentElement.classList.remove('restoring')},1200)</script>
+<script>document.querySelectorAll('.vcard').forEach(function(c){var v=c.querySelector('video'),b=c.querySelector('.vcard__play');b.addEventListener('click',function(){c.classList.add('is-playing');v.controls=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});});v.addEventListener('play',function(){v.controls=true;c.classList.add('is-playing');});v.addEventListener('ended',function(){v.controls=false;c.classList.remove('is-playing');});});</script>
+
+
+
+<script>
+/* experience v4: the section pins, the year drum rolls with the scroll, one entry at a time */
+(function(){
+  var sec=document.getElementById('experience'); if(!sec) return;
+  var list=sec.querySelector('.xps__list'); if(!list) return;
+  var rows=[].slice.call(list.querySelectorAll('.xps__i')); if(!rows.length) return;
+  var big=sec.querySelector('.xps__bdrum'); if(!big) return;
+  var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  if(mq&&mq.matches) return;
+  var yrs=rows.map(function(r){var s=r.querySelector('.xps__sr');return s?s.textContent.replace(/\s+/g,' ').trim():'';});
+  var strip=big.querySelector('.xps__strip');
+  strip.innerHTML=yrs.map(function(y){return '<i>'+y+'</i>';}).join('');
+  var bar=sec.querySelector('.xps__bar i'), cnt=sec.querySelector('.xps__cnt');
+  function pad(n){return (n<10?'0':'')+n;}
+  sec.classList.add('xps--pin');
+  var slot=0,dist=0,cur=-1,tick=false;
+  var wrapEl=sec.querySelector('.wrap');
+  function measure(){
+    var vh=(wrapEl&&wrapEl.offsetHeight)||window.innerHeight||800;
+    slot=big.offsetHeight||40;
+    var step=vh<700?vh*0.17:vh*0.235;
+    dist=Math.round(step*(rows.length-1));
+    sec.style.height=(vh+dist)+'px';
+  }
+  function remeasure(){ measure(); onScroll(); }
+  function frame(){
+    tick=false;
+    var top=sec.getBoundingClientRect().top;
+    var p=dist>0?(-top)/dist:0;
+    if(p<0)p=0; else if(p>1)p=1;
+    var q=p*(rows.length-1);
+    strip.style.transform='translateY('+(-q*slot).toFixed(1)+'px)';
+    var i=Math.round(q);
+    if(i!==cur){
+      if(rows[cur]) rows[cur].classList.remove('is-on');
+      if(rows[i]) rows[i].classList.add('is-on');
+      cur=i;
+      if(cnt) cnt.textContent=pad(i+1)+' / '+pad(rows.length);
+    }
+    if(bar) bar.style.width=(p*100).toFixed(2)+'%';
+  }
+  function onScroll(){ if(!tick){ tick=true; requestAnimationFrame(frame); } }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){ remeasure(); });
+  addEventListener('orientationchange',function(){ setTimeout(remeasure,120); });
+  if(window.visualViewport) window.visualViewport.addEventListener('resize',function(){ remeasure(); });
+  addEventListener('load',function(){ measure(); onScroll(); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ measure(); onScroll(); });
+  measure(); frame();
+  if(mq&&mq.addEventListener) mq.addEventListener('change',function(e){
+    if(e.matches){ sec.classList.remove('xps--pin'); sec.style.height=''; }
+  });
+})();
+</script>
+
+<script>/* intro overlay */
+(function(){var el=document.getElementById('intro'),w=document.getElementById('introW');
+if(!el||!w){document.documentElement.classList.add('intro-done');return;}
+var words=['hello','\u0645\u0631\u062d\u0628\u0627','bonjour','hola','ciao','hallo','\u3053\u3093\u306b\u3061\u306f','\u043f\u0440\u0438\u0432\u0435\u0442','merhaba','\u0633\u0644\u0627\u0645'];
+var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('intro-on');
+w.textContent=words[0];w.classList.add('on');
+function done(){document.documentElement.classList.remove('intro-on');
+ document.documentElement.classList.add('intro-done');el.classList.add('is-out');
+ setTimeout(function(){el.remove()},460);
+ try{document.dispatchEvent(new CustomEvent('mv:intro'));}catch(e){}}
+if(rm){setTimeout(done,240);return;}
+var i=0,iv=setInterval(function(){i++;
+ if(i>=words.length){clearInterval(iv);setTimeout(done,140);return;}
+ w.classList.remove('on');
+ setTimeout(function(){w.textContent=words[i];w.classList.add('on')},80);},160);
+})();</script>
+
+<script>
+/* ===== motion v1 — reveal on scroll, work-grid stagger, one-shot counters ===== */
+(function(){
+  window.__mv=true;
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SEL=['.section .lab','.section .h2','.section .lead','.chips','.abt__txt > *','.abt__facts > li',
+           '.proj','.sk','.stp','.vcard','.cta__sub','.fld','.form__foot',
+           '.foot__row','.foot__btm','.mqband','.xps__stage'].join(',');
+  var all=[];
+  Array.prototype.forEach.call(document.querySelectorAll(SEL),function(el){
+    if(el.closest('.hv')||el.closest('.intro')) return;
+    if(el.classList.contains('mv')) return;
+    el.classList.add('mv');
+    all.push(el);
+  });
+  if(RM||!('IntersectionObserver' in window)) return;   /* nothing hidden without .mv */
+
+  var io=new IntersectionObserver(function(entries){
+    var batch=entries.filter(function(e){return e.isIntersecting;});
+    if(!batch.length) return;
+    batch.sort(function(a,b){ return (a.target.compareDocumentPosition(b.target)&4)?-1:1; });
+    batch.forEach(function(e,i){
+      io.unobserve(e.target);
+      reveal(e.target,Math.min(i,6)*55);
+    });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+
+  /* the pinned experience stage comes in early, before the section reaches the top */
+  var earlyIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ earlyIO.unobserve(e.target); reveal(e.target,0); } });
+  },{threshold:0,rootMargin:'0px 0px 18% 0px'});
+
+  function reveal(el,delay){
+    el.style.setProperty('--mv-d',(delay||0)+'ms');
+    el.classList.add('is-in');
+    var done=false;
+    function clean(){
+      if(done) return; done=true;
+      el.classList.remove('mv','is-in');
+      el.style.removeProperty('--mv-d');
+    }
+    el.addEventListener('transitionend',function(e){
+      if(e.target===el&&(e.propertyName==='opacity'||e.propertyName==='transform')) clean();
+    });
+    setTimeout(clean,780+(delay||0));
+  }
+
+  var started=false;
+  function start(){
+    if(started) return; started=true;
+    all.forEach(function(el){
+      if(el.classList.contains('xps__stage')||el.matches('.xps__stage')){ earlyIO.observe(el); }
+      else { io.observe(el); }
+    });
+  }
+  document.addEventListener('mv:intro',start);
+  if(document.documentElement.classList.contains('intro-done')) start();
+  setTimeout(start,4000);
+
+})();
+</script>
+<script>/* ===== numbers card v1 — count-up, self-drawing spark, float and pointer tilt, reduced-motion aware ===== */
+(function(){
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce=RM?RM.matches:false;
+  var cards=Array.prototype.slice.call(document.querySelectorAll('[data-ncard]'));
+  if(!cards.length) return;
+  function finalText(n){ return (n.getAttribute('data-count')||'')+(n.getAttribute('data-suffix')||''); }
+  function settle(card){
+    var n=card.querySelector('[data-count]'); if(n) n.textContent=finalText(n);
+    var p=card.querySelector('.ncard__path');
+    if(p){ p.style.strokeDasharray='none'; p.style.strokeDashoffset='0'; }
+  }
+  function drawSpark(card,instant){
+    var p=card.querySelector('.ncard__path'); if(!p||!p.getTotalLength) return;
+    var L=0; try{ L=p.getTotalLength(); }catch(e){ return; }
+    if(!L) return;
+    p.style.strokeDasharray=L;
+    if(instant){ p.style.strokeDashoffset='0'; return; }
+    p.style.strokeDashoffset=L;
+    p.getBoundingClientRect();
+    p.style.strokeDashoffset='0';
+  }
+  function count(card,instant){
+    var n=card.querySelector('[data-count]'); if(!n) return;
+    var end=parseFloat(n.getAttribute('data-count'))||0, suf=n.getAttribute('data-suffix')||'';
+    if(instant||end<2){ n.textContent=end+suf; return; }
+    var t0=null,dur=1500;
+    function step(ts){
+      if(t0===null) t0=ts;
+      var k=Math.min(1,(ts-t0)/dur);
+      n.textContent=Math.round(end*(1-Math.pow(1-k,3)))+suf;
+      if(k<1) requestAnimationFrame(step); else n.textContent=end+suf;
+    }
+    requestAnimationFrame(step);
+  }
+  function live(card){
+    if(card.__live) return; card.__live=true;
+    var host=card.closest('section')||card.parentElement||document.body;
+    var tx=0,ty=0,cx=0,cy=0,phase=0,last=0,raf=null,inView=true,hoverLift=0,started=false;
+    function nowRM(){ return !!(RM&&RM.matches); }
+    function period(){ return nowRM()?7:5.6; }
+    function ampY(){ return nowRM()?4:9; }
+    function ampR(){ return nowRM()?0:1.5; }
+    function paint(ts){
+      raf=null;
+      if(!last) last=ts;
+      var dt=Math.min(64,ts-last)/1000; last=ts;
+      phase+=dt;
+      var w=2*Math.PI/period();
+      var fy=Math.sin(phase*w)*ampY();
+      var sway=Math.sin(phase*w+1.15)*ampR();
+      cx+=(tx-cx)*0.08; cy+=(ty-cy)*0.08;
+      var rm=nowRM();
+      var rx=rm?0:-cy*0.55, ry=rm?0:cx*0.55;
+      card.style.transform='perspective(900px) translate3d('+cx.toFixed(2)+'px,'+(cy+fy+hoverLift).toFixed(2)+'px,0) rotate('+sway.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+      if(started&&inView&&!document.hidden){ raf=requestAnimationFrame(paint); }
+    }
+    function kick(){ if(raf===null&&started&&inView&&!document.hidden){ last=0; raf=requestAnimationFrame(paint); } }
+    function go(){
+      if(started) return; started=true;
+      card.classList.add('is-live');
+      kick();
+    }
+    /* let the hero entrance finish before the card takes over its own transform */
+    function whenIntroDone(){ if(!document.documentElement.classList.contains('intro-done')){ setTimeout(whenIntroDone,180); return; } setTimeout(go,950); }
+    whenIntroDone();
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){ inView=e.isIntersecting; });
+        if(inView) kick();
+      },{threshold:.1});
+      io.observe(card);
+    }
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden) kick(); });
+    /* pointer magnet: the whole card leans toward the cursor, inside the hero */
+    host.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch'||nowRM()) return;
+      var b=card.getBoundingClientRect();
+      var kx=(e.clientX-(b.left+b.width/2))/Math.max(160,window.innerWidth*0.25);
+      var ky=(e.clientY-(b.top+b.height/2))/Math.max(160,window.innerHeight*0.25);
+      kx=Math.max(-1,Math.min(1,kx)); ky=Math.max(-1,Math.min(1,ky));
+      tx=kx*12; ty=ky*12;
+      kick();
+    });
+    host.addEventListener('pointerleave',function(){ tx=0; ty=0; kick(); });
+    card.addEventListener('pointerenter',function(){ if(!nowRM()) hoverLift=-3; kick(); });
+    card.addEventListener('pointerleave',function(){ hoverLift=0; kick(); });
+    if(RM&&RM.addEventListener) RM.addEventListener('change',function(){ tx=0; ty=0; cx=0; cy=0; hoverLift=0; phase=0; last=0; kick(); });
+  }
+  function fire(card){
+    if(card.__fired) return; card.__fired=true;
+    /* reduced motion keeps the numbers still but keeps a light float on the card itself */
+    count(card,reduce); drawSpark(card,reduce); live(card);
+  }
+  cards.forEach(function(c){
+    if(reduce){ settle(c); return; }
+    var n=c.querySelector('[data-count]');
+    if(n) n.textContent='0'+(n.getAttribute('data-suffix')||'');
+    drawSpark(c,true);      /* measure and hide the line until it is on screen */
+    var p=c.querySelector('.ncard__path');
+    if(p&&p.style.strokeDasharray!=='none') p.style.strokeDashoffset=p.style.strokeDasharray;
+  });
+  var armed=false;
+  function arm(){
+    if(armed) return; armed=true;
+    cards.forEach(function(c){
+      if(c.__fired) return;
+      if('IntersectionObserver' in window){
+        var io=new IntersectionObserver(function(es){
+          es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); fire(e.target); } });
+        },{threshold:.4});
+        io.observe(c);
+      } else { fire(c); }
+    });
+  }
+  document.addEventListener('mv:intro',arm);
+  if(document.documentElement.classList.contains('intro-done')) arm();
+  setTimeout(arm,4200);
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="nav-ink-switch-js">
+(function(){
+ var nav=document.getElementById('nav'),hero=document.getElementById('top');
+ if(!nav||!hero||!('IntersectionObserver' in window))return;
+ nav.classList.add('nav--light');
+})();
+</script>
+
+
+
+<script id="print-section-js">
+(function(){
+  var sec=document.getElementById('print'); if(!sec) return;
+  sec.classList.add('prt--js');
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)');
+  var sheets=[].slice.call(sec.querySelectorAll('.prt__sheet'));
+
+  /* reveal on scroll */
+  if('IntersectionObserver' in window && !RM){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el=e.target; io.unobserve(el);
+        var row=el.parentNode, i=[].indexOf.call(row.children,el);
+        el.style.setProperty('--d',(Math.max(0,i)*80)+'ms');
+        el.classList.add('is-in');
+      });
+    },{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+    sheets.forEach(function(s){io.observe(s);});
+  }else{
+    sheets.forEach(function(s){s.classList.add('is-in');});
+  }
+
+  var rowsAll=[].slice.call(sec.querySelectorAll('.prt__row'));
+
+  /* per-row uniform height: every piece in a row shares one height, each keeps its own width ratio (no crop, no letterbox) */
+  function fitRows(){
+    if(window.innerWidth<=860){
+      rowsAll.forEach(function(r){r.style.removeProperty('--rh');});
+      return;
+    }
+    rowsAll.forEach(function(row){
+      var sheets=[].slice.call(row.querySelectorAll('.prt__sheet'));
+      if(!sheets.length) return;
+      var cs=getComputedStyle(row);
+      var pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
+      var gap=parseFloat(cs.columnGap)||0;
+      var w=row.clientWidth-pad;
+      if(!(w>0)) return;
+      var sum=0;
+      sheets.forEach(function(sh){
+        var im=sh.querySelector('img');
+        var aw=im?(im.naturalWidth||parseFloat(im.getAttribute('width'))||0):0;
+        var ah=im?(im.naturalHeight||parseFloat(im.getAttribute('height'))||0):0;
+        if(aw>0&&ah>0) sum+=aw/ah; else sum+=1;
+      });
+      if(!(sum>0)) return;
+      var h=(w-gap*(sheets.length-1))/sum;
+      var cap=parseFloat(cs.getPropertyValue('--rowhMax'))||420;
+      if(h>cap) h=cap;
+      row.style.setProperty('--rh',(Math.round(h*10)/10)+'px');
+    });
+  }
+
+  /* shelf line sits exactly under the paper */
+  function shelf(){
+    rowsAll.forEach(function(row){
+      var maxB=0;
+      [].slice.call(row.querySelectorAll('.prt__paper')).forEach(function(p){
+        var s=p.parentNode, b=s.offsetTop+p.offsetTop+p.offsetHeight;
+        if(b>maxB) maxB=b;
+      });
+      if(maxB) row.style.setProperty('--shelfY',(row.clientHeight-maxB).toFixed(1)+'px');
+    });
+  }
+  fitRows();
+  shelf();
+  window.addEventListener('resize',function(){fitRows();shelf();},{passive:true});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){fitRows();shelf();});
+  window.addEventListener('load',function(){fitRows();shelf();});
+  /* the row width shifts when the page scrollbar appears (lazy images grow the page): refit on any width change */
+  if('ResizeObserver' in window){
+    var lastW=-1, rowsBox=sec.querySelector('.prt__rows');
+    if(rowsBox){ new ResizeObserver(function(){
+      var w=rowsBox.clientWidth;
+      if(w===lastW) return; lastW=w; fitRows(); shelf();
+    }).observe(rowsBox); }
+  }
+
+  /* pointer tilt + parallax, per shelf row */
+  [].slice.call(sec.querySelectorAll('.prt__row')).forEach(function(row){
+    var papers=[].slice.call(row.querySelectorAll('.prt__paper')), raf=0, px=0, py=0;
+    function apply(){
+      raf=0;
+      var r=row.getBoundingClientRect();
+      if(!r.width||!r.height) return;
+      var cx=(px-r.left)/r.width*2-1, cy=(py-r.top)/r.height*2-1;
+      papers.forEach(function(p){
+        var b=p.getBoundingClientRect();
+        var sx=((b.left+b.width/2)-r.left)/r.width*2-1;
+        var d=cx-sx, dc=Math.max(-1.5,Math.min(1.5,d));
+        var near=Math.max(0,1-Math.abs(d)*1.3);
+        p.style.setProperty('--ry',(dc*9.5).toFixed(2)+'deg');
+        p.style.setProperty('--rx',(-cy*6.5).toFixed(2)+'deg');
+        p.style.setProperty('--tx',(dc*10).toFixed(1)+'px');
+        p.style.setProperty('--ty',(-cy*5).toFixed(1)+'px');
+        p.style.setProperty('--tz',(near*46).toFixed(1)+'px');
+      });
+    }
+    function onMove(e){
+      if(RM||(FINE&&!FINE.matches)) return;
+      px=e.clientX; py=e.clientY;
+      if(!raf) raf=requestAnimationFrame(apply);
+    }
+    function reset(){
+      if(raf){cancelAnimationFrame(raf);raf=0;}
+      papers.forEach(function(p){
+        ['--ry','--rx','--tx','--ty','--tz'].forEach(function(k){p.style.removeProperty(k);});
+      });
+    }
+    row.addEventListener('pointermove',onMove,{passive:true});
+    row.addEventListener('pointerleave',reset,{passive:true});
+    row.addEventListener('pointercancel',reset,{passive:true});
+  });
+
+  /* click opens the piece */
+  var ov=document.getElementById('prtov'),
+      img=document.getElementById('prtovI'),
+      ttl=document.getElementById('prtovT'),
+      met=document.getElementById('prtovM'),
+      x=document.getElementById('prtovX');
+  if(!ov||!img) return;
+  var last=null;
+  function open(s){
+    var i=s.querySelector('img'); if(!i) return;
+    img.src=s.getAttribute('data-full')||i.currentSrc||i.src;
+    img.alt=i.alt||'';
+    ttl.textContent=s.getAttribute('data-name')||'';
+    met.textContent=s.getAttribute('data-meta')||'';
+    last=document.activeElement;
+    ov.hidden=false;
+    requestAnimationFrame(function(){ov.classList.add('is-on');});
+    document.body.style.overflow='hidden';
+    if(x&&x.focus) x.focus({preventScroll:true});
+  }
+  function close(){
+    ov.classList.remove('is-on');
+    document.body.style.overflow='';
+    setTimeout(function(){ov.hidden=true;},260);
+    if(last&&last.focus) last.focus({preventScroll:true});
+  }
+  sheets.forEach(function(s){s.addEventListener('click',function(){open(s);});});
+  ov.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!ov.hidden) close(); });
+})();
+</script>
+
+
+
+
+<script id="aiv-fb">/* HEVC fallback: if a video element cannot decode, switch it to its data-fb file */
+document.addEventListener('error',function(e){var t=e.target;if(!t)return;var v=t.tagName==='VIDEO'?t:(t.tagName==='SOURCE'?t.parentNode:null);if(!v||v.tagName!=='VIDEO')return;var fb=v.getAttribute('data-fb');if(!fb||v.dataset.fbDone)return;v.dataset.fbDone='1';var t0=v.currentTime||0,pl=!v.paused;v.querySelectorAll('source').forEach(function(s){s.remove()});v.setAttribute('src',fb);v.load();if(t0)try{v.currentTime=t0}catch(err){}if(pl||v.controls){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}},true);</script>
+
+
+<script id="hero-card-align">
+/* desktop: the stats card's top edge lines up with the top of the big name block (vertical position only) */
+(function(){
+  var hero=document.querySelector('.hero.hv'); if(!hero) return;
+  var card=hero.querySelector('.hv__card'), name=hero.querySelector('.hv__h1');
+  if(!card||!name) return;
+  function align(){
+    if(window.innerWidth<=900){ card.style.marginTop=''; return; }
+    card.style.marginTop='0px';
+    var d;
+    if(name.offsetParent&&name.offsetParent===card.offsetParent){
+      d=name.offsetTop-card.offsetTop;
+    }else{
+      d=name.getBoundingClientRect().top-card.getBoundingClientRect().top;
+    }
+    card.style.marginTop=(Math.round((d+28)*10)/10)+'px';  /* 28px under the name's top edge */
+  }
+  var desc=hero.querySelector('.hv__p'), ctas=hero.querySelector('.hv__ctas');
+  function alignCtas(){
+    if(!desc||!ctas) return;
+    if(window.innerWidth<=900){ ctas.style.position=''; ctas.style.top=''; return; }
+    ctas.style.position='relative';
+    var cur=parseFloat(ctas.style.top)||0;
+    var gap=ctas.getBoundingClientRect().top-desc.getBoundingClientRect().bottom;
+    var next=cur+(24-gap);                         /* converge on a 24px gap under the description */
+    var room=hero.getBoundingClientRect().bottom-ctas.getBoundingClientRect().bottom-40;
+    if(24-gap>room) next=cur+Math.max(0,room);
+    ctas.style.top=(Math.round(next*10)/10)+'px';
+  }
+  align(); alignCtas();
+  window.addEventListener('resize',function(){align();alignCtas();},{passive:true});
+  window.addEventListener('load',function(){align();alignCtas();});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){align();alignCtas();});
+  setTimeout(function(){align();alignCtas();},1400);
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<script>
+/* process: one continuous wavy route drawn by the scroll, a nib riding the tip, and each
+   anchor dot taken straight off the route with getPointAtLength so dot and line always meet
+   on the exact same pixel. Text and dots only, no images. */
+(function(){
+  var sec=document.getElementById('process'); if(!sec) return;
+  var wrap=sec.querySelector('.proc__wrap'), stps=sec.querySelector('.stps');
+  if(!wrap||!stps) return;
+  var steps=[].slice.call(stps.querySelectorAll('.stp'));
+  var dots=steps.map(function(s){ return s.querySelector('.stp__dot'); });
+  var desk=window.matchMedia?matchMedia('(min-width:901px)'):{matches:true};
+  var rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(NS,'svg'), ghost=document.createElementNS(NS,'path'), ink=document.createElementNS(NS,'path');
+  svg.setAttribute('class','pm-svg'); svg.setAttribute('aria-hidden','true'); svg.setAttribute('focusable','false');
+  ghost.setAttribute('class','pm-ghost'); ink.setAttribute('class','pm-ink');
+  svg.appendChild(ghost); svg.appendChild(ink); wrap.appendChild(svg);
+  var nib=document.createElement('span'); nib.className='pm-nib'; nib.setAttribute('aria-hidden','true');
+  nib.innerHTML='<svg viewBox="0 0 20 20" width="20" height="20"><path d="M10 1.6 16.2 12.6 10 18.4 3.8 12.6Z" fill="#E0829E" stroke="#05060E" stroke-width="1.1" stroke-linejoin="round"/><path d="M10 6.2 12.2 12.4 10 14.6 7.8 12.4Z" fill="#05060E" opacity=".5"/></svg>';
+  wrap.appendChild(nib);
+
+  var L=0, cur=0, at=[], raf=0, seen=false, TAB=[], TAB_STEP=1, stpsAbs=0, lastGeo=0, GAP=34;
+
+  function route(p){
+    var n=p.length;
+    var d1x=p[1].x-p[0].x, d1y=p[1].y-p[0].y, m1=Math.hypot(d1x,d1y)||1;
+    var d2x=p[n-1].x-p[n-2].x, d2y=p[n-1].y-p[n-2].y, m2=Math.hypot(d2x,d2y)||1;
+    var P=[{x:p[0].x-d1x/m1*44,y:p[0].y-d1y/m1*44}].concat(p,[{x:p[n-1].x+d2x/m2*44,y:p[n-1].y+d2y/m2*44}]);
+    var out='M'+P[0].x.toFixed(2)+' '+P[0].y.toFixed(2);
+    for(var i=0;i<P.length-1;i++){
+      var a=P[i-1]||P[i], b=P[i], c=P[i+1], e=P[i+2]||P[i+1];
+      var c1x=b.x+(c.x-a.x)/6, c1y=b.y+(c.y-a.y)/6;
+      var c2x=c.x-(e.x-b.x)/6, c2y=c.y-(e.y-b.y)/6;
+      out+=' C'+c1x.toFixed(2)+' '+c1y.toFixed(2)+','+c2x.toFixed(2)+' '+c2y.toFixed(2)+','+c.x.toFixed(2)+' '+c.y.toFixed(2);
+    }
+    return out;
+  }
+
+  /* the anchor sits 34px off its own copy, on the side the copy faces.
+     everything here is layout space (offsetLeft/offsetTop), so a transform on a row or on
+     the section can never move a dot off the route. */
+  function anchors(){
+    var top0=stps.offsetTop, left0=stps.offsetLeft, midW=wrap.clientWidth/2, out=[];
+    for(var i=0;i<steps.length;i++){
+      var s=steps[i];
+      if(desk.matches){
+        var h=s.querySelector('h3')||s;
+        var bl=left0+s.offsetLeft+h.offsetLeft, bw=h.offsetWidth;
+        out.push({x:((bl+bw/2)>midW) ? (bl-GAP) : (bl+bw+GAP),
+                  y:top0+s.offsetTop+h.offsetTop+h.offsetHeight/2});
+      } else {
+        var d=dots[i];
+        out.push({x:left0+s.offsetLeft+d.offsetLeft+d.offsetWidth/2,
+                  y:top0+s.offsetTop+d.offsetTop+d.offsetHeight/2});
+      }
+    }
+    return out;
+  }
+
+  function measure(){
+    var pts=anchors(); if(pts.length<2) return;
+    var W=Math.max(1,Math.round(wrap.clientWidth)), H=Math.max(1,Math.round(wrap.clientHeight));
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var d=route(pts); ghost.setAttribute('d',d); ink.setAttribute('d',d);
+    L=ink.getTotalLength(); ink.style.strokeDasharray=L;
+    TAB_STEP=Math.max(1.5,L/700); TAB=[];
+    for(var s=0;s<=L;s+=TAB_STEP){ var q=ink.getPointAtLength(s), q2=ink.getPointAtLength(Math.min(L,s+2));
+      TAB.push({x:q.x,y:q.y,a:Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI+90}); }
+    /* arclength of each anchor: nearest sample on the route */
+    at=pts.map(function(pt){ var best=0,bd=1e9;
+      for(var i=0;i<TAB.length;i++){ var dx=TAB[i].x-pt.x, dy=TAB[i].y-pt.y, dd=dx*dx+dy*dy; if(dd<bd){bd=dd;best=i*TAB_STEP;} }
+      return best; });
+    /* the dot is put on the route itself, so the two can never drift apart */
+    for(var k=0;k<dots.length;k++){
+      if(desk.matches){
+        var q=ink.getPointAtLength(at[k]);
+        var ro=stps.offsetTop+steps[k].offsetTop, lo=stps.offsetLeft+steps[k].offsetLeft;
+        dots[k].style.left=(q.x-lo).toFixed(2)+'px';
+        dots[k].style.top=(q.y-ro).toFixed(2)+'px';
+      } else {
+        dots[k].style.left=''; dots[k].style.top='';
+      }
+    }
+    sec.classList.add('pm-ready');
+    stpsAbs=stps.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0);
+    lastGeo=Date.now();
+    cur=Math.min(cur,L); paint();
+  }
+
+  function sample(s){
+    var f=s/TAB_STEP, i=Math.floor(f), t=f-i;
+    var a=TAB[Math.max(0,Math.min(TAB.length-1,i))], b=TAB[Math.max(0,Math.min(TAB.length-1,i+1))];
+    return {x:a.x+(b.x-a.x)*t, y:a.y+(b.y-a.y)*t, a:a.a+(b.a-a.a)*t};
+  }
+  function paint(){
+    if(!L||!TAB.length) return;
+    ink.style.strokeDashoffset=Math.max(0,L-cur);
+    var b=sample(Math.min(L,cur));
+    nib.style.transform='translate('+b.x.toFixed(1)+'px,'+b.y.toFixed(1)+'px) rotate('+b.a.toFixed(1)+'deg)';
+    for(var i=0;i<steps.length;i++){ steps[i].classList.toggle('on', cur>=at[i]-4); }
+    sec.classList.toggle('pm-live', cur>1 && cur<L-1);
+  }
+
+  function target(){
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    var top=stpsAbs-(window.scrollY||window.pageYOffset||0);
+    var span=Math.max(stps.offsetHeight, vh*0.45);
+    var t=(vh*0.62-top)/span;
+    return Math.max(0,Math.min(1,t))*L;
+  }
+
+  function frame(){
+    raf=0;
+    if(Date.now()-lastGeo>250){ stpsAbs=stps.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0); lastGeo=Date.now(); }
+    var to=target(), d=to-cur;
+    cur+=d*0.2;
+    if(Math.abs(d)<0.6) cur=to;
+    paint();
+    if(Math.abs(to-cur)>0.3) raf=requestAnimationFrame(frame);
+  }
+  function kick(){ if(!raf) raf=requestAnimationFrame(frame); }
+  function settle(){ if(rm&&rm.matches){ cur=L; paint(); return true; } return false; }
+
+  measure();
+  if(!settle()){
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; if(seen) kick(); }); },{rootMargin:'300px 0px'}).observe(sec);
+    } else seen=true;
+    window.addEventListener('scroll',function(){ if(seen) kick(); },{passive:true});
+  }
+  window.addEventListener('resize',function(){ measure(); if(!settle()) kick(); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ measure(); if(!settle()) kick(); });
+  if(rm&&rm.addEventListener) rm.addEventListener('change',function(){ if(!settle()){ measure(); kick(); } });
+  setTimeout(function(){ measure(); if(!settle()) kick(); },400);
+  setTimeout(function(){ measure(); if(!settle()) kick(); },1500);
+  setTimeout(function(){ sec.classList.add('pm-ready'); },2000);
+})();
+</script>
+
+
+
+<script id="pp-link">
+/* preview: project cards open their own page */
+(function(){
+  var known = ["dr--oveo", "dr--reaayah", "store--dukkan-elkhaleej", "brands--nsg", "dr--i-max-fax", "dr--amira-elshafie", "cafe--crepe-cast", "cafe--fetera", "cafe--osca", "cafe--pizza-millano", "travel--trplex", "brands--mirath", "dr--ibrahim-elshafie", "dr--mohamed-elshafie", "dr--mohamed-hussain", "dr--rania-elsharkawy", "gym--hoist", "gym--pro-fit", "store--egy-smart", "store--ezz-elarab", "store--gharieb", "store--hkaya-khashaba", "store--magic-store", "store--pellero", "store--pubg-store", "store--shihabb", "store--x-shop", "cafe--alaa-elsoury", "cafe--aya-pati", "cafe--elabbasy", "cafe--elzaffar", "cafe--eva", "cafe--hagoog", "cafe--mamlaket-elzaeem", "cafe--waha-awlad-saad", "travel--elhashem", "travel--go-world", "travel--sms", "others--faculty-agriculture", "others--padel", "others--timber", "events--graduation-ceremony", "events--miss-arab", "events--the-oscar", "actors--nehal-anbar"];
+  document.addEventListener('click', function(e){
+    var card = e.target.closest && e.target.closest('[data-open]');
+    if(!card) return;
+    var slug = card.getAttribute('data-open');
+    if(known.indexOf(slug) < 0) return;
+    e.preventDefault(); e.stopPropagation();
+    location.href = 'work/' + slug + '.html';
+  }, true);
+})();
+</script>
+</body>
+</html>
+
+<style id="pp-css">
+.pp{max-width:1180px;margin:0 auto;padding:96px 22px 40px}
+.pp-kicker{font-size:12px;letter-spacing:.14em;color:#E0829E;margin:0 0 10px}
+.pp-title{font-family:"Aref Ruqaa",serif;font-weight:400;font-size:clamp(38px,7vw,76px);line-height:1.05;margin:0 0 18px;color:#F6F7FE}
+.pp-blurb{font-size:15px;line-height:1.95;color:rgba(246,247,254,.6);max-width:62ch;margin:0 0 12px}
+.pp-blurb:last-of-type{margin-bottom:22px}
+.pp-lab{color:#E0829E;font-size:12px;letter-spacing:.08em;margin-inline-end:6px}
+.pp-brief{font-size:17px;line-height:2;color:rgba(246,247,254,.72);max-width:62ch;margin:0 0 14px}
+.pp-slot{border:1px dashed rgba(224,130,158,.55);border-radius:10px;padding:14px 16px;margin:14px 0 0;max-width:62ch;font-size:13.5px;line-height:1.9;color:rgba(224,130,158,.9)}
+.pp-fig{margin:26px 0}
+.pp-pair{display:contents}
+@media(min-width:901px){
+  .pp-fig{display:flex;flex-direction:column;align-items:center;margin:30px 0}
+  .pp-fig img{max-width:min(100%,var(--nat,1200px),480px)}
+  .pp-fig figcaption{max-width:480px}
+  .pp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,480px));justify-content:center;align-items:start;column-gap:24px;margin:30px 0}
+  .pp-pair>.pp-fig{margin:0}
+  .pp-wide{align-items:stretch}
+  .pp-wide img{max-width:100%;max-height:none}
+}
+.pp-fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(246,247,254,.10);background:#0E0F21}
+.pp-fig figcaption{margin-top:9px;font-size:12.5px;color:rgba(246,247,254,.55)}
+.pp-h2{font-family:"Aref Ruqaa",serif;font-weight:400;font-size:26px;margin:38px 0 12px;color:#F6F7FE}
+.pp-grid{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:14px 0 0}
+.pp-tile{flex:0 0 auto;margin:0;border-radius:9px;overflow:hidden;border:1px solid rgba(246,247,254,.08);background:#0E0F21}
+.pp-tile img{display:block;height:172px;width:auto}
+@media(max-width:900px){.pp-grid{gap:8px}.pp-tile img{height:132px}}
+@media(max-width:560px){.pp-grid{gap:7px}.pp-tile img{height:104px}}
+.pp-wide img{border-radius:10px}
+.pp-cta{display:inline-flex;margin:34px 0 10px;padding:15px 28px;border-radius:999px;background:#56192E;color:#fff;text-decoration:none;font-size:15px;border:1px solid rgba(224,130,158,.5)}
+.pp-back{display:inline-block;margin-bottom:26px;color:rgba(246,247,254,.6);text-decoration:none;font-size:13px;border:1px solid rgba(246,247,254,.18);border-radius:999px;padding:7px 14px}
+</style>
