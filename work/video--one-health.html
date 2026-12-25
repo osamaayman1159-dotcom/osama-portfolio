@@ -135,8 +135,10 @@
 </header>
 <p class="pp-brief">فيديو لمؤتمر One Health التابع لكلية الطب البيطري بجامعة الإسكندرية، مطلوب يغطي المؤتمر ويطلّعه في صورة محترمة تليق بحدث أكاديمي.</p>
 <p class="pp-brief pp-result"><span class="pp-lab">النتيجة:</span> الفيديو طلع بنسختين للسوشيال، واحدة للفيدبوك وواحدة بجودة أعلى، وكل واحدة بمقاسها ولقطتها المناسبة.</p>
+<div class="pp-pair">
 <figure class="pp-fig" style="--nat:1200px"><img src="../assets/one-health-1.webp" alt="صورة من المشروع" loading="lazy" decoding="async"></figure>
 <figure class="pp-fig" style="--nat:1200px"><img src="../assets/one-health-2.webp" alt="صورة من المشروع" loading="lazy" decoding="async"></figure>
+</div>
 <h2 class="pp-h2">الفيديو</h2>
 <figure class="pp-fig pp-wide pp-vid"><video controls playsinline preload="metadata" poster="../assets/vid-one-health-fb.webp" style="width:100%;height:auto;display:block;border-radius:16px"><source src="../assets/video/one-health-fb.mp4" type="video/mp4"></video></figure>
 <figure class="pp-fig pp-wide pp-vid"><video controls playsinline preload="metadata" poster="../assets/vid-one-health-ig.webp" style="width:100%;height:auto;display:block;border-radius:16px"><source src="../assets/video/one-health-hq.mp4" type="video/mp4"></video></figure>
@@ -1097,10 +1099,13 @@ document.addEventListener('error',function(e){var t=e.target;if(!t)return;var v=
 .pp-brief{font-size:17px;line-height:2;color:rgba(246,247,254,.72);max-width:62ch;margin:0 0 14px}
 .pp-slot{border:1px dashed rgba(224,130,158,.55);border-radius:10px;padding:14px 16px;margin:14px 0 0;max-width:62ch;font-size:13.5px;line-height:1.9;color:rgba(224,130,158,.9)}
 .pp-fig{margin:26px 0}
+.pp-pair{display:contents}
 @media(min-width:901px){
   .pp-fig{display:flex;flex-direction:column;align-items:center;margin:30px 0}
   .pp-fig img{max-width:min(100%,var(--nat,1200px),480px)}
   .pp-fig figcaption{max-width:480px}
+  .pp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,480px));justify-content:center;align-items:start;column-gap:24px;margin:30px 0}
+  .pp-pair>.pp-fig{margin:0}
   .pp-wide{align-items:stretch}
   .pp-wide img{max-width:100%;max-height:none}
 }

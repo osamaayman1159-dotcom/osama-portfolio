@@ -133,8 +133,10 @@
 </header>
 <p class="pp-brief">وكالة سفر بتشتغل مع شركات طيران، والمطلوب لكل وجهة تصميمها اللي يبيع المكان، وبوستات عليها لوجوهات الشركات اللي بتسافر عليها.</p>
 <p class="pp-brief pp-result"><span class="pp-lab">النتيجة:</span> كل وجهة بقت لها شكلها، والعميل شاف إن الوكالة بتحجز على طيران معروف، فالثقة بقت جزء من التصميم.</p>
+<div class="pp-pair">
 <figure class="pp-fig" style="--nat:1200px"><img src="../assets/travel--go-world-1.webp" alt="صورة من المشروع" loading="lazy" decoding="async"></figure>
 <figure class="pp-fig" style="--nat:757px"><img src="../assets/travel--go-world-2.webp" alt="صورة من المشروع" loading="lazy" decoding="async"></figure>
+</div>
 <h2 class="pp-h2">كل صور المشروع</h2><p class="pp-brief">7 صورة — بنسبها الأصلية، من غير قص.</p>
 <div class="pp-grid">
 <figure class="pp-tile"><img src="../assets/travel--go-world-3.webp" alt="Go World" loading="lazy" decoding="async"></figure>
@@ -1102,10 +1104,13 @@ document.addEventListener('error',function(e){var t=e.target;if(!t)return;var v=
 .pp-brief{font-size:17px;line-height:2;color:rgba(246,247,254,.72);max-width:62ch;margin:0 0 14px}
 .pp-slot{border:1px dashed rgba(224,130,158,.55);border-radius:10px;padding:14px 16px;margin:14px 0 0;max-width:62ch;font-size:13.5px;line-height:1.9;color:rgba(224,130,158,.9)}
 .pp-fig{margin:26px 0}
+.pp-pair{display:contents}
 @media(min-width:901px){
   .pp-fig{display:flex;flex-direction:column;align-items:center;margin:30px 0}
   .pp-fig img{max-width:min(100%,var(--nat,1200px),480px)}
   .pp-fig figcaption{max-width:480px}
+  .pp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,480px));justify-content:center;align-items:start;column-gap:24px;margin:30px 0}
+  .pp-pair>.pp-fig{margin:0}
   .pp-wide{align-items:stretch}
   .pp-wide img{max-width:100%;max-height:none}
 }
